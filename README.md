@@ -103,6 +103,13 @@ set ROUTER_FRONTIER_MODEL=gpt-4o
 .venv\Scripts\python.exe -m ai_router.cli serve
 ```
 
+### Docker
+
+```bash
+docker build -t hybrid-ml-llm-router .
+docker run --rm -p 8089:8089 hybrid-ml-llm-router
+```
+
 ---
 
 ## Repository Structure
