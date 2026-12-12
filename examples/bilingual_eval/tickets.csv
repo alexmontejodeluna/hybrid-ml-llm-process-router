@@ -1,0 +1,31 @@
+id,team,es,en
+01,finance_ap,Cuadra el IVA de la factura con el asiento antes del cierre.,Reconcile the invoice VAT with the ledger entry before closing.
+02,procurement,Renegocia el precio unitario de los envases para el próximo pedido.,Renegotiate the unit price of packaging for the next purchase order.
+03,hr_people,Quiero que el permiso de paternidad aparezca en mi expediente.,Please record my parental leave in my employee file.
+04,legal_compliance,Revisa la cláusula de responsabilidad del nuevo contrato.,Review the liability clause in the new contract.
+05,it_ops,Se ha bloqueado el acceso remoto al cambiar la contraseña.,Remote access stopped working after the password change.
+06,procurement,Compara tres ofertas y selecciona proveedor para el almacén.,Compare three quotes and select a supplier for the warehouse.
+07,finance_ap,La transferencia se cargó dos veces. Concilia el extracto bancario.,The transfer was debited twice. Reconcile the bank statement.
+08,legal_compliance,Determina el plazo legal para responder a una solicitud de supresión de datos.,Determine the legal deadline for replying to a data erasure request.
+09,it_ops,Renueva el certificado del servidor antes de que caduque.,Renew the server certificate before it expires.
+10,hr_people,Faltan dos días de vacaciones en mi saldo. ¿Podéis corregirlo?,My leave balance is two days short. Can you correct it?
+11,it_ops,La nómina está bien pero el portal da un error de autenticación. Restableced el acceso.,Payroll is correct but the portal reports an authentication error. Restore access.
+12,hr_people,Ya puedo entrar al portal. Rectificad la fecha de alta de la nueva empleada.,I can access the portal now. Correct the start date for the new employee.
+13,procurement,El contrato está revisado. Emitid la orden de compra de licencias.,The contract has been reviewed. Issue the purchase order for the licences.
+14,legal_compliance,El proveedor ya está elegido. ¿Podemos firmar el acuerdo de tratamiento de datos?,The vendor has been chosen. Can we sign the data processing agreement?
+15,finance_ap,Compras ha validado la entrega. Registrad la factura pendiente de pago.,Procurement has approved the delivery. Post the outstanding supplier invoice.
+16,hr_people,Preparad la documentación de incorporación y el alta de la persona en plantilla.,Prepare the onboarding documents and register the new employee.
+17,it_ops,El proveedor nos ha facturado el servicio pero lo urgente es recuperar la copia de seguridad.,The supplier has billed us for the service but restoring the backup is urgent.
+18,finance_ap,Emite un abono por la devolución ya aceptada del pedido.,Issue a credit memo for the approved return of the order.
+19,procurement,Necesitamos una alternativa al suministrador actual con menor plazo de entrega.,Find an alternative to our current supplier with a shorter lead time.
+20,legal_compliance,Valida si podemos conservar estos documentos una vez finalizada la relación laboral.,Check whether we can legally keep these documents after employment ends.
+21,legal_compliance,Antes de comprar el software revisa si la licencia permite su uso en filiales.,Before we buy the software check whether the licence allows use by subsidiaries.
+22,finance_ap,El pedido ya tiene autorización. Programa el pago para el siguiente vencimiento.,The order has been approved. Schedule payment for the next due date.
+23,hr_people,Ya se ha pagado la nómina. Hay que actualizar mi categoría profesional en el expediente.,Payroll has been paid. Update the job grade in my personnel record.
+24,it_ops,El pedido sigue pendiente porque falla la sincronización. Reinicia el conector del ERP.,The order is pending because synchronisation failed. Restart the ERP connector.
+25,procurement,El presupuesto ya está aprobado. Solicita cotizaciones de equipos para las nuevas altas.,The budget is approved. Request equipment quotes for the new hires.
+26,finance_ap,El importe es correcto pero se ha imputado a otra cuenta. Corrige el asiento.,The amount is correct but it went to the wrong account. Correct the journal entry.
+27,it_ops,La red de la oficina se cae al iniciar la videollamada. Revisad la conexión.,The office network drops when we start a video call. Troubleshoot the connection.
+28,legal_compliance,¿Qué obligaciones de confidencialidad siguen vigentes tras terminar el acuerdo?,Which confidentiality obligations survive termination of the agreement?
+29,hr_people,Registra el cambio de jornada de la empleada a partir del mes próximo.,Record the employee's change in working hours from next month.
+30,procurement,Tras la revisión jurídica queda negociar el descuento por volumen con el proveedor.,Legal review is complete. Negotiate the volume discount with the supplier.

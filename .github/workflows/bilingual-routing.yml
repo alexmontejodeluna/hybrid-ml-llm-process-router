@@ -1,0 +1,40 @@
+name: Bilingual ticket routing with Qwen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/bilingual_eval/*.py'
+      - 'examples/bilingual_eval/tickets.csv'
+      - '.github/workflows/bilingual-routing.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  paired-evaluation:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 12
+    defaults:
+      run:
+        working-directory: examples/bilingual_eval
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test the scorer and the failure conditions
+        run: |
+          python3 -m venv .venv
+          .venv/bin/python -m pip install -q numpy==2.3.5
+          .venv/bin/python -m unittest -v
+      - name: Run 60 fresh inferences on the same runner
+        env:
+          OPENBLAS_NUM_THREADS: "1"
+        run: |
+          set -eo pipefail
+          docker run --detach --rm --name routing-ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
+          trap 'docker stop routing-ollama' EXIT
+          curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
+          docker exec routing-ollama ollama pull qwen2.5:1.5b > /dev/null 2>&1 || { echo 'Model download failed'; exit 1; }
+          .venv/bin/python evaluate.py --live | tee run.txt
+          grep -E '^(MODEL_DIGEST|OLLAMA_VERSION|SUMMARY_RUN)' run.txt >> "$GITHUB_STEP_SUMMARY"
