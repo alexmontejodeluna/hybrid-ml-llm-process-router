@@ -1,0 +1,149 @@
+{
+  "model": "qwen2.5:1.5b",
+  "model_digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "ollama_version": "0.6.8",
+  "source_commit": "1703da776bc1b7c9a1f382d441d66fc0b1380785",
+  "workflow_run": "https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/48920158767",
+  "metrics": {
+    "en": {
+      "fallback_calls": 21,
+      "hybrid_correct": 28,
+      "ml_auto": 9,
+      "ml_auto_wrong": 1,
+      "ml_correct": 23,
+      "n": 30,
+      "qwen_correct": 28
+    },
+    "es": {
+      "fallback_calls": 30,
+      "hybrid_correct": 29,
+      "ml_auto": 0,
+      "ml_auto_wrong": 0,
+      "ml_correct": 7,
+      "n": 30,
+      "qwen_correct": 29
+    }
+  },
+  "predictions": {
+    "10": {
+      "es": "hr_people",
+      "en": "hr_people"
+    },
+    "11": {
+      "es": "it_ops",
+      "en": "it_ops"
+    },
+    "12": {
+      "es": "hr_people",
+      "en": "hr_people"
+    },
+    "13": {
+      "es": "procurement",
+      "en": "procurement"
+    },
+    "14": {
+      "es": "legal_compliance",
+      "en": "procurement"
+    },
+    "15": {
+      "es": "procurement",
+      "en": "finance_ap"
+    },
+    "16": {
+      "es": "hr_people",
+      "en": "hr_people"
+    },
+    "17": {
+      "es": "it_ops",
+      "en": "procurement"
+    },
+    "18": {
+      "es": "finance_ap",
+      "en": "finance_ap"
+    },
+    "19": {
+      "es": "procurement",
+      "en": "procurement"
+    },
+    "20": {
+      "es": "legal_compliance",
+      "en": "legal_compliance"
+    },
+    "21": {
+      "es": "legal_compliance",
+      "en": "legal_compliance"
+    },
+    "22": {
+      "es": "finance_ap",
+      "en": "finance_ap"
+    },
+    "23": {
+      "es": "hr_people",
+      "en": "hr_people"
+    },
+    "24": {
+      "es": "it_ops",
+      "en": "it_ops"
+    },
+    "25": {
+      "es": "procurement",
+      "en": "procurement"
+    },
+    "26": {
+      "es": "finance_ap",
+      "en": "finance_ap"
+    },
+    "27": {
+      "es": "it_ops",
+      "en": "it_ops"
+    },
+    "28": {
+      "es": "legal_compliance",
+      "en": "legal_compliance"
+    },
+    "29": {
+      "es": "hr_people",
+      "en": "hr_people"
+    },
+    "30": {
+      "es": "procurement",
+      "en": "procurement"
+    },
+    "01": {
+      "es": "finance_ap",
+      "en": "finance_ap"
+    },
+    "02": {
+      "es": "procurement",
+      "en": "procurement"
+    },
+    "03": {
+      "es": "hr_people",
+      "en": "hr_people"
+    },
+    "04": {
+      "es": "legal_compliance",
+      "en": "legal_compliance"
+    },
+    "05": {
+      "es": "it_ops",
+      "en": "it_ops"
+    },
+    "06": {
+      "es": "procurement",
+      "en": "procurement"
+    },
+    "07": {
+      "es": "finance_ap",
+      "en": "finance_ap"
+    },
+    "08": {
+      "es": "legal_compliance",
+      "en": "legal_compliance"
+    },
+    "09": {
+      "es": "it_ops",
+      "en": "it_ops"
+    }
+  }
+}

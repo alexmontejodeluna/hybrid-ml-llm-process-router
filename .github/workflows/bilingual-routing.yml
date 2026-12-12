@@ -27,6 +27,8 @@ jobs:
           python3 -m venv .venv
           .venv/bin/python -m pip install -q numpy==2.3.5
           .venv/bin/python -m unittest -v
+          .venv/bin/python evaluate.py --replay
+          .venv/bin/python inspect_errors.py
       - name: Run 60 fresh inferences on the same runner
         env:
           OPENBLAS_NUM_THREADS: "1"

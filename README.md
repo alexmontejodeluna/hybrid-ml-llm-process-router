@@ -1,5 +1,9 @@
 # Hybrid Confidence-Calibrated ML & LLM Process Router (`hybrid-ml-llm-process-router`)
 
+**[Paired Spanish and English evaluation with real Ollama inference](examples/bilingual_eval)** · [Predictions](examples/bilingual_eval/record.json) · [CI evidence](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/48920158767)
+
+On 30 synthetic pairs, Qwen and a fixed ML/LLM gate each routed 57/60 correctly. The gate would have avoided nine model calls, all in English. See the [four disagreements with the reference labels](examples/bilingual_eval#equal-scores-different-mistakes). The original simulated benchmark follows below.
+
 ![Hybrid ML/LLM Router Benchmark](assets/hybrid_router_overview.png)
 
 ## Why This Architecture Matters
