@@ -34,7 +34,8 @@ jobs:
           set -eo pipefail
           docker run --detach --rm --name routing-ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
           trap 'docker stop routing-ollama' EXIT
-          curl --retry 12 --retry-connrefused --retry-delay 2 -fsS http://127.0.0.1:11434/api/version
+          curl --retry 15 --retry-all-errors --retry-delay 2 --max-time 4 -fsS http://127.0.0.1:11434/api/version
+          echo
           docker exec routing-ollama ollama pull qwen2.5:1.5b > /dev/null 2>&1 || { echo 'Model download failed'; exit 1; }
           .venv/bin/python evaluate.py --live | tee run.txt
           grep -E '^(MODEL_DIGEST|OLLAMA_VERSION|SUMMARY_RUN)' run.txt >> "$GITHUB_STEP_SUMMARY"
