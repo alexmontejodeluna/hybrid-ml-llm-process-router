@@ -1,5 +1,9 @@
 # Hybrid Confidence-Calibrated ML & LLM Process Router (`hybrid-ml-llm-process-router`)
 
+**[¿Adjuntar el mensaje anterior? · Shared inbox simulator](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/d5426a65c8716ee4732e25835f66a5c2eaccb46f/examples/mail_context/index.html)** · [Study and Python adapter](examples/mail_context) · [240 Qwen responses](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49144881549)
+
+When 60 forwards arrived without the original request, the model always picked a department. The sample application asks for the missing message before invoking the model. Compare both inputs in Spanish and English, starting with case 09.
+
 **[¿A qué hora pondrías el refuerzo? · Call volume simulator](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/a1f71c4a16dec94f41a31d932b21ecba2ca12dbc/examples/peak_hour/index.html)** · [Python, CSV export and limits](examples/peak_hour) · [Verified backtest](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49134676450)
 
 On 40 historical workdays, ridge regression reduced half-hour forecast error by 18.4% versus a weekly schedule, yet its one-hour windows coincided with 379 fewer calls. Compare all 40 days and change the duration.
