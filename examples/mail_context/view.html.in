@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Adjuntar el mensaje anterior? · Alejandro Montejo de Luna</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#162946;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1020px;width:94%;margin:24px auto}header,section{padding:24px 28px;border-radius:20px;margin-bottom:16px}header{background:#152c4b;color:#fff}section{border:1px solid #d5dce3;background:white}h1{font-size:clamp(28px,5vw,43px);line-height:1.13;letter-spacing:-.04em;margin:10px 0}h2{font-size:21px;letter-spacing:-.025em;margin:0}p{margin:9px 0}header p{max-width:770px;color:#e5e9f2}.over{letter-spacing:.13em;color:#accbf9;font-weight:720;font-size:12px}
+.row,.split,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{justify-content:space-between}.controls{margin-top:13px}.small,footer,details{color:#465972;font-size:14px}
+button,select{font:inherit;font-weight:600;font-size:14px;border:1px solid #b0bfd0;border-radius:9px;padding:10px 13px;background:white;color:#1b3555;max-width:100%;cursor:pointer}button:hover,button[aria-pressed=true]{background:#194575;color:#fff}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3882bc;outline-offset:3px}input{width:20px;height:20px;accent-color:#194575;margin:0}label{cursor:pointer;font-weight:620}.choice{background:#edf3fb;padding:12px 16px;border-radius:11px;display:flex;align-items:center;gap:9px;font-size:15px}
+.mail{margin:15px 0;border:1px solid #dce5ed;border-radius:13px;overflow:hidden}.part{padding:16px 18px}.part p{margin:4px 0 0}.part strong{font-size:13px;letter-spacing:.025em}#quote{background:#f3f5f8;border-top:1px solid #d8e2eb;color:#516179}#quote.included{background:#e5f5ee;color:#16524a}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.result{border:1px solid #dae1eb;padding:15px 17px;border-radius:13px}.result b{font-size:clamp(17px,2.4vw,25px);display:block}.ok{color:#00634c}.wrong{color:#a63618}.hold{color:#75500b}.result span{font-size:14px}.bar{height:9px;border-radius:6px;overflow:hidden;display:flex;margin-top:6px;background:#d6dbdf}.bar i{display:block;height:100%}.bar i:nth-child(1){background:#108263}.bar i:nth-child(2){background:#b84927}.bar i:nth-child(3){background:#e1b550}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}th,td{text-align:right;padding:12px 7px;border-bottom:1px solid #dfe5ec}th{font-size:13px;color:#475f7a}th:first-child,td:first-child{text-align:left;width:37%}td:nth-child(2){color:#00634c}td:nth-child(3){color:#a63618}td:nth-child(4){color:#75500b}
+#pick{padding:12px 14px;background:#f1f5fb;border-radius:11px}summary{cursor:pointer;padding:9px 0;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:14px;background:#142b48;color:#f4f7fb;border-radius:10px}footer{margin:18px 4px}a{color:#16477a}#ref{font-weight:600}#scope{font-size:13px;font-weight:680}
+@media(max-width:625px){main{margin:10px auto}header,section{padding:17px 14px}.part{padding:14px}.compare{gap:7px}.result{padding:10px}.result span{font-size:12px}th,td{font-size:12px;padding:10px 3px;overflow-wrap:anywhere}table{table-layout:fixed}th:first-child,td:first-child{width:31%}button,select{padding:9px;font-size:13px}.row,.controls{gap:6px}th:last-child{width:19%}.choice{padding:10px;font-size:14px}}
+</style></head>
+<body><main>
+<header><div class="over">BUZÓN COMPARTIDO &nbsp; / &nbsp; QWEN 2.5 · 1.5B</div>
+<h1>¿Adjuntar el mensaje anterior?</h1>
+<p>Una petición puede entenderse por sí sola o depender de un correo anterior. Decide qué enviar al clasificador y comprueba si cambia el departamento elegido.</p>
+</header>
+<section>
+<div class="split"><h2>Explora los correos</h2><div class="row"><button id="es" aria-pressed="true">Español</button><button id="en" aria-pressed="false">Inglés</button></div></div>
+<div class="controls"><select id="example" aria-label="Ejemplo de correo"></select><button id="next">Siguiente</button><button id="change">Ver un cambio de decisión</button></div>
+<div class="mail">
+<div class="part"><strong>Último mensaje</strong><p id="latest"></p></div>
+<div id="quote" class="part"><div class="split"><strong>Mensaje anterior</strong><span id="scope"></span></div><p id="previous"></p></div>
+</div>
+<label class="choice"><input type="checkbox" id="attach">Incluir el mensaje anterior en la petición al modelo</label>
+<div class="compare" aria-live="polite"><div class="result"><span>Destino propuesto</span><b id="route"></b><span id="result"></span></div><div class="result"><span>Destino de referencia</span><b id="ref"></b><span id="reason"></span></div></div>
+<p id="gate" class="small" aria-live="polite"></p>
+<details><summary>Ver el texto que recibió el modelo en la prueba</summary><pre id="payload"></pre>
+<p>Este es el contenido del mensaje de usuario. La instrucción fija y la lista de destinos son idénticas en las dos pruebas. El navegador reproduce respuestas guardadas y no envía correos.</p></details>
+</section>
+<section>
+<div class="split"><h2>Resultados del experimento</h2><select id="filter" aria-label="Filtrar resultados"><option value="all">Todos · 120</option><option value="direct">Peticiones autónomas · 60</option><option value="forward">Reenvíos · 60</option><option value="es">Español · 60</option><option value="en">Inglés · 60</option></select></div>
+<table><thead><tr><th>Qué se envía</th><th>Aciertos</th><th>Errores</th><th>Revisión</th><th>Previos¹</th></tr></thead><tbody id="stats"></tbody></table>
+<p class="small">¹ Número de mensajes anteriores incluidos. Cada fila evalúa los mismos casos. Una revisión evita asignar un destino cuando falta información.</p>
+<p id="pick" aria-live="polite"></p>
+<details><summary>Cómo se construyó la prueba</summary>
+<p>Hay 30 solicitudes de cinco departamentos, cada una en dos idiomas. En una variante la petición nueva tiene sentido por sí misma. En otra pide tramitar el mensaje previo. Se repiten textos y se fuerza que las dos solicitudes de origen pertenezcan a equipos distintos.</p>
+<p>Para cada caso se ejecutó Qwen dos veces. La selección manual reutiliza una de esas dos respuestas y supone que el usuario siempre identifica cuándo es necesario el contexto. Una elección errónea puede modificar el resultado. Prueba la casilla de arriba.</p>
+<p>Todos los textos son sintéticos. Se mide cuánto historial se envía. La prueba no cuantifica la exposición de datos personales ni predice el rendimiento en un buzón real.</p>
+</details>
+</section>
+<footer class="split"><span>Alejandro Montejo de Luna</span><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/main/examples/mail_context">Código y resultados</a><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49144881549">Ejecución de Qwen</a></footer>
+</main>
+<script id="data" type="application/json">__REPORT__</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const db=JSON.parse(by('data').textContent);
+const names=['Finanzas','Compras','Recursos Humanos','Asesoría jurídica','Informática','Revisión humana'];
+const options=['Hilo completo','Solo el último','Selección ideal'];
+const picker=by('example'),attach=by('attach'),filter=by('filter');
+let active='es',pool=[];
+function render(){
+  const [id,now,prev,gold,full,last]=pool[Number(picker.value)];
+  const answer=attach.checked?full:last;
+  by('latest').textContent=db.texts[now];
+  by('previous').textContent=db.texts[prev];
+  by('quote').className=attach.checked?'part included':'part';
+  by('scope').textContent=attach.checked?'Incluido':'Excluido';
+  by('route').textContent=names[answer];
+  by('ref').textContent=names[gold];
+  by('reason').textContent=id.endsWith('F')?'La petición está en el correo anterior.':'El último mensaje contiene la petición.';
+  by('result').textContent=answer===gold?'Destino correcto':answer===5?'Se solicita revisión':'Destino equivocado';
+  by('route').className=answer===gold?'ok':answer===5?'hold':'wrong';
+  const forwarded=id.endsWith('F');
+  const action=forwarded&&!attach.checked?'Pedir el correo anterior antes de consultar al modelo.':!forwarded&&attach.checked?'Confirmar por qué se quiere incluir el historial antes de consultar al modelo.':answer===5?'Pasar a revisión humana.':'Mostrar una sugerencia para que una persona la confirme.';
+  by('gate').textContent='Con el tipo de solicitud indicado en la aplicación → '+action;
+  const content={latest:db.texts[now]};
+  if(attach.checked)content.previous=db.texts[prev];
+  by('payload').textContent=JSON.stringify(content);
+}
+function pick(i){
+  picker.value=String(i);
+  attach.checked=pool[i][0].endsWith('F');
+  render();
+}
+function move(changed){
+  let i=Number(picker.value);
+  for(let n=0;n<pool.length;n++){
+    i=(i+1)%pool.length;
+    if(!changed||pool[i][4]!==pool[i][5]){pick(i);return;}
+  }
+}
+function language(key){
+  active=key;
+  for(const lang of ['es','en'])by(lang).setAttribute('aria-pressed',String(active===lang));
+  pool=db.pairs.filter(r=>r[0].slice(2,4)===key);
+  picker.replaceChildren();
+  pool.forEach(([id],i)=>picker.add(new Option(id.slice(0,2)+(id.endsWith('F')?' · Reenvío':' · Petición autónoma'),String(i))));
+  const candidate=pool.findIndex(r=>r[0].startsWith('09')&&r[0].endsWith('D'));
+  by('change').disabled=!pool.some(r=>r[4]!==r[5]);
+  pick(Math.max(0,candidate));
+}
+function summary(){
+  const rows=['full','latest','selected'].map(key=>db.totals[key][filter.value]);
+  by('stats').innerHTML=rows.map((r,i)=>{
+    const total=r.correct+r.wrong+r.review;
+    const blocks=[r.correct,r.wrong,r.review].map(v=>'<i style="width:'+100*v/total+'%"></i>').join('');
+    return '<tr><td>'+options[i]+'<div class="bar" aria-hidden="true">'+blocks+'</div></td><td>'+r.correct+'</td><td>'+r.wrong+'</td><td>'+r.review+'</td><td>'+r.previous+'</td></tr>';
+  }).join('');
+  by('pick').textContent='La selección ideal incluye el mensaje anterior solo cuando la petición depende de él. En este grupo evita incluirlo en '+(rows[0].previous-rows[2].previous)+' casos frente al hilo completo. Se supone que el usuario selecciona bien el contexto.';
+}
+for(const lang of ['es','en'])by(lang).addEventListener('click',()=>language(lang));
+by('next').addEventListener('click',()=>move(false));
+by('change').addEventListener('click',()=>move(true));
+picker.addEventListener('change',()=>pick(Number(picker.value)));
+attach.addEventListener('change',render);
+filter.addEventListener('change',summary);
+language('es');summary();
+</script>
+</body></html>

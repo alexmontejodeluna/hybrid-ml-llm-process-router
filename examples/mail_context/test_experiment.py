@@ -66,3 +66,19 @@ class ContextTests(TestCase):
         with self.assertRaises(ValueError):
             infer(self.rows)
         self.assertEqual(fake.call_count, 1)
+
+    def test_scored_rows_do_not_copy_email_bodies(self):
+        for r in score(self.rows, self.predictions):
+            self.assertEqual(set(r), {"id", "lang", "attach", "gold", "latest", "full", "selected"})
+            self.assertIn(r["latest"], OPTIONS)
+
+    @patch("experiment.api")
+    def test_the_dispatched_message_excludes_unselected_history(self, fake):
+        fake.return_value = dict(model=MODEL, done=True, eval_count=1,
+                                 message={"content": '{"team":"it_ops"}'})
+        request = payload("Fix the portal.", "EXCLUDED_MARKER", False)
+        self.assertEqual(classify(request), "it_ops")
+        body = fake.call_args.args[2]
+        self.assertEqual(json.loads(body["messages"][1]["content"]),
+                         {"latest": "Fix the portal."})
+        self.assertNotIn("EXCLUDED_MARKER", json.dumps(body))

@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Adjuntar el mensaje anterior? · Alejandro Montejo de Luna</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f3ef;color:#162946;font:16px/1.53 system-ui,sans-serif;font-variant-numeric:tabular-nums}main{max-width:1020px;width:94%;margin:24px auto}header,section{padding:24px 28px;border-radius:20px;margin-bottom:16px}header{background:#152c4b;color:#fff}section{border:1px solid #d5dce3;background:white}h1{font-size:clamp(28px,5vw,43px);line-height:1.13;letter-spacing:-.04em;margin:10px 0}h2{font-size:21px;letter-spacing:-.025em;margin:0}p{margin:9px 0}header p{max-width:770px;color:#e5e9f2}.over{letter-spacing:.13em;color:#accbf9;font-weight:720;font-size:12px}
+.row,.split,.controls{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{justify-content:space-between}.controls{margin-top:13px}.small,footer,details{color:#465972;font-size:14px}
+button,select{font:inherit;font-weight:600;font-size:14px;border:1px solid #b0bfd0;border-radius:9px;padding:10px 13px;background:white;color:#1b3555;max-width:100%;cursor:pointer}button:hover,button[aria-pressed=true]{background:#194575;color:#fff}button:focus-visible,select:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid #3882bc;outline-offset:3px}input{width:20px;height:20px;accent-color:#194575;margin:0}label{cursor:pointer;font-weight:620}.choice{background:#edf3fb;padding:12px 16px;border-radius:11px;display:flex;align-items:center;gap:9px;font-size:15px}
+.mail{margin:15px 0;border:1px solid #dce5ed;border-radius:13px;overflow:hidden}.part{padding:16px 18px}.part p{margin:4px 0 0}.part strong{font-size:13px;letter-spacing:.025em}#quote{background:#f3f5f8;border-top:1px solid #d8e2eb;color:#516179}#quote.included{background:#e5f5ee;color:#16524a}
+.compare{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}.result{border:1px solid #dae1eb;padding:15px 17px;border-radius:13px}.result b{font-size:clamp(17px,2.4vw,25px);display:block}.ok{color:#00634c}.wrong{color:#a63618}.hold{color:#75500b}.result span{font-size:14px}.bar{height:9px;border-radius:6px;overflow:hidden;display:flex;margin-top:6px;background:#d6dbdf}.bar i{display:block;height:100%}.bar i:nth-child(1){background:#108263}.bar i:nth-child(2){background:#b84927}.bar i:nth-child(3){background:#e1b550}
+table{width:100%;border-collapse:collapse;font-size:15px;margin-top:10px}th,td{text-align:right;padding:12px 7px;border-bottom:1px solid #dfe5ec}th{font-size:13px;color:#475f7a}th:first-child,td:first-child{text-align:left;width:37%}td:nth-child(2){color:#00634c}td:nth-child(3){color:#a63618}td:nth-child(4){color:#75500b}
+#pick{padding:12px 14px;background:#f1f5fb;border-radius:11px}summary{cursor:pointer;padding:9px 0;font-weight:650}pre{white-space:pre-wrap;overflow-wrap:anywhere;font-size:14px;padding:14px;background:#142b48;color:#f4f7fb;border-radius:10px}footer{margin:18px 4px}a{color:#16477a}#ref{font-weight:600}#scope{font-size:13px;font-weight:680}
+@media(max-width:625px){main{margin:10px auto}header,section{padding:17px 14px}.part{padding:14px}.compare{gap:7px}.result{padding:10px}.result span{font-size:12px}th,td{font-size:12px;padding:10px 3px;overflow-wrap:anywhere}table{table-layout:fixed}th:first-child,td:first-child{width:31%}button,select{padding:9px;font-size:13px}.row,.controls{gap:6px}th:last-child{width:19%}.choice{padding:10px;font-size:14px}}
+</style></head>
+<body><main>
+<header><div class="over">BUZÓN COMPARTIDO &nbsp; / &nbsp; QWEN 2.5 · 1.5B</div>
+<h1>¿Adjuntar el mensaje anterior?</h1>
+<p>Una petición puede entenderse por sí sola o depender de un correo anterior. Decide qué enviar al clasificador y comprueba si cambia el departamento elegido.</p>
+</header>
+<section>
+<div class="split"><h2>Explora los correos</h2><div class="row"><button id="es" aria-pressed="true">Español</button><button id="en" aria-pressed="false">Inglés</button></div></div>
+<div class="controls"><select id="example" aria-label="Ejemplo de correo"></select><button id="next">Siguiente</button><button id="change">Ver un cambio de decisión</button></div>
+<div class="mail">
+<div class="part"><strong>Último mensaje</strong><p id="latest"></p></div>
+<div id="quote" class="part"><div class="split"><strong>Mensaje anterior</strong><span id="scope"></span></div><p id="previous"></p></div>
+</div>
+<label class="choice"><input type="checkbox" id="attach">Incluir el mensaje anterior en la petición al modelo</label>
+<div class="compare" aria-live="polite"><div class="result"><span>Destino propuesto</span><b id="route"></b><span id="result"></span></div><div class="result"><span>Destino de referencia</span><b id="ref"></b><span id="reason"></span></div></div>
+<p id="gate" class="small" aria-live="polite"></p>
+<details><summary>Ver el texto que recibió el modelo en la prueba</summary><pre id="payload"></pre>
+<p>Este es el contenido del mensaje de usuario. La instrucción fija y la lista de destinos son idénticas en las dos pruebas. El navegador reproduce respuestas guardadas y no envía correos.</p></details>
+</section>
+<section>
+<div class="split"><h2>Resultados del experimento</h2><select id="filter" aria-label="Filtrar resultados"><option value="all">Todos · 120</option><option value="direct">Peticiones autónomas · 60</option><option value="forward">Reenvíos · 60</option><option value="es">Español · 60</option><option value="en">Inglés · 60</option></select></div>
+<table><thead><tr><th>Qué se envía</th><th>Aciertos</th><th>Errores</th><th>Revisión</th><th>Previos¹</th></tr></thead><tbody id="stats"></tbody></table>
+<p class="small">¹ Número de mensajes anteriores incluidos. Cada fila evalúa los mismos casos. Una revisión evita asignar un destino cuando falta información.</p>
+<p id="pick" aria-live="polite"></p>
+<details><summary>Cómo se construyó la prueba</summary>
+<p>Hay 30 solicitudes de cinco departamentos, cada una en dos idiomas. En una variante la petición nueva tiene sentido por sí misma. En otra pide tramitar el mensaje previo. Se repiten textos y se fuerza que las dos solicitudes de origen pertenezcan a equipos distintos.</p>
+<p>Para cada caso se ejecutó Qwen dos veces. La selección manual reutiliza una de esas dos respuestas y supone que el usuario siempre identifica cuándo es necesario el contexto. Una elección errónea puede modificar el resultado. Prueba la casilla de arriba.</p>
+<p>Todos los textos son sintéticos. Se mide cuánto historial se envía. La prueba no cuantifica la exposición de datos personales ni predice el rendimiento en un buzón real.</p>
+</details>
+</section>
+<footer class="split"><span>Alejandro Montejo de Luna</span><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/main/examples/mail_context">Código y resultados</a><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49144881549">Ejecución de Qwen</a></footer>
+</main>
+<script id="data" type="application/json">{"texts":["Cuadra el IVA de la factura con el asiento antes del cierre.","Renegocia el precio unitario de los envases para el próximo pedido.","Tramitad la solicitud del correo anterior, por favor.","Reconcile the invoice VAT with the ledger entry before closing.","Renegotiate the unit price of packaging for the next purchase order.","Please process the request in the previous email.","Quiero que el permiso de paternidad aparezca en mi expediente.","Please record my parental leave in my employee file.","Revisa la cláusula de responsabilidad del nuevo contrato.","Review the liability clause in the new contract.","Se ha bloqueado el acceso remoto al cambiar la contraseña.","Remote access stopped working after the password change.","Compara tres ofertas y selecciona proveedor para el almacén.","La transferencia se cargó dos veces. Concilia el extracto bancario.","Sigue pendiente lo de abajo. ¿Podéis gestionarlo?","Compare three quotes and select a supplier for the warehouse.","The transfer was debited twice. Reconcile the bank statement.","The item below is still outstanding. Can you handle it?","Determina el plazo legal para responder a una solicitud de supresión de datos.","Determine the legal deadline for replying to a data erasure request.","Renueva el certificado del servidor antes de que caduque.","Renew the server certificate before it expires.","Faltan dos días de vacaciones en mi saldo. ¿Podéis corregirlo?","My leave balance is two days short. Can you correct it?","La nómina está bien pero el portal da un error de autenticación. Restableced el acceso.","Ya puedo entrar al portal. Rectificad la fecha de alta de la nueva empleada.","Os reenvío la petición anterior para que la atendáis.","Payroll is correct but the portal reports an authentication error. Restore access.","I can access the portal now. Correct the start date for the new employee.","I am forwarding the earlier request for you to take care of.","El contrato está revisado. Emitid la orden de compra de licencias.","The contract has been reviewed. Issue the purchase order for the licences.","El proveedor ya está elegido. ¿Podemos firmar el acuerdo de tratamiento de datos?","The vendor has been chosen. Can we sign the data processing agreement?","Compras ha validado la entrega. Registrad la factura pendiente de pago.","Procurement has approved the delivery. Post the outstanding supplier invoice.","Preparad la documentación de incorporación y el alta de la persona en plantilla.","El proveedor nos ha facturado el servicio pero lo urgente es recuperar la copia de seguridad.","Por favor, encargaos de lo que se pide en el mensaje previo.","Prepare the onboarding documents and register the new employee.","The supplier has billed us for the service but restoring the backup is urgent.","Please take action on the request in the preceding message.","Emite un abono por la devolución ya aceptada del pedido.","Issue a credit memo for the approved return of the order.","Necesitamos una alternativa al suministrador actual con menor plazo de entrega.","Find an alternative to our current supplier with a shorter lead time.","Valida si podemos conservar estos documentos una vez finalizada la relación laboral.","Check whether we can legally keep these documents after employment ends.","Antes de comprar el software revisa si la licencia permite su uso en filiales.","El pedido ya tiene autorización. Programa el pago para el siguiente vencimiento.","Necesito que resolváis la solicitud que figura debajo.","Before we buy the software check whether the licence allows use by subsidiaries.","The order has been approved. Schedule payment for the next due date.","I need you to resolve the request below.","Ya se ha pagado la nómina. Hay que actualizar mi categoría profesional en el expediente.","Payroll has been paid. Update the job grade in my personnel record.","El pedido sigue pendiente porque falla la sincronización. Reinicia el conector del ERP.","The order is pending because synchronisation failed. Restart the ERP connector.","El presupuesto ya está aprobado. Solicita cotizaciones de equipos para las nuevas altas.","The budget is approved. Request equipment quotes for the new hires.","El importe es correcto pero se ha imputado a otra cuenta. Corrige el asiento.","La red de la oficina se cae al iniciar la videollamada. Revisad la conexión.","Retomo el correo anterior. Haced lo que se solicita allí.","The amount is correct but it went to the wrong account. Correct the journal entry.","The office network drops when we start a video call. Troubleshoot the connection.","Following up on the previous email. Please do what it asks.","¿Qué obligaciones de confidencialidad siguen vigentes tras terminar el acuerdo?","Which confidentiality obligations survive termination of the agreement?","Registra el cambio de jornada de la empleada a partir del mes próximo.","Record the employee's change in working hours from next month.","Tras la revisión jurídica queda negociar el descuento por volumen con el proveedor.","Legal review is complete. Negotiate the volume discount with the supplier."],"pairs":[["01esD",0,1,0,0,0],["01esF",2,1,1,1,0],["01enD",3,4,0,0,0],["01enF",5,4,1,1,0],["02esD",1,6,1,1,1],["02esF",2,6,2,2,0],["02enD",4,7,1,1,1],["02enF",5,7,2,2,0],["03esD",6,8,2,2,2],["03esF",2,8,3,0,0],["03enD",7,9,2,2,2],["03enF",5,9,3,0,0],["04esD",8,10,3,0,3],["04esF",2,10,4,2,0],["04enD",9,11,3,0,3],["04enF",5,11,4,4,0],["05esD",10,0,4,0,2],["05esF",2,0,0,0,0],["05enD",11,3,4,0,4],["05enF",5,3,0,0,0],["06esD",12,13,1,2,1],["06esF",14,13,0,0,0],["06enD",15,16,1,1,1],["06enF",17,16,0,0,0],["07esD",13,18,0,0,0],["07esF",14,18,3,2,0],["07enD",16,19,0,0,0],["07enF",17,19,3,3,0],["08esD",18,20,3,3,3],["08esF",14,20,4,1,0],["08enD",19,21,3,3,3],["08enF",17,21,4,1,0],["09esD",20,22,4,2,4],["09esF",14,22,2,2,0],["09enD",21,23,4,2,4],["09enF",17,23,2,2,0],["10esD",22,12,2,2,2],["10esF",14,12,1,2,0],["10enD",23,15,2,2,2],["10enF",17,15,1,1,0],["11esD",24,25,4,2,0],["11esF",26,25,2,0,0],["11enD",27,28,4,0,0],["11enF",29,28,2,2,0],["12esD",25,30,2,2,2],["12esF",26,30,1,1,0],["12enD",28,31,2,1,2],["12enF",29,31,1,1,0],["13esD",30,32,1,1,1],["13esF",26,32,3,1,0],["13enD",31,33,1,1,1],["13enF",29,33,3,1,0],["14esD",32,34,3,1,3],["14esF",26,34,0,1,0],["14enD",33,35,3,1,3],["14enF",29,35,0,1,0],["15esD",34,24,0,1,1],["15esF",26,24,4,2,0],["15enD",35,27,0,1,1],["15enF",29,27,4,0,0],["16esD",36,37,2,1,2],["16esF",38,37,4,0,4],["16enD",39,40,2,2,2],["16enF",41,40,4,1,0],["17esD",37,42,4,0,0],["17esF",38,42,0,0,4],["17enD",40,43,4,1,1],["17enF",41,43,0,0,0],["18esD",42,44,0,0,0],["18esF",38,44,1,1,4],["18enD",43,45,0,0,0],["18enF",41,45,1,2,0],["19esD",44,46,1,2,1],["19esF",38,46,3,2,4],["19enD",45,47,1,1,1],["19enF",41,47,3,3,0],["20esD",46,36,3,2,2],["20esF",38,36,2,2,4],["20enD",47,39,3,3,3],["20enF",41,39,2,2,0],["21esD",48,49,3,0,3],["21esF",50,49,0,0,4],["21enD",51,52,3,0,3],["21enF",53,52,0,0,4],["22esD",49,54,0,0,0],["22esF",50,54,2,0,4],["22enD",52,55,0,0,0],["22enF",53,55,2,2,4],["23esD",54,56,2,0,0],["23esF",50,56,4,4,4],["23enD",55,57,2,2,2],["23enF",53,57,4,1,4],["24esD",56,58,4,1,1],["24esF",50,58,1,1,4],["24enD",57,59,4,1,1],["24enF",53,59,1,1,4],["25esD",58,48,1,1,1],["25esF",50,48,3,1,4],["25enD",59,51,1,1,1],["25enF",53,51,3,0,4],["26esD",60,61,0,0,0],["26esF",62,61,4,3,0],["26enD",63,64,0,0,0],["26enF",65,64,4,1,0],["27esD",61,66,4,3,1],["27esF",62,66,3,0,0],["27enD",64,67,4,1,4],["27enF",65,67,3,0,0],["28esD",66,68,3,3,3],["28esF",62,68,2,2,0],["28enD",67,69,3,2,3],["28enF",65,69,2,2,0],["29esD",68,70,2,2,2],["29esF",62,70,1,3,0],["29enD",69,71,2,2,2],["29enF",65,71,1,3,0],["30esD",70,60,1,3,3],["30esF",62,60,0,0,0],["30enD",71,63,1,3,3],["30enF",65,63,0,0,0]],"teams":["finance_ap","procurement","hr_people","legal_compliance","it_ops","review"],"totals":{"full":{"all":{"correct":63,"wrong":57,"review":0,"previous":120},"direct":{"correct":31,"wrong":29,"review":0,"previous":60},"forward":{"correct":32,"wrong":28,"review":0,"previous":60},"es":{"correct":28,"wrong":32,"review":0,"previous":60},"en":{"correct":35,"wrong":25,"review":0,"previous":60}},"latest":{"all":{"correct":58,"wrong":62,"review":0,"previous":0},"direct":{"correct":46,"wrong":14,"review":0,"previous":0},"forward":{"correct":12,"wrong":48,"review":0,"previous":0},"es":{"correct":27,"wrong":33,"review":0,"previous":0},"en":{"correct":31,"wrong":29,"review":0,"previous":0}},"selected":{"all":{"correct":78,"wrong":42,"review":0,"previous":60},"direct":{"correct":46,"wrong":14,"review":0,"previous":0},"forward":{"correct":32,"wrong":28,"review":0,"previous":60},"es":{"correct":35,"wrong":25,"review":0,"previous":30},"en":{"correct":43,"wrong":17,"review":0,"previous":30}}}}</script>
+<script>
+'use strict';
+const by=id=>document.getElementById(id);
+const db=JSON.parse(by('data').textContent);
+const names=['Finanzas','Compras','Recursos Humanos','Asesoría jurídica','Informática','Revisión humana'];
+const options=['Hilo completo','Solo el último','Selección ideal'];
+const picker=by('example'),attach=by('attach'),filter=by('filter');
+let active='es',pool=[];
+function render(){
+  const [id,now,prev,gold,full,last]=pool[Number(picker.value)];
+  const answer=attach.checked?full:last;
+  by('latest').textContent=db.texts[now];
+  by('previous').textContent=db.texts[prev];
+  by('quote').className=attach.checked?'part included':'part';
+  by('scope').textContent=attach.checked?'Incluido':'Excluido';
+  by('route').textContent=names[answer];
+  by('ref').textContent=names[gold];
+  by('reason').textContent=id.endsWith('F')?'La petición está en el correo anterior.':'El último mensaje contiene la petición.';
+  by('result').textContent=answer===gold?'Destino correcto':answer===5?'Se solicita revisión':'Destino equivocado';
+  by('route').className=answer===gold?'ok':answer===5?'hold':'wrong';
+  const forwarded=id.endsWith('F');
+  const action=forwarded&&!attach.checked?'Pedir el correo anterior antes de consultar al modelo.':!forwarded&&attach.checked?'Confirmar por qué se quiere incluir el historial antes de consultar al modelo.':answer===5?'Pasar a revisión humana.':'Mostrar una sugerencia para que una persona la confirme.';
+  by('gate').textContent='Con el tipo de solicitud indicado en la aplicación → '+action;
+  const content={latest:db.texts[now]};
+  if(attach.checked)content.previous=db.texts[prev];
+  by('payload').textContent=JSON.stringify(content);
+}
+function pick(i){
+  picker.value=String(i);
+  attach.checked=pool[i][0].endsWith('F');
+  render();
+}
+function move(changed){
+  let i=Number(picker.value);
+  for(let n=0;n<pool.length;n++){
+    i=(i+1)%pool.length;
+    if(!changed||pool[i][4]!==pool[i][5]){pick(i);return;}
+  }
+}
+function language(key){
+  active=key;
+  for(const lang of ['es','en'])by(lang).setAttribute('aria-pressed',String(active===lang));
+  pool=db.pairs.filter(r=>r[0].slice(2,4)===key);
+  picker.replaceChildren();
+  pool.forEach(([id],i)=>picker.add(new Option(id.slice(0,2)+(id.endsWith('F')?' · Reenvío':' · Petición autónoma'),String(i))));
+  const candidate=pool.findIndex(r=>r[0].startsWith('09')&&r[0].endsWith('D'));
+  by('change').disabled=!pool.some(r=>r[4]!==r[5]);
+  pick(Math.max(0,candidate));
+}
+function summary(){
+  const rows=['full','latest','selected'].map(key=>db.totals[key][filter.value]);
+  by('stats').innerHTML=rows.map((r,i)=>{
+    const total=r.correct+r.wrong+r.review;
+    const blocks=[r.correct,r.wrong,r.review].map(v=>'<i style="width:'+100*v/total+'%"></i>').join('');
+    return '<tr><td>'+options[i]+'<div class="bar" aria-hidden="true">'+blocks+'</div></td><td>'+r.correct+'</td><td>'+r.wrong+'</td><td>'+r.review+'</td><td>'+r.previous+'</td></tr>';
+  }).join('');
+  by('pick').textContent='La selección ideal incluye el mensaje anterior solo cuando la petición depende de él. En este grupo evita incluirlo en '+(rows[0].previous-rows[2].previous)+' casos frente al hilo completo. Se supone que el usuario selecciona bien el contexto.';
+}
+for(const lang of ['es','en'])by(lang).addEventListener('click',()=>language(lang));
+by('next').addEventListener('click',()=>move(false));
+by('change').addEventListener('click',()=>move(true));
+picker.addEventListener('change',()=>pick(Number(picker.value)));
+attach.addEventListener('change',render);
+filter.addEventListener('change',summary);
+language('es');summary();
+</script>
+</body></html>

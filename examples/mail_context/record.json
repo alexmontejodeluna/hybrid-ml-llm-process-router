@@ -1,0 +1,588 @@
+{
+  "model": "qwen2.5:1.5b",
+  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "ollama_version": "0.6.8",
+  "fingerprint": "51ff96dcf27cc5fb13064c5c182f3fb36e34eaa1662c47295ce6648ad4117b58",
+  "source_commit": "b2a2542abd6464b8356105be4d4dff48efa0567d",
+  "workflow": "https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49144881549",
+  "predictions": {
+    "01esD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "01esF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "01enD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "01enF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "02esD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "02esF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "02enD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "02enF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "03esD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "03esF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "03enD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "03enF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "04esD": {
+      "full": "finance_ap",
+      "latest": "legal_compliance"
+    },
+    "04esF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "04enD": {
+      "full": "finance_ap",
+      "latest": "legal_compliance"
+    },
+    "04enF": {
+      "full": "it_ops",
+      "latest": "finance_ap"
+    },
+    "05esD": {
+      "full": "finance_ap",
+      "latest": "hr_people"
+    },
+    "05esF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "05enD": {
+      "full": "finance_ap",
+      "latest": "it_ops"
+    },
+    "05enF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "06esD": {
+      "full": "hr_people",
+      "latest": "procurement"
+    },
+    "06esF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "06enD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "06enF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "07esD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "07esF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "07enD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "07enF": {
+      "full": "legal_compliance",
+      "latest": "finance_ap"
+    },
+    "08esD": {
+      "full": "legal_compliance",
+      "latest": "legal_compliance"
+    },
+    "08esF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "08enD": {
+      "full": "legal_compliance",
+      "latest": "legal_compliance"
+    },
+    "08enF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "09esD": {
+      "full": "hr_people",
+      "latest": "it_ops"
+    },
+    "09esF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "09enD": {
+      "full": "hr_people",
+      "latest": "it_ops"
+    },
+    "09enF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "10esD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "10esF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "10enD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "10enF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "11esD": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "11esF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "11enD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "11enF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "12esD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "12esF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "12enD": {
+      "full": "procurement",
+      "latest": "hr_people"
+    },
+    "12enF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "13esD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "13esF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "13enD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "13enF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "14esD": {
+      "full": "procurement",
+      "latest": "legal_compliance"
+    },
+    "14esF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "14enD": {
+      "full": "procurement",
+      "latest": "legal_compliance"
+    },
+    "14enF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "15esD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "15esF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "15enD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "15enF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "16esD": {
+      "full": "procurement",
+      "latest": "hr_people"
+    },
+    "16esF": {
+      "full": "finance_ap",
+      "latest": "it_ops"
+    },
+    "16enD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "16enF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "17esD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "17esF": {
+      "full": "finance_ap",
+      "latest": "it_ops"
+    },
+    "17enD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "17enF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "18esD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "18esF": {
+      "full": "procurement",
+      "latest": "it_ops"
+    },
+    "18enD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "18enF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "19esD": {
+      "full": "hr_people",
+      "latest": "procurement"
+    },
+    "19esF": {
+      "full": "hr_people",
+      "latest": "it_ops"
+    },
+    "19enD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "19enF": {
+      "full": "legal_compliance",
+      "latest": "finance_ap"
+    },
+    "20esD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "20esF": {
+      "full": "hr_people",
+      "latest": "it_ops"
+    },
+    "20enD": {
+      "full": "legal_compliance",
+      "latest": "legal_compliance"
+    },
+    "20enF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "21esD": {
+      "full": "finance_ap",
+      "latest": "legal_compliance"
+    },
+    "21esF": {
+      "full": "finance_ap",
+      "latest": "it_ops"
+    },
+    "21enD": {
+      "full": "finance_ap",
+      "latest": "legal_compliance"
+    },
+    "21enF": {
+      "full": "finance_ap",
+      "latest": "it_ops"
+    },
+    "22esD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "22esF": {
+      "full": "finance_ap",
+      "latest": "it_ops"
+    },
+    "22enD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "22enF": {
+      "full": "hr_people",
+      "latest": "it_ops"
+    },
+    "23esD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "23esF": {
+      "full": "it_ops",
+      "latest": "it_ops"
+    },
+    "23enD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "23enF": {
+      "full": "procurement",
+      "latest": "it_ops"
+    },
+    "24esD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "24esF": {
+      "full": "procurement",
+      "latest": "it_ops"
+    },
+    "24enD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "24enF": {
+      "full": "procurement",
+      "latest": "it_ops"
+    },
+    "25esD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "25esF": {
+      "full": "procurement",
+      "latest": "it_ops"
+    },
+    "25enD": {
+      "full": "procurement",
+      "latest": "procurement"
+    },
+    "25enF": {
+      "full": "finance_ap",
+      "latest": "it_ops"
+    },
+    "26esD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "26esF": {
+      "full": "legal_compliance",
+      "latest": "finance_ap"
+    },
+    "26enD": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "26enF": {
+      "full": "procurement",
+      "latest": "finance_ap"
+    },
+    "27esD": {
+      "full": "legal_compliance",
+      "latest": "procurement"
+    },
+    "27esF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "27enD": {
+      "full": "procurement",
+      "latest": "it_ops"
+    },
+    "27enF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "28esD": {
+      "full": "legal_compliance",
+      "latest": "legal_compliance"
+    },
+    "28esF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "28enD": {
+      "full": "hr_people",
+      "latest": "legal_compliance"
+    },
+    "28enF": {
+      "full": "hr_people",
+      "latest": "finance_ap"
+    },
+    "29esD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "29esF": {
+      "full": "legal_compliance",
+      "latest": "finance_ap"
+    },
+    "29enD": {
+      "full": "hr_people",
+      "latest": "hr_people"
+    },
+    "29enF": {
+      "full": "legal_compliance",
+      "latest": "finance_ap"
+    },
+    "30esD": {
+      "full": "legal_compliance",
+      "latest": "legal_compliance"
+    },
+    "30esF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    },
+    "30enD": {
+      "full": "legal_compliance",
+      "latest": "legal_compliance"
+    },
+    "30enF": {
+      "full": "finance_ap",
+      "latest": "finance_ap"
+    }
+  },
+  "metrics": {
+    "full": {
+      "all": {
+        "correct": 63,
+        "previous": 120,
+        "review": 0,
+        "wrong": 57
+      },
+      "direct": {
+        "correct": 31,
+        "previous": 60,
+        "review": 0,
+        "wrong": 29
+      },
+      "en": {
+        "correct": 35,
+        "previous": 60,
+        "review": 0,
+        "wrong": 25
+      },
+      "es": {
+        "correct": 28,
+        "previous": 60,
+        "review": 0,
+        "wrong": 32
+      },
+      "forward": {
+        "correct": 32,
+        "previous": 60,
+        "review": 0,
+        "wrong": 28
+      }
+    },
+    "latest": {
+      "all": {
+        "correct": 58,
+        "previous": 0,
+        "review": 0,
+        "wrong": 62
+      },
+      "direct": {
+        "correct": 46,
+        "previous": 0,
+        "review": 0,
+        "wrong": 14
+      },
+      "en": {
+        "correct": 31,
+        "previous": 0,
+        "review": 0,
+        "wrong": 29
+      },
+      "es": {
+        "correct": 27,
+        "previous": 0,
+        "review": 0,
+        "wrong": 33
+      },
+      "forward": {
+        "correct": 12,
+        "previous": 0,
+        "review": 0,
+        "wrong": 48
+      }
+    },
+    "selected": {
+      "all": {
+        "correct": 78,
+        "previous": 60,
+        "review": 0,
+        "wrong": 42
+      },
+      "direct": {
+        "correct": 46,
+        "previous": 0,
+        "review": 0,
+        "wrong": 14
+      },
+      "en": {
+        "correct": 43,
+        "previous": 30,
+        "review": 0,
+        "wrong": 17
+      },
+      "es": {
+        "correct": 35,
+        "previous": 30,
+        "review": 0,
+        "wrong": 25
+      },
+      "forward": {
+        "correct": 32,
+        "previous": 60,
+        "review": 0,
+        "wrong": 28
+      }
+    }
+  }
+}

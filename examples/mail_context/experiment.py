@@ -137,7 +137,9 @@ def score(rows, predictions):
         p = predictions[row["id"]]
         if set(p) != set(MODES) or any(t not in OPTIONS for t in p.values()):
             raise ValueError("Missing or invalid prediction")
-        result.append({**row, **p, "selected": p["full" if row["attach"] else "latest"]})
+        # Keep the scorer free of message text. Here 'latest' is a prediction.
+        public = {k: row[k] for k in ("id", "lang", "attach", "gold")}
+        result.append({**public, **p, "selected": p["full" if row["attach"] else "latest"]})
     return result
 
 
