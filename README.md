@@ -1,5 +1,9 @@
 # Hybrid Confidence-Calibrated ML & LLM Process Router (`hybrid-ml-llm-process-router`)
 
+**[¿A qué hora pondrías el refuerzo? · Call volume simulator](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/a1f71c4a16dec94f41a31d932b21ecba2ca12dbc/examples/peak_hour/index.html)** · [Python, CSV export and limits](examples/peak_hour) · [Verified backtest](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49134676450)
+
+On 40 historical workdays, ridge regression reduced half-hour forecast error by 18.4% versus a weekly schedule, yet its one-hour windows coincided with 379 fewer calls. Compare all 40 days and change the duration.
+
 **[Which support tickets would you review at 08:00?](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/79ba3b4d9870b3245dd3129ab05dc9c956685907/examples/morning_queue/index.html)** · [Study and Python code](examples/morning_queue) · [Reproduction run](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49043747190)
 
 With ten review slots, every eligible ticket fit in the original 52-day holdout. In an exploratory 29-day busy period, logistic regression found 249 tickets with no resolution or closure event in the next 24 hours, versus 229 for oldest-first, with 290 picks per method. Change the budget to see how much the ranking matters.
