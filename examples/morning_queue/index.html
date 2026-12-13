@@ -1,0 +1,105 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La cola de las 08:00 · Alejandro Montejo de Luna</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#142f38;background:#f3f6f7;font:16px/1.48 'Segoe UI',system-ui,sans-serif}
+header{background:#102f3a;color:white} main,.hero{width:min(1060px,93%);margin:auto}
+.hero{padding:27px 0 32px}.top,.toggle,.budget,.row,footer,.keys{display:flex;align-items:center;justify-content:space-between;gap:12px}
+a{color:#006650;text-underline-offset:3px}header a{color:#baefdc}.top{font-size:.92rem;color:#c3dfdf}
+h1,h2,p{margin:0}h1{font-size:clamp(2rem,4.4vw,3rem);letter-spacing:-.045em;margin:19px 0 4px;line-height:1.12}
+h2{font-size:1.19rem;letter-spacing:-.02em}header p{max-width:740px;font-size:1.09rem;color:#d6e8ed;margin-top:12px}
+main{padding:22px 0}.grid{display:grid;grid-template-columns:34% 1fr;gap:18px}
+section{padding:24px 26px;background:white;border-radius:17px;border:1px solid #dbe5e8;box-shadow:0 2px 6px #173a4104;min-width:0}
+button,input{font:inherit;cursor:pointer}button{background:#edf3f4;color:#24464f;border-radius:9px;border:1px solid transparent;padding:8px 11px;font-size:.92rem;font-weight:600}
+button[aria-pressed=true]{background:#086a5c;color:white}button:hover{border-color:#128474}
+:focus-visible{outline:3px solid #c77913;outline-offset:3px}.toggle{gap:6px;margin:12px 0}.toggle button{flex:1}
+.budget{margin:18px 0 8px;border-top:1px solid #dbe5e8;padding-top:14px;font-weight:600}
+output{color:#046959;font-size:1.6rem;font-variant-numeric:tabular-nums}input{width:100%;margin:7px 0 12px;accent-color:#057663}
+aside p,.small,footer{font-size:.91rem;color:#49636c}.presets{display:flex;gap:7px;flex-wrap:wrap}.presets button{flex:1}
+#explain{margin-top:13px;font-size:.92rem;color:#385761}.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0}
+.kpis div{background:#f2f6f7;border-radius:10px;padding:12px 15px}.kpis span{font-size:.88rem;color:#415d66;display:block}.kpis b{font-size:1.65rem;letter-spacing:-.035em;font-variant-numeric:tabular-nums}
+.track{background:#edf2f4;width:100%;border-radius:8px;height:12px;overflow:hidden;margin:6px 0 13px}.track div{height:100%;border-radius:8px}
+.row{font-size:.96rem;font-weight:600}.row b{font-variant-numeric:tabular-nums}
+#caption{background:#e6f6f1;color:#154e48;border-radius:10px;padding:12px 15px;margin-top:16px}
+.days{margin:18px 0}#daily{display:grid;grid-template-columns:repeat(auto-fit,minmax(78px,1fr));gap:7px;margin:17px 0 11px}
+#daily button{display:flex;flex-direction:column;align-items:center;padding:5px;line-height:1.32;font-weight:500;gap:2px;border-radius:8px}
+#daily button b{font-size:1.13rem}#daily button.selected{border:2px solid #183a43;padding:4px}
+#daily button.up{background:#d6f2e7;color:#055948}#daily button.down{background:#ffe5cb;color:#883a13}
+#dayInfo{padding:11px 15px;background:#f3f6f7;border-radius:8px;font-size:.95rem}
+details{margin-top:20px}summary{cursor:pointer;font-weight:600}li{margin:8px 0}footer{flex-wrap:wrap;padding:6px 2px 22px}
+@media(max-width:870px){.grid{grid-template-columns:1fr}section{padding:18px}#daily{grid-template-columns:repeat(auto-fit,minmax(65px,1fr))}}
+@media(max-width:510px){.hero{padding:18px 0 23px}.top{font-size:.84rem}header p{font-size:1rem}.kpis div{padding:9px 7px}.kpis b{font-size:1.31rem}.kpis span{font-size:.8rem}.row{font-size:.88rem}.row b{white-space:nowrap}section{padding:16px}.kpis{gap:6px}.top a{flex-shrink:0}}
+</style></head>
+<body><header><div class="hero"><div class="top"><strong>Alejandro Montejo de Luna</strong><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/main/examples/morning_queue">Código en GitHub</a></div>
+<h1>La cola de las 08:00</h1><p>Si solo puedes revisar diez incidencias de soporte, ¿cuáles elegirías? Compara tres maneras de encontrar las que pasarán otras 24 horas sin registrar una resolución o un cierre.</p></div></header>
+<main><div class="grid"><section><aside><h2>Periodo de evaluación</h2>
+<div class="toggle" role="group" aria-label="Periodo de evaluación"><button data-scope="continuous">Tramo continuo</button><button data-scope="full">Serie completa</button></div>
+<p id="scope"></p><label for="limit" class="budget">Revisiones por día <output id="number" for="limit">10</output></label>
+<input id="limit" type="range" min="1" max="30" step="1" value="10"><div class="presets" role="group" aria-label="Límites habituales"><button data-k="1">1</button><button data-k="5">5</button><button data-k="10">10</button><button data-k="20">20</button><button data-k="30">30</button></div>
+<p id="explain"></p></aside></section>
+<section aria-live="polite"><h2>Casos detectados entre los seleccionados</h2>
+<div class="kpis"><div><span>En cola</span><b id="tickets"></b></div><div><span>Seleccionados</span><b id="reviewed"></b></div><div><span>Pendientes a 24 h</span><b id="pending"></b></div></div>
+<div id="bars"></div><p class="small">Cada barra muestra qué porcentaje de la selección pasó 24 horas sin registrar resolución ni cierre.</p>
+<p id="caption"></p></section></div>
+<section class="days"><h2>¿Qué pasó cada mañana?</h2>
+<p class="small">Diferencia entre el modelo y la regla de antigüedad. Pulsa una fecha para ver las tres selecciones de ese día.</p><div id="daily"></div><p id="dayInfo" aria-live="polite"></p>
+<details><summary>Cómo se hizo la prueba y qué límites tiene</summary><ul>
+<li>Solo incidencias nuevas o activas de prioridad 3 abiertas en las últimas 24 horas. Se utiliza el reloj del registro. Cada incidencia participa una sola vez.</li>
+<li>Se entrena una regresión logística con el primer 70 % de los días con cola y se revisa el resto en orden cronológico. Cada periodo tiene su propio entrenamiento. El tramo continuo es un análisis adicional elegido al ver los tamaños de las colas.</li>
+<li>El resultado de interés es la ausencia de eventos «Resolved» o «Closed» en las siguientes 24 horas. Se cuentan eventos registrados, sin inferir si se incumplió un acuerdo de servicio.</li>
+<li>La selección es retrospectiva. No se intervino en el servicio ni se midió ahorro de tiempo. El simulador vuelve a contar los resultados históricos por posición hasta un máximo de 30. No envía datos ni ejecuta un modelo en directo.</li>
+</ul></details></section>
+<footer><span>Datos de Amaral, Fantinato y Peres (2018) · <a href="https://doi.org/10.24432/C57S4H">UCI 498</a> · <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a></span><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/blob/main/examples/morning_queue/results.json">Resultados por día</a></footer>
+</main>
+<script type="application/json" id="evidence">{"source_sha256":"fd184bbfd62329cfe093e99da2ea7071905f2ead91900b448eb2635870821bef","full":{"report":{"primary":{"constrained_days":0,"days":52,"hits":{"model":85,"oldest":85,"transfers":85},"pending":85,"reviewed":107,"tickets":107,"vs_oldest":{"better":0,"tied":52,"worse":0}},"test_first":"2016-10-14","test_last":"2017-02-15","train_days":121,"train_first":"2016-02-29","train_last":"2016-10-06","train_n":10259},"daily":[{"day":"2016-10-14","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-10-19","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-10-22","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-10-25","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-10-28","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-10-29","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-10-30","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-11-02","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-11-04","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-11-09","model":"1111","n":4,"oldest":"1111","pending":4,"transfers":"1111"},{"day":"2016-11-24","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-12-09","model":"110","n":3,"oldest":"011","pending":2,"transfers":"011"},{"day":"2016-12-13","model":"11","n":2,"oldest":"11","pending":2,"transfers":"11"},{"day":"2016-12-15","model":"11","n":2,"oldest":"11","pending":2,"transfers":"11"},{"day":"2016-12-20","model":"11","n":2,"oldest":"11","pending":2,"transfers":"11"},{"day":"2016-12-21","model":"11","n":2,"oldest":"11","pending":2,"transfers":"11"},{"day":"2016-12-22","model":"101","n":3,"oldest":"011","pending":2,"transfers":"011"},{"day":"2016-12-23","model":"11","n":2,"oldest":"11","pending":2,"transfers":"11"},{"day":"2016-12-24","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-12-25","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-12-27","model":"11","n":2,"oldest":"11","pending":2,"transfers":"11"},{"day":"2016-12-28","model":"0","n":1,"oldest":"0","pending":0,"transfers":"0"},{"day":"2016-12-29","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2016-12-30","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2017-01-02","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2017-01-03","model":"111","n":3,"oldest":"111","pending":3,"transfers":"111"},{"day":"2017-01-04","model":"111110","n":6,"oldest":"101111","pending":5,"transfers":"011111"},{"day":"2017-01-05","model":"11","n":2,"oldest":"11","pending":2,"transfers":"11"},{"day":"2017-01-06","model":"1111","n":4,"oldest":"1111","pending":4,"transfers":"1111"},{"day":"2017-01-10","model":"110","n":3,"oldest":"110","pending":2,"transfers":"101"},{"day":"2017-01-11","model":"101","n":3,"oldest":"101","pending":2,"transfers":"101"},{"day":"2017-01-12","model":"1111101","n":7,"oldest":"1111110","pending":6,"transfers":"1111110"},{"day":"2017-01-14","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2017-01-17","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2017-01-18","model":"111","n":3,"oldest":"111","pending":3,"transfers":"111"},{"day":"2017-01-19","model":"11","n":2,"oldest":"11","pending":2,"transfers":"11"},{"day":"2017-01-20","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2017-01-22","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2017-01-25","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2017-01-26","model":"10","n":2,"oldest":"01","pending":1,"transfers":"01"},{"day":"2017-01-27","model":"111","n":3,"oldest":"111","pending":3,"transfers":"111"},{"day":"2017-01-28","model":"1111","n":4,"oldest":"1111","pending":4,"transfers":"1111"},{"day":"2017-01-31","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"},{"day":"2017-02-01","model":"111","n":3,"oldest":"111","pending":3,"transfers":"111"},{"day":"2017-02-02","model":"00000","n":5,"oldest":"00000","pending":0,"transfers":"00000"},{"day":"2017-02-03","model":"1100","n":4,"oldest":"0011","pending":2,"transfers":"0011"},{"day":"2017-02-06","model":"0","n":1,"oldest":"0","pending":0,"transfers":"0"},{"day":"2017-02-07","model":"0","n":1,"oldest":"0","pending":0,"transfers":"0"},{"day":"2017-02-09","model":"10","n":2,"oldest":"10","pending":1,"transfers":"01"},{"day":"2017-02-10","model":"000","n":3,"oldest":"000","pending":0,"transfers":"000"},{"day":"2017-02-14","model":"0","n":1,"oldest":"0","pending":0,"transfers":"0"},{"day":"2017-02-15","model":"1","n":1,"oldest":"1","pending":1,"transfers":"1"}]},"continuous":{"report":{"primary":{"constrained_days":29,"days":29,"hits":{"model":249,"oldest":229,"transfers":217},"pending":1756,"reviewed":290,"tickets":2354,"vs_oldest":{"better":13,"tied":12,"worse":4}},"test_first":"2016-05-04","test_last":"2016-06-01","train_days":65,"train_first":"2016-02-29","train_last":"2016-05-03","train_n":7872},"daily":[{"day":"2016-05-04","model":"111111111111111111100001111101","n":106,"oldest":"111111111111111111111011111001","pending":74,"transfers":"111101001111111111111111111001"},{"day":"2016-05-05","model":"111111110111111111111111111111","n":126,"oldest":"001111111011101111010111111011","pending":106,"transfers":"111011110111111111111011011110"},{"day":"2016-05-06","model":"111111111111111111111111110011","n":125,"oldest":"111100110001111101111111111011","pending":93,"transfers":"011111011111001101101110100111"},{"day":"2016-05-07","model":"111111111111111111111111111111","n":119,"oldest":"111111111111111111111111111111","pending":119,"transfers":"111111111111111111111111111111"},{"day":"2016-05-08","model":"111111111111111111","n":18,"oldest":"111111111111111111","pending":18,"transfers":"111111111111111111"},{"day":"2016-05-09","model":"100010100011000000111","n":21,"oldest":"001110011000001011000","pending":8,"transfers":"110010010110000101000"},{"day":"2016-05-10","model":"111111111100010111101110111010","n":115,"oldest":"111100101001010011101011111101","pending":68,"transfers":"110100111001111000011111110111"},{"day":"2016-05-11","model":"111111111111111111111111111111","n":121,"oldest":"111101111011101011111110111011","pending":87,"transfers":"001111111110101101111010110111"},{"day":"2016-05-12","model":"111111110111111111111101111111","n":134,"oldest":"011110110101111001110011111111","pending":97,"transfers":"111100000100101111101111101111"},{"day":"2016-05-13","model":"110010111111011111111111111101","n":96,"oldest":"111101001001011011011101001101","pending":62,"transfers":"100100111111101101111111011000"},{"day":"2016-05-14","model":"111111111111111111111111111111","n":93,"oldest":"111111111111111111111111111111","pending":93,"transfers":"111111111111111111111111111111"},{"day":"2016-05-15","model":"111111111111101111111","n":21,"oldest":"111111111111111111101","pending":20,"transfers":"111111111111111111101"},{"day":"2016-05-16","model":"10110001110000001011000000","n":26,"oldest":"11110010000110100000100000","pending":9,"transfers":"10000010111001001110000000"},{"day":"2016-05-17","model":"111111111101111110111101101111","n":119,"oldest":"111001111111111101111001011111","pending":82,"transfers":"111010101101001011101111111111"},{"day":"2016-05-18","model":"111111001110111111110110001111","n":136,"oldest":"011111101010001001111011000001","pending":90,"transfers":"010111100100010111010111100111"},{"day":"2016-05-19","model":"111111111001011111011011111111","n":132,"oldest":"011111111101011111101111111111","pending":87,"transfers":"111100001111001110111111011101"},{"day":"2016-05-20","model":"011011111111111111100000110111","n":94,"oldest":"011111001110110111111110100000","pending":59,"transfers":"010111111010101101111110100001"},{"day":"2016-05-21","model":"111111111111111111111111111111","n":85,"oldest":"111111111111111111111111111111","pending":85,"transfers":"111111111111111111111111111111"},{"day":"2016-05-22","model":"1111111111111","n":13,"oldest":"1111111111111","pending":13,"transfers":"1111111111111"},{"day":"2016-05-23","model":"10110100110000000","n":17,"oldest":"01010101010100000","pending":6,"transfers":"01101010100100000"},{"day":"2016-05-24","model":"111110111111011101111111111101","n":124,"oldest":"001111111101011010011110101111","pending":91,"transfers":"110011100111111111001001110011"},{"day":"2016-05-25","model":"111010111111110111111111111111","n":108,"oldest":"010111111110011011001101011110","pending":74,"transfers":"011000010011101101101111011111"},{"day":"2016-05-26","model":"111111111111111111111111111111","n":77,"oldest":"111111111111111111111111111111","pending":77,"transfers":"111111111111111111111111111111"},{"day":"2016-05-27","model":"1110111111111111001011111010","n":28,"oldest":"0111111111011011111110011011","pending":22,"transfers":"1111011111011111101011011011"},{"day":"2016-05-28","model":"111111101111111101111111111","n":27,"oldest":"111111111111111111011111101","pending":25,"transfers":"111111111111111111111011101"},{"day":"2016-05-29","model":"1110111110111111111","n":19,"oldest":"1111111101011111111","pending":17,"transfers":"1110111111111011111"},{"day":"2016-05-30","model":"110010100111100010011","n":21,"oldest":"101001101011111000010","pending":11,"transfers":"110001101111011000010"},{"day":"2016-05-31","model":"110111101111111111111111111111","n":126,"oldest":"100111010001111111101111111110","pending":85,"transfers":"010111110110111010011100111111"},{"day":"2016-06-01","model":"111111101011111111110001011111","n":107,"oldest":"111111011111101111011111111101","pending":78,"transfers":"011111111110111110111100110111"}]}}</script>
+<script>
+const rules=['oldest','transfers','model'];
+function summarize(days,k){
+ const count=(d,r)=>d[r].slice(0,k).split('1').length-1;
+ const sum=fn=>days.reduce((a,d)=>a+fn(d),0);
+ const delta=d=>count(d,'model')-count(d,'oldest');
+ return {days:days.length,constrained_days:sum(d=>Number(d.n>k)),tickets:sum(d=>d.n),
+  reviewed:sum(d=>Math.min(k,d.n)),pending:sum(d=>d.pending),
+  hits:Object.fromEntries(rules.map(r=>[r,sum(d=>count(d,r))])),
+  vs_oldest:{better:sum(d=>Number(delta(d)>0)),tied:sum(d=>Number(delta(d)===0)),worse:sum(d=>Number(delta(d)<0))}};
+}
+const byId=id=>document.getElementById(id);
+const fmt=x=>x.toLocaleString('es-ES',{useGrouping:'always'});
+const pct=(x,y)=>(100*x/y).toLocaleString('es-ES',{minimumFractionDigits:1,maximumFractionDigits:1})+' %';
+const labels=['Más antiguas','Más reasignaciones','Regresión logística'],colors=['#647a90','#95714a','#007968'];
+const data=JSON.parse(byId('evidence').textContent);
+const short=d=>d.slice(8)+'/'+d.slice(5,7);
+const date=d=>short(d)+'/'+d.slice(0,4);
+const sign=n=>n>0?'+'+n:String(n);
+let mode='continuous',current=0;
+function showDay(i) {
+ current=i;
+ const d=data[mode].daily[i],k=Number(byId('limit').value),snap=summarize([d],k);
+ [...byId('daily').children].forEach((btn,j)=>{btn.classList.toggle('selected',j===i);btn.setAttribute('aria-pressed',String(j===i))});
+ byId('dayInfo').textContent=date(d.day)+' · '+d.n+' en cola · '+snap.reviewed+' en cada selección · Casos detectados por antigüedad ('+snap.hits.oldest+'), por reasignaciones ('+snap.hits.transfers+') y por el modelo ('+snap.hits.model+').';
+}
+function render(){
+ const k=Number(byId('limit').value),{report,daily}=data[mode],s=summarize(daily,k);
+ document.querySelectorAll('[data-k]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.k===k)));
+ document.querySelectorAll('[data-scope]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.scope===mode)));
+ byId('scope').textContent='Prueba del '+date(report.test_first)+' al '+date(report.test_last)+' · '+s.days+' días con casos. El entrenamiento usó los '+report.train_days+' días con cola anteriores.';
+ byId('number').textContent=k;
+ byId('explain').textContent='El límite obliga a elegir en '+s.constrained_days+' de '+s.days+' días. Cada método selecciona como máximo '+k+' por día, sin acumular plazas.';
+ for (const key of ['tickets','reviewed','pending'])byId(key).textContent=fmt(s[key]);
+ byId('bars').innerHTML=rules.map((r,i)=>{
+  const n=s.hits[r];
+  return '<div class="row"><span>'+labels[i]+'</span><b>'+fmt(n)+' · '+pct(n,s.reviewed)+'</b></div><div class="track"><div style="width:'+100*n/s.reviewed+'%;background:'+colors[i]+'"></div></div>';
+ }).join('');
+ const a=s.vs_oldest,net=s.hits.model-s.hits.oldest;
+ byId('caption').textContent=s.constrained_days===0?'Todos los casos caben en la revisión. Ordenarlos de otra manera no cambia la selección.':'Modelo frente a antigüedad · '+sign(net)+' casos detectados. Días con mejor resultado, '+a.better+'. Empates, '+a.tied+'. Días con peor resultado, '+a.worse+'.';
+ byId('daily').replaceChildren(...daily.map((d,i)=>{
+  const x=summarize([d],k).hits,delta=x.model-x.oldest,btn=document.createElement('button');
+  btn.className=delta>0?'up':delta<0?'down':'equal';btn.innerHTML=short(d.day)+'<b>'+sign(delta)+'</b>';
+  btn.setAttribute('aria-label',date(d.day)+', diferencia '+sign(delta));btn.onclick=()=>showDay(i);return btn
+ }));
+ showDay(current);
+}
+document.querySelectorAll('[data-scope]').forEach(btn=>btn.onclick=()=>{mode=btn.dataset.scope; current=0;render()});
+document.querySelectorAll('[data-k]').forEach(btn=>btn.onclick=()=>{byId('limit').value=btn.dataset.k;render()});
+byId('limit').oninput=render;render();
+</script></body></html>

@@ -7,6 +7,7 @@ on:
       - 'examples/morning_queue/*.py'
       - 'examples/morning_queue/requirements.txt'
       - 'examples/morning_queue/results.json'
+      - 'examples/morning_queue/index.html'
       - '.github/workflows/morning-queue.yml'
 permissions:
   contents: read
@@ -25,6 +26,7 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest -v
+      - run: python3 check_dashboard.py
       - name: Install pinned dependencies
         run: |
           python3 -m venv "$RUNNER_TEMP/triage"
