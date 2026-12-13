@@ -46,3 +46,7 @@ jobs:
           node check.cjs
           python review.py --db review.sqlite stage comparison.csv
           python review.py --db review.sqlite stage comparison.csv
+      - name: Reproduce capacity decisions and compare the browser with Python
+        run: |
+          python -m capacity.replay
+          node capacity/check.cjs

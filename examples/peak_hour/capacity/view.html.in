@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Cuándo se forma la cola? · Alejandro Montejo de Luna</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f4f4ef;color:#162e39;font:16px/1.48 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1020px,94%);margin:24px auto}header{background:#123640;color:white;padding:28px 32px;border-radius:20px}
+header p{max-width:740px;color:#dcf4f1;margin:10px 0 0}.over{letter-spacing:.11em;font-size:12px;font-weight:750;color:#8ce3cb}
+h1{font-size:clamp(30px,5vw,47px);letter-spacing:-.04em;margin:12px 0;line-height:1.10}h2{font-size:21px;letter-spacing:-.02em;margin:0 0 10px}p{margin:10px 0}
+section{margin-top:14px;padding:22px 26px;background:#fff;border:1px solid #d6dfdd;border-radius:17px}
+.row,.split,.legend,.toggle{display:flex;align-items:center;gap:10px;flex-wrap:wrap}.split{justify-content:space-between}
+button,select{background:#fff;font:inherit;font-weight:650;font-size:14px;padding:10px 13px;border:1px solid #aec4c1;color:#153e47;border-radius:9px;cursor:pointer;max-width:100%}
+button[aria-pressed=true],button:hover{background:#144954;color:white}button:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid #0b69dd;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:18px 0 12px}
+.metric{background:#f1f5f4;border-radius:12px;padding:15px 18px;font-size:14px;font-weight:600}.metric strong{display:block;font-size:clamp(24px,4.2vw,34px);line-height:1.3}
+.up{color:#963e1f}.down{color:#006452}.neutral{color:#4b6068}.small,footer,details{font-size:14px;color:#455f66}
+.legend{gap:16px;font-weight:650;font-size:14px}
+#bars{height:162px;display:grid;grid-template-columns:repeat(40,1fr);margin:12px 0 0;background:linear-gradient(transparent 49.5%,#8d9da2 49.5% 50.5%,transparent 50.5%)}
+#bars button{position:relative;padding:0;border:0;border-radius:4px;background:transparent;min-width:0}
+#bars button:hover,#bars button[aria-pressed=true]{background:#e8edeb;box-shadow:inset 0 0 0 1.6px #163f45}
+#bars i{position:absolute;left:15%;width:70%;border-radius:3px}
+.box{padding:12px 16px;border-radius:10px;margin:14px 0;background:#eff5f5}#daynote{font-weight:550}
+table{width:100%;border-collapse:collapse;font-size:15px}th,td{text-align:right;border-bottom:1px solid #e0e6e5;padding:10px 7px}
+th:first-child,td:first-child{text-align:left}th{font-size:13px;color:#3b5961}tr:last-child td{border-bottom:0}
+summary{cursor:pointer;font-weight:650;padding:9px 0}a{color:#055b67}footer{margin:20px 4px}svg{display:block;width:100%;height:auto}
+@media(max-width:620px){main{margin:10px auto}header,section{padding:17px 14px}.metrics{grid-template-columns:1fr 1fr}.metric{padding:10px 12px;font-size:13px}.metric:last-child{grid-column:span 2;display:flex;justify-content:space-between;align-items:center}
+#bars{grid-template-columns:repeat(40,18px);width:720px}.scroll{overflow-x:auto}.legend{gap:10px}td,th{font-size:12px;padding:8px 4px}.row{gap:6px}button,select{font-size:13px;padding:10px}}
+</style>
+</head>
+<body><main>
+<header>
+<div class="over">OPERACIONES &nbsp; / &nbsp; SIMULACIÓN DE COLAS</div>
+<h1>¿Cuándo se forma la cola?</h1>
+<p>Dispones de una hora de refuerzo. Puedes elegir el pico de llamadas previsto o el momento que más reduciría la cola según el modelo. ¿Qué pasa al aplicar ambas decisiones a las llamadas que llegaron?</p>
+</header>
+<section>
+<div class="split"><b>Capacidad base simulada</b>
+<div class="toggle" role="group" aria-label="Capacidad simulada"><button data-p="95">95 %</button><button data-p="100">100 %</button><button data-p="105">105 %</button></div></div>
+<p class="small">El 100 % equivale a la demanda media de cada media hora en 124 días de entrenamiento. El refuerzo añade capacidad para 60 llamadas por media hora durante una hora. En ambos casos se usa la misma previsión ridge.</p>
+<div aria-live="polite">
+<div class="metrics">
+<div class="metric">Elegir por volumen<strong id="vol"></strong></div>
+<div class="metric">Elegir por cola<strong id="que"></strong></div>
+<div class="metric">Cambio en la cola media<strong id="delta"></strong></div>
+</div>
+<p class="small">Media de llamadas pendientes al final de cada media hora. Se comparan 1.120 cierres en 40 jornadas históricas. Cuanto menos, mejor.</p>
+<p id="verdict"></p>
+</div>
+</section>
+<section>
+<h2>El efecto en cada jornada</h2>
+<div class="legend" id="legend"></div>
+<div class="scroll"><div id="bars" role="group" aria-label="Diferencia en la cola media por fecha. Selecciona una barra."></div></div>
+<p class="small">De agosto a octubre de 2003. Cada barra muestra la diferencia diaria al elegir por cola en vez de por volumen. Selecciona un día para ver sus dos horarios.</p>
+<div class="split">
+<select id="day" aria-label="Jornada"></select>
+<div class="row"><button id="best">Mayor mejora</button><button id="worst">Mayor empeoramiento</button></div>
+</div>
+<div id="daynote" class="box" aria-live="polite"></div>
+<div class="legend"><span style="color:#1752a7">━ Por volumen</span><span style="color:#974315">┄ Por cola</span><span class="neutral">Pendientes al cierre de cada bloque</span></div>
+<div id="chart"></div>
+<details><summary>Ver las 28 medias horas de este día</summary>
+<table><thead><tr><th>Fin</th><th>Entradas</th><th>Capacidad base</th><th>Cola por volumen</th><th>Cola por cola prevista</th></tr></thead><tbody id="hours"></tbody></table>
+<p>El asterisco indica los intervalos en los que se añade el refuerzo en cada estrategia.</p></details>
+</section>
+<section><h2>¿Y con una previsión más sencilla?</h2>
+<table><thead><tr><th>Previsión y criterio</th><th>Cola media</th><th>Media a las 21:00</th></tr></thead><tbody id="all"></tbody></table>
+<details><summary>Supuestos y límites</summary>
+<p>Los recuentos proceden de una centralita bancaria de 2003. Las últimas 40 jornadas se usaron ya para estudiar la demanda. Este segundo análisis es exploratorio. Las dos previsiones se calculan antes de conocer las entradas del día, con datos de jornadas ya terminadas.</p>
+<p>Se comparan 27 inicios posibles entre las 07:00 y las 20:00. El criterio de cola minimiza la suma de pendientes previstos en los 28 bloques. Si hay empate, se prefiere el mayor volumen en la hora elegida y luego el primer inicio.</p>
+<p>Al terminar cada bloque se restan las plazas disponibles a las llamadas pendientes más las entradas. El mínimo es cero. Las plazas sin usar se pierden y el día siguiente empieza sin cola. No se simulan abandonos ni reintentos. Una llamada pendiente puede aparecer en varios cierres. Se desconoce la plantilla real y cuánto esperó cada persona.</p>
+</details>
+</section>
+<footer class="split"><span>Alejandro Montejo de Luna</span><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/main/examples/peak_hour/capacity">Código y metodología</a><a href="https://pkg.robjhyndman.com/fpp3/reference/bank_calls.html">Fuente · Jonathan Weinberg</a></footer>
+</main>
+<script id="data" type="application/json">__REPORT__</script>
+<script>
+'use strict';
+const el=id=>document.getElementById(id), data=JSON.parse(el('data').textContent);
+const fmt=(x,n=1)=>x.toLocaleString('es-ES',{minimumFractionDigits:n,maximumFractionDigits:n});
+const sign=(x,n=1)=>(x>0?'+':x<0?'−':'')+fmt(Math.abs(x),n);
+const clock=i=>String(7+Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00');
+const slot=i=>clock(i)+'–'+clock(i+2);
+const label=d=>d.day.split('-').reverse().join('/');
+const sum=a=>a.reduce((x,y)=>x+y,0);
+const boost=(s,i)=>s!==null&&i>=s&&i<s+2;
+const picker=el('day'), buttons=[...document.querySelectorAll('[data-p]')];
+const names=['Sin refuerzo','Perfil semanal · volumen','Perfil semanal · cola','Ridge · volumen','Ridge · cola'];
+let scenario='100', days=[], chosen=0;
+function calculate(d,k){
+  const starts=d.starts[k],base=data.capacity[k];
+  const lines=starts.map(s=>{
+    let q=0;
+    return d.calls.map((c,i)=>q=Math.max(0,q+c-base[i]-(boost(s,i)?data.extra:0)));
+  });
+  const totals=lines.map(sum);
+  return {...d,starts,lines,totals,diff:(totals[4]-totals[3])/28};
+}
+function chart(d){
+  const a=d.lines[3],b=d.lines[4],max=Math.max(1,...a,...b),step=Math.ceil(max/4);
+  const x=i=>58+i*26, y=v=>195-168*v/(step*4);
+  let s='<svg role="img" aria-label="Evolución de la cola simulada para los dos horarios. Los valores figuran en la tabla inferior." viewBox="0 0 780 230" font-size="15" fill="#435960">';
+  for(let i=0;i<=4;i++)s+='<path stroke="#d7e1e3" d="M58 '+y(i*step)+'H760"/><text x="50" y="'+(y(i*step)+5)+'" text-anchor="end">'+i*step+'</text>';
+  for(const i of [1,7,13,19,25,27])s+='<text x="'+x(i)+'" y="221" text-anchor="middle">'+clock(i+1)+'</text>';
+  function path(line,color,dash){
+    return '<polyline fill="none" stroke="'+color+'" stroke-width="3.5" stroke-dasharray="'+dash+'" points="'+line.map((v,i)=>x(i)+','+y(v)).join(' ')+'"/>';
+  }
+  el('chart').innerHTML=s+path(a,'#1752a7','none')+path(b,'#ad4b19','8 5')+'</svg>';
+}
+function selectDay(i){
+  chosen=i;picker.value=String(i);
+  const d=days[i],p=d.starts[3],q=d.starts[4];
+  el('daynote').textContent=label(d)+' · Por volumen, '+slot(p)+' · Por cola, '+slot(q)+'. Diferencia media de '+sign(d.diff)+' llamadas pendientes.';
+  for(const b of el('bars').children)b.setAttribute('aria-pressed',String(Number(b.dataset.i)===i));
+  chart(d);
+  el('hours').innerHTML=d.calls.map((v,j)=>'<tr><td>'+clock(j+1)+'</td><td>'+v+'</td><td>'+data.capacity[scenario][j]+'</td><td>'+d.lines[3][j]+(boost(p,j)?' *':'')+'</td><td>'+d.lines[4][j]+(boost(q,j)?' *':'')+'</td></tr>').join('');
+}
+function extreme(best){
+  const diffs=days.map(d=>d.diff);
+  selectDay(diffs.indexOf((best?Math.min:Math.max)(...diffs)));
+}
+function draw(k){
+  scenario=k;
+  for(const b of buttons)b.setAttribute('aria-pressed',String(b.dataset.p===k));
+  days=data.days.map(d=>calculate(d,k));
+  const stats=data.policies.map((p,i)=>data.summary[k][p]),a=stats[3],b=stats[4];
+  el('vol').textContent=fmt(a.area/1120);
+  el('que').textContent=fmt(b.area/1120);
+  el('delta').textContent=sign(100*(b.area/a.area-1),2)+' %';
+  el('delta').className=b.area>a.area?'up':'down';
+  const good=days.filter(d=>d.diff<0),bad=days.filter(d=>d.diff>0);
+  el('verdict').textContent='En los '+good.length+' días que mejoraron, la cola media bajó en '+fmt(-sum(good.map(d=>d.diff))/good.length)+' llamadas. En los '+bad.length+' que empeoraron, subió en '+fmt(sum(bad.map(d=>d.diff))/bad.length)+'.';
+  el('legend').innerHTML='<span class="down">↓ '+b.better+' mejoran</span><span class="neutral">= '+b.tie+' empatan</span><span class="up">↑ '+b.worse+' empeoran</span>';
+  const max=Math.max(1,...days.map(d=>Math.abs(d.diff)));
+  const bars=el('bars');bars.replaceChildren();
+  days.forEach((d,i)=>{
+    const btn=document.createElement('button'),v=d.diff;
+    btn.dataset.i=String(i);btn.title=label(d)+' · '+sign(v)+' pendientes';
+    btn.setAttribute('aria-label',btn.title);
+    btn.innerHTML='<i style="'+(v>0?'bottom':'top')+':50%;height:'+Math.max(1.7,Math.abs(v)*48/max)+'%;background:'+(v>0?'#b55026':v<0?'#087668':'#829393')+'"></i>';
+    btn.addEventListener('click',()=>selectDay(i));bars.appendChild(btn);
+  });
+  el('all').innerHTML=stats.map((s,i)=>'<tr><td>'+names[i]+'</td><td>'+fmt(s.area/1120)+'</td><td>'+fmt(s.closing/40)+'</td></tr>').join('');
+  selectDay(chosen);
+}
+days=data.days;
+days.forEach((d,i)=>picker.add(new Option(label(d),String(i))));
+picker.addEventListener('change',()=>selectDay(Number(picker.value)));
+el('best').addEventListener('click',()=>extreme(true));
+el('worst').addEventListener('click',()=>extreme(false));
+for(const b of buttons)b.addEventListener('click',()=>draw(b.dataset.p));
+draw('100');extreme(false);
+</script>
+</body></html>
