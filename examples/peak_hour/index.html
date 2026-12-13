@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="es">
+<head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>La hora de refuerzo · Laboratorio de previsión</title>
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:light;--text:#142f48;--sub:#435b6c;--paper:#f0f4f4;--line:#d5e0e4;--blue:#184eb0;--warm:#994007;--teal:#026655;--mint:#97e5d4}
+body{margin:0;background:var(--paper);color:var(--text);font:16px/1.49 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+header{background:#102e47;color:white}header>div,main{max-width:1070px;margin:auto;padding:16px 24px}
+header>div,.row,.controls{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header>div{font-size:14px}
+a{color:var(--blue);text-decoration-thickness:1px;text-underline-offset:3px;font-weight:640}
+header a{color:var(--mint)}
+h1,h2,p{margin:0}h1{font-size:clamp(32px,4.6vw,50px);line-height:1.04;letter-spacing:-.043em;margin:8px 0 12px}
+h2{font-size:21px;line-height:1.22;letter-spacing:-.025em}
+p,.small{color:var(--sub)}
+.small{font-size:14px}
+.intro{margin:11px 0 20px}
+.intro p{max-width:76ch;font-size:17px}
+.eyebrow{font-size:12px;color:var(--teal);font-weight:770;letter-spacing:.11em}
+.panel{padding:21px 23px;border:1px solid var(--line);border-radius:18px;background:white;margin:14px 0}
+.segment{display:flex;gap:5px;flex-wrap:wrap}
+button,select{font:inherit;font-weight:640;font-size:14.5px;cursor:pointer;background:white;color:var(--text);border:1px solid #9db1be;border-radius:10px;padding:10px 13px;min-height:43px;max-width:100%}
+button[aria-pressed=true],button.strong{background:var(--text);color:white;border-color:var(--text)}
+button:hover,select:hover{border-color:var(--blue);box-shadow:0 0 0 1px var(--blue)}
+button:focus-visible,select:focus-visible,a:focus-visible,summary:focus-visible{outline:3px solid #e5852d;outline-offset:3px}
+.metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.box{padding:17px 18px;border-radius:13px;background:#edf3fb}
+.box:first-child{background:#e2f5ee}
+.box:nth-child(2){background:#fff1df}
+.box b{display:block;font-size:30px;letter-spacing:-.04em;margin:4px 0;line-height:1.14}
+.box strong{font-size:14px}
+.good{color:var(--teal)}
+.bad{color:var(--warm)}
+.note{margin-top:14px;color:var(--sub);font-size:15px;max-width:90ch}
+.controls{margin:14px 0}
+.legend{display:flex;flex-wrap:wrap;gap:10px 22px;font-size:14px}
+.key{display:inline-block;width:10px;height:10px;border-radius:2px;margin-right:6px}
+#bars{margin:14px 4px 0}
+#bars svg{display:block;width:100%;height:auto;overflow:visible}
+#detail{background:#f0f4f7;padding:12px 15px;border-radius:10px;font-size:15px;margin-top:12px}
+table{width:100%;border-collapse:collapse;text-align:right;margin:13px 0;font-size:15.5px}
+th,td{padding:11px 9px;border-bottom:1px solid var(--line)}
+th:first-child{text-align:left}
+thead{font-size:13px;color:var(--sub)}
+tbody tr:last-child{background:#eaf1ff}
+#exportrow{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px}
+details{margin-top:12px;padding:9px 0}
+summary{font-weight:670;cursor:pointer}
+details p{font-size:15px;margin:9px 0}
+footer{padding:16px 2px;color:var(--sub);font-size:14px}
+@media(max-width:720px){
+header>div,main{padding:13px}.panel{padding:15px 13px}.box{padding:11px 12px;display:grid;grid-template-columns:1fr auto;gap:1px 5px}
+.box b{font-size:23px;margin:0;grid-row:1/3;grid-column:2;align-self:center}
+.box strong{font-size:14px}
+.box .small{font-size:13px}
+.segment{width:100%}.segment button{flex:1;padding:8px 6px}
+.metrics{grid-template-columns:1fr;gap:8px}
+.controls{gap:7px}.controls select{width:100%}
+.legend{font-size:13px;gap:3px 14px}
+h2{font-size:19px}table{font-size:13px}th,td{padding:9px 4px}thead{font-size:12px}
+th:first-child{width:33%}
+#exportrow select{flex-grow:1}#exportrow button{flex-grow:1}
+}
+</style></head>
+<body>
+<header><div><b>Operaciones &nbsp; / &nbsp; Atención telefónica</b><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/main/examples/peak_hour">Código y pruebas ↗</a></div></header>
+<main>
+<section class="intro">
+<div class="eyebrow">PREVISIÓN DE DEMANDA · 40 JORNADAS DE PRUEBA</div>
+<h1>¿Cuándo reforzar el equipo?</h1>
+<p>Compara un horario semanal con una hora de inicio elegida por un modelo cada día. Ambos disponen del mismo tiempo de apoyo. ¿Qué estrategia coincide con más llamadas?</p>
+</section>
+<section class="panel">
+<div class="row"><h2>Duración del refuerzo</h2>
+<div class="segment" role="group" aria-label="Duración">
+<button data-min="30" aria-pressed="false">30 min</button><button data-min="60" aria-pressed="true">60 min</button><button data-min="90" aria-pressed="false">90 min</button>
+</div></div>
+<div class="metrics" aria-live="polite">
+<div class="box"><strong>Error medio del modelo</strong><b class="good" id="err"></b><span class="small">frente al plan semanal</span></div>
+<div class="box"><strong>Llamadas en la franja</strong><b class="bad" id="diff"></b><span class="small">de diferencia en 40 días</span></div>
+<div class="box"><strong>Horarios distintos</strong><b id="moves"></b><span class="small">respecto al plan semanal</span></div>
+</div>
+<p class="note" id="note"></p>
+</section>
+<section class="panel">
+<h2>Qué ocurrió cada día</h2>
+<div class="controls">
+<select id="day" aria-label="Jornada de prueba"></select>
+<div class="segment"><button id="win">Mayor ventaja del modelo</button><button id="lose">Mayor desventaja</button></div>
+</div>
+<div class="legend">
+<span><i class="key" style="background:#a5b8c5"></i>Llamadas por media hora</span>
+<b style="color:#184eb0"><i class="key" style="background:#184eb0"></i>Plan semanal</b>
+<b style="color:#994007"><i class="key" style="background:#b24c0d"></i>Modelo ridge</b>
+</div>
+<div id="bars"></div>
+<div id="detail" aria-live="polite"></div>
+</section>
+<section class="panel">
+<h2>Resultados del periodo completo</h2>
+<table aria-label="Comparación de estrategias">
+<thead><tr><th>Estrategia</th><th>Error medio¹</th><th>Llamadas en la franja</th><th>Días con cambio²</th></tr></thead>
+<tbody id="table"></tbody></table>
+<p class="small">¹ Llamadas de error absoluto medio por media hora. Se evalúan las mismas 1.120 medias horas, elijas la duración que elijas.<br>² Comparación con el plan semanal. Se cuentan días, sin valorar el coste de cambiar el horario.</p>
+<p id="upper" class="note"></p>
+<div id="exportrow">
+<select aria-label="Método que se quiere exportar" id="method">
+<option value="fixed">Hora fija</option><option value="weekday" selected>Plan semanal</option><option value="median4">Mediana reciente</option><option value="ridge">Modelo ridge</option>
+</select>
+<button class="strong" id="save">Descargar horario CSV</button></div>
+<p class="small" id="fileinfo">Ejemplo histórico de 40 días, con fechas y horas locales. No modifica turnos reales.</p>
+<details><summary>Datos, decisiones y límites</summary>
+<p>Se utilizaron 164 jornadas de 2003. Las primeras 124 sirvieron para fijar el horario diario, el plan por día de la semana y los coeficientes del modelo. El resto se reservó para la prueba. Antes de cada jornada, el modelo y la mediana reciente pueden usar datos de días ya terminados. Se conservan las fechas reales aunque falten días.</p>
+<p>La hora fija usa el perfil medio de todas las jornadas iniciales. El plan semanal estima un perfil por día de la semana. La mediana reciente usa las cuatro últimas fechas del mismo día de la semana. La regresión ridge combina calendario, franja e historial. Cada estrategia elige el bloque consecutivo de mayor volumen previsto. En caso de empate se elige el más temprano.</p>
+<p>La prueba principal dura 60 minutos. Las opciones de 30 y 90 minutos permiten comprobar la sensibilidad del resultado. Los recuentos se agrupan entre las 07:00 y las 21:00. No se estiman tiempos de espera, ahorro ni llamadas adicionales atendidas.</p>
+<p><a href="https://pkg.robjhyndman.com/fpp3/reference/bank_calls.html">Serie de Jonathan Weinberg</a> · <a href="https://robjhyndman.com/data/callcenter.txt">Fuente original</a> · <a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/main/examples/peak_hour">Código en Python</a></p>
+</details>
+</section>
+<footer>Alejandro Montejo de Luna · IA aplicada a procesos de empresa</footer>
+</main>
+<script id="data" type="application/json">{"source_sha256":"824679737a3df270ff45f9f6acf910edc9a99dcb71f0131afeb1ddb69f2d0b09","train_days":124,"train_end":"2003-08-27","mae":{"fixed":100.56,"weekday":79.33,"median4":79.5,"ridge":64.74},"summary":{"30":{"fixed":{"calls":66852,"delta":119,"different":16,"wins":11,"losses":5,"ties":24},"weekday":{"calls":66733,"delta":0,"different":0,"wins":0,"losses":0,"ties":40},"median4":{"calls":66187,"delta":-546,"different":23,"wins":7,"losses":16,"ties":17},"ridge":{"calls":66528,"delta":-205,"different":23,"wins":10,"losses":13,"ties":17},"oracle":{"calls":68824,"delta":2091,"different":33,"wins":33,"losses":0,"ties":7}},"60":{"fixed":{"calls":133844,"delta":322,"different":7,"wins":5,"losses":2,"ties":33},"weekday":{"calls":133522,"delta":0,"different":0,"wins":0,"losses":0,"ties":40},"median4":{"calls":132739,"delta":-783,"different":19,"wins":5,"losses":14,"ties":21},"ridge":{"calls":133143,"delta":-379,"different":16,"wins":7,"losses":9,"ties":24},"oracle":{"calls":135678,"delta":2156,"different":29,"wins":29,"losses":0,"ties":11}},"90":{"fixed":{"calls":200264,"delta":0,"different":0,"wins":0,"losses":0,"ties":40},"weekday":{"calls":200264,"delta":0,"different":0,"wins":0,"losses":0,"ties":40},"median4":{"calls":199607,"delta":-657,"different":22,"wins":9,"losses":12,"ties":19},"ridge":{"calls":200196,"delta":-68,"different":19,"wins":7,"losses":11,"ties":22},"oracle":{"calls":201698,"delta":1434,"different":20,"wins":20,"losses":0,"ties":20}}},"days":[{"date":"2003-08-28","actual":[473,571,845,1030,1467,1600,1620,1621,1672,1536,1447,1502,1452,1436,1422,1395,1366,1430,1307,1130,952,881,857,718,602,575,471,444],"picks":{"30":{"fixed":[6,1620],"weekday":[6,1620],"median4":[6,1620],"ridge":[6,1620],"oracle":[8,1672]},"60":{"fixed":[6,3241],"weekday":[6,3241],"median4":[5,3220],"ridge":[6,3241],"oracle":[7,3293]},"90":{"fixed":[5,4841],"weekday":[5,4841],"median4":[6,4913],"ridge":[6,4913],"oracle":[6,4913]}}},{"date":"2003-08-29","actual":[685,697,1035,1380,1735,1879,1919,1959,1851,1793,1716,1646,1647,1602,1559,1537,1538,1460,1409,1181,1006,903,711,645,521,448,421,332],"picks":{"30":{"fixed":[6,1919],"weekday":[7,1959],"median4":[7,1959],"ridge":[8,1851],"oracle":[7,1959]},"60":{"fixed":[6,3878],"weekday":[6,3878],"median4":[7,3810],"ridge":[7,3810],"oracle":[6,3878]},"90":{"fixed":[5,5757],"weekday":[5,5757],"median4":[6,5729],"ridge":[6,5729],"oracle":[5,5757]}}},{"date":"2003-09-02","actual":[525,591,1048,1462,1979,2277,2274,2345,2268,2135,2094,2205,2040,1957,1942,1923,1800,1831,1669,1444,1301,1140,961,894,762,699,658,582],"picks":{"30":{"fixed":[6,2274],"weekday":[6,2274],"median4":[6,2274],"ridge":[6,2274],"oracle":[7,2345]},"60":{"fixed":[6,4619],"weekday":[5,4551],"median4":[5,4551],"ridge":[6,4619],"oracle":[6,4619]},"90":{"fixed":[5,6896],"weekday":[5,6896],"median4":[5,6896],"ridge":[5,6896],"oracle":[5,6896]}}},{"date":"2003-09-03","actual":[646,651,981,1253,1767,1874,1935,1850,1886,1840,1759,1737,1692,1680,1582,1589,1506,1577,1312,1171,969,887,830,735,656,622,565,469],"picks":{"30":{"fixed":[6,1935],"weekday":[6,1935],"median4":[7,1850],"ridge":[7,1850],"oracle":[6,1935]},"60":{"fixed":[6,3785],"weekday":[6,3785],"median4":[6,3785],"ridge":[6,3785],"oracle":[5,3809]},"90":{"fixed":[5,5659],"weekday":[5,5659],"median4":[6,5671],"ridge":[6,5671],"oracle":[6,5671]}}},{"date":"2003-09-04","actual":[531,599,877,1091,1553,1695,1793,1770,1715,1597,1641,1681,1518,1587,1510,1515,1405,1439,1329,1233,1026,953,807,753,663,538,483,474],"picks":{"30":{"fixed":[6,1793],"weekday":[6,1793],"median4":[6,1793],"ridge":[6,1793],"oracle":[6,1793]},"60":{"fixed":[6,3563],"weekday":[6,3563],"median4":[5,3488],"ridge":[6,3563],"oracle":[6,3563]},"90":{"fixed":[5,5258],"weekday":[5,5258],"median4":[6,5278],"ridge":[6,5278],"oracle":[6,5278]}}},{"date":"2003-09-05","actual":[609,649,900,1156,1664,1650,1690,1673,1672,1688,1480,1469,1501,1441,1488,1484,1359,1388,1306,1206,1017,898,765,651,575,541,470,396],"picks":{"30":{"fixed":[6,1690],"weekday":[7,1673],"median4":[7,1673],"ridge":[7,1673],"oracle":[6,1690]},"60":{"fixed":[6,3363],"weekday":[6,3363],"median4":[7,3345],"ridge":[6,3363],"oracle":[6,3363]},"90":{"fixed":[5,5013],"weekday":[5,5013],"median4":[6,5035],"ridge":[6,5035],"oracle":[6,5035]}}},{"date":"2003-09-08","actual":[385,474,807,1103,1713,1885,1872,1778,1820,1702,1792,1656,1652,1619,1639,1546,1490,1405,1433,1299,1128,951,849,722,652,665,528,510],"picks":{"30":{"fixed":[6,1872],"weekday":[7,1778],"median4":[5,1885],"ridge":[6,1872],"oracle":[5,1885]},"60":{"fixed":[6,3650],"weekday":[6,3650],"median4":[5,3757],"ridge":[6,3650],"oracle":[5,3757]},"90":{"fixed":[5,5535],"weekday":[5,5535],"median4":[5,5535],"ridge":[5,5535],"oracle":[5,5535]}}},{"date":"2003-09-09","actual":[433,567,824,1036,1530,1600,1534,1593,1595,1515,1488,1422,1370,1457,1281,1307,1260,1230,1224,1081,925,779,738,679,615,536,474,428],"picks":{"30":{"fixed":[6,1534],"weekday":[6,1534],"median4":[6,1534],"ridge":[6,1534],"oracle":[5,1600]},"60":{"fixed":[6,3127],"weekday":[5,3134],"median4":[5,3134],"ridge":[5,3134],"oracle":[7,3188]},"90":{"fixed":[5,4727],"weekday":[5,4727],"median4":[5,4727],"ridge":[5,4727],"oracle":[5,4727]}}},{"date":"2003-09-10","actual":[437,520,721,969,1321,1533,1470,1572,1453,1474,1366,1434,1417,1378,1346,1323,1276,1320,1222,1082,930,832,752,680,512,515,503,476],"picks":{"30":{"fixed":[6,1470],"weekday":[6,1470],"median4":[7,1572],"ridge":[6,1470],"oracle":[7,1572]},"60":{"fixed":[6,3042],"weekday":[6,3042],"median4":[6,3042],"ridge":[6,3042],"oracle":[6,3042]},"90":{"fixed":[5,4575],"weekday":[5,4575],"median4":[6,4495],"ridge":[6,4495],"oracle":[5,4575]}}},{"date":"2003-09-11","actual":[479,535,761,991,1371,1491,1485,1467,1430,1419,1452,1432,1533,1525,1473,1393,1333,1277,1269,1084,928,850,726,709,587,530,450,427],"picks":{"30":{"fixed":[6,1485],"weekday":[6,1485],"median4":[8,1430],"ridge":[7,1467],"oracle":[12,1533]},"60":{"fixed":[6,2952],"weekday":[6,2952],"median4":[7,2897],"ridge":[6,2952],"oracle":[12,3058]},"90":{"fixed":[5,4443],"weekday":[5,4443],"median4":[6,4382],"ridge":[6,4382],"oracle":[12,4531]}}},{"date":"2003-09-12","actual":[573,678,890,1130,1574,1685,1628,1586,1556,1564,1559,1451,1478,1486,1447,1472,1420,1456,1329,1167,950,841,719,580,523,459,372,341],"picks":{"30":{"fixed":[6,1628],"weekday":[7,1586],"median4":[8,1556],"ridge":[6,1628],"oracle":[5,1685]},"60":{"fixed":[6,3214],"weekday":[6,3214],"median4":[7,3142],"ridge":[6,3214],"oracle":[5,3313]},"90":{"fixed":[5,4899],"weekday":[5,4899],"median4":[6,4770],"ridge":[6,4770],"oracle":[5,4899]}}},{"date":"2003-09-15","actual":[417,483,895,1156,1717,1864,1914,1886,1908,1805,1801,1705,1663,1709,1722,1632,1472,1525,1446,1242,1143,923,854,808,674,614,550,492],"picks":{"30":{"fixed":[6,1914],"weekday":[7,1886],"median4":[5,1864],"ridge":[5,1864],"oracle":[6,1914]},"60":{"fixed":[6,3800],"weekday":[6,3800],"median4":[5,3778],"ridge":[5,3778],"oracle":[6,3800]},"90":{"fixed":[5,5664],"weekday":[5,5664],"median4":[5,5664],"ridge":[5,5664],"oracle":[6,5708]}}},{"date":"2003-09-16","actual":[474,511,783,1051,1500,1651,1670,1620,1693,1546,1483,1470,1433,1433,1371,1362,1277,1302,1225,1091,893,769,750,638,557,508,467,452],"picks":{"30":{"fixed":[6,1670],"weekday":[6,1670],"median4":[5,1651],"ridge":[5,1651],"oracle":[8,1693]},"60":{"fixed":[6,3290],"weekday":[5,3321],"median4":[5,3321],"ridge":[5,3321],"oracle":[5,3321]},"90":{"fixed":[5,4941],"weekday":[5,4941],"median4":[5,4941],"ridge":[5,4941],"oracle":[6,4983]}}},{"date":"2003-09-17","actual":[481,501,739,972,1352,1424,1506,1521,1431,1436,1371,1323,1365,1350,1301,1268,1326,1234,1157,1087,940,767,746,683,558,514,522,472],"picks":{"30":{"fixed":[6,1506],"weekday":[6,1506],"median4":[6,1506],"ridge":[7,1521],"oracle":[7,1521]},"60":{"fixed":[6,3027],"weekday":[6,3027],"median4":[6,3027],"ridge":[6,3027],"oracle":[6,3027]},"90":{"fixed":[5,4451],"weekday":[5,4451],"median4":[6,4458],"ridge":[5,4451],"oracle":[6,4458]}}},{"date":"2003-09-18","actual":[461,457,759,910,1302,1441,1436,1392,1385,1417,1337,1349,1366,1328,1291,1258,1231,1232,1183,1006,889,866,695,661,575,546,414,401],"picks":{"30":{"fixed":[6,1436],"weekday":[6,1436],"median4":[8,1385],"ridge":[6,1436],"oracle":[5,1441]},"60":{"fixed":[6,2828],"weekday":[6,2828],"median4":[7,2777],"ridge":[6,2828],"oracle":[5,2877]},"90":{"fixed":[5,4269],"weekday":[5,4269],"median4":[6,4213],"ridge":[6,4213],"oracle":[5,4269]}}},{"date":"2003-09-19","actual":[480,518,848,1084,1425,1597,1573,1714,1641,1559,1583,1512,1440,1450,1476,1458,1410,1454,1307,1193,1033,857,739,642,554,451,416,338],"picks":{"30":{"fixed":[6,1573],"weekday":[7,1714],"median4":[8,1641],"ridge":[6,1573],"oracle":[7,1714]},"60":{"fixed":[6,3287],"weekday":[6,3287],"median4":[7,3355],"ridge":[5,3170],"oracle":[7,3355]},"90":{"fixed":[5,4884],"weekday":[5,4884],"median4":[6,4928],"ridge":[5,4884],"oracle":[6,4928]}}},{"date":"2003-09-22","actual":[324,426,712,1107,1565,1744,1717,1824,2048,1896,1813,1742,1998,1765,1705,1652,1691,1581,1524,1336,1133,953,852,702,645,565,544,476],"picks":{"30":{"fixed":[6,1717],"weekday":[7,1824],"median4":[6,1717],"ridge":[7,1824],"oracle":[8,2048]},"60":{"fixed":[6,3541],"weekday":[6,3541],"median4":[6,3541],"ridge":[6,3541],"oracle":[8,3944]},"90":{"fixed":[5,5285],"weekday":[5,5285],"median4":[5,5285],"ridge":[6,5589],"oracle":[7,5768]}}},{"date":"2003-09-23","actual":[412,493,745,980,1420,1548,1585,1595,1537,1524,1575,1474,1439,1415,1332,1355,1312,1294,1221,1115,947,782,708,669,569,525,469,403],"picks":{"30":{"fixed":[6,1585],"weekday":[6,1585],"median4":[6,1585],"ridge":[8,1537],"oracle":[7,1595]},"60":{"fixed":[6,3180],"weekday":[5,3133],"median4":[5,3133],"ridge":[7,3132],"oracle":[6,3180]},"90":{"fixed":[5,4728],"weekday":[5,4728],"median4":[5,4728],"ridge":[6,4717],"oracle":[5,4728]}}},{"date":"2003-09-24","actual":[430,481,699,1018,1360,1449,1399,1445,1443,1400,1423,1296,1352,1323,1216,1245,1231,1208,1097,1018,872,756,651,632,555,472,451,430],"picks":{"30":{"fixed":[6,1399],"weekday":[6,1399],"median4":[7,1445],"ridge":[7,1445],"oracle":[5,1449]},"60":{"fixed":[6,2844],"weekday":[6,2844],"median4":[6,2844],"ridge":[6,2844],"oracle":[7,2888]},"90":{"fixed":[5,4293],"weekday":[5,4293],"median4":[5,4293],"ridge":[5,4293],"oracle":[5,4293]}}},{"date":"2003-09-25","actual":[441,492,701,985,1316,1426,1403,1478,1437,1402,1417,1325,1220,1314,1281,1268,1266,1298,1242,1074,922,820,724,635,546,499,433,421],"picks":{"30":{"fixed":[6,1403],"weekday":[6,1403],"median4":[6,1403],"ridge":[6,1403],"oracle":[7,1478]},"60":{"fixed":[6,2881],"weekday":[6,2881],"median4":[5,2829],"ridge":[5,2829],"oracle":[7,2915]},"90":{"fixed":[5,4307],"weekday":[5,4307],"median4":[6,4318],"ridge":[5,4307],"oracle":[6,4318]}}},{"date":"2003-09-26","actual":[513,535,1281,1227,1832,1711,1780,1700,1651,1526,1551,1519,1383,1513,1413,1392,1330,1402,1278,1087,990,837,730,614,502,388,121,97],"picks":{"30":{"fixed":[6,1780],"weekday":[7,1700],"median4":[7,1700],"ridge":[7,1700],"oracle":[4,1832]},"60":{"fixed":[6,3480],"weekday":[6,3480],"median4":[6,3480],"ridge":[7,3351],"oracle":[4,3543]},"90":{"fixed":[5,5191],"weekday":[5,5191],"median4":[5,5191],"ridge":[6,5131],"oracle":[4,5323]}}},{"date":"2003-09-29","actual":[360,428,782,1083,1619,1848,1796,1772,1818,1806,1766,1725,1646,1639,1693,1571,1663,1559,1398,1294,1037,872,838,751,687,625,606,536],"picks":{"30":{"fixed":[6,1796],"weekday":[7,1772],"median4":[8,1818],"ridge":[8,1818],"oracle":[5,1848]},"60":{"fixed":[6,3568],"weekday":[6,3568],"median4":[5,3644],"ridge":[7,3590],"oracle":[5,3644]},"90":{"fixed":[5,5416],"weekday":[5,5416],"median4":[6,5386],"ridge":[6,5386],"oracle":[5,5416]}}},{"date":"2003-09-30","actual":[524,533,884,1151,1548,1628,1671,1731,1605,1678,1590,1567,1542,1417,1415,1363,1304,1319,1175,1125,1019,873,772,642,620,557,482,521],"picks":{"30":{"fixed":[6,1671],"weekday":[6,1671],"median4":[8,1605],"ridge":[6,1671],"oracle":[7,1731]},"60":{"fixed":[6,3402],"weekday":[5,3299],"median4":[5,3299],"ridge":[5,3299],"oracle":[6,3402]},"90":{"fixed":[5,5030],"weekday":[5,5030],"median4":[6,5007],"ridge":[6,5007],"oracle":[5,5030]}}},{"date":"2003-10-01","actual":[575,591,915,1116,1589,1594,1668,1616,1676,1565,1590,1521,1442,1483,1387,1478,1302,1343,1300,1129,950,854,769,695,574,534,505,438],"picks":{"30":{"fixed":[6,1668],"weekday":[6,1668],"median4":[7,1616],"ridge":[7,1616],"oracle":[8,1676]},"60":{"fixed":[6,3284],"weekday":[6,3284],"median4":[6,3284],"ridge":[6,3284],"oracle":[7,3292]},"90":{"fixed":[5,4878],"weekday":[5,4878],"median4":[5,4878],"ridge":[5,4878],"oracle":[6,4960]}}},{"date":"2003-10-02","actual":[455,552,801,1058,1464,1496,1604,1583,1549,1555,1480,1528,1440,1394,1410,1360,1423,1399,1276,1184,1018,833,771,677,586,556,479,412],"picks":{"30":{"fixed":[6,1604],"weekday":[6,1604],"median4":[7,1583],"ridge":[7,1583],"oracle":[6,1604]},"60":{"fixed":[6,3187],"weekday":[6,3187],"median4":[6,3187],"ridge":[6,3187],"oracle":[6,3187]},"90":{"fixed":[5,4683],"weekday":[5,4683],"median4":[5,4683],"ridge":[6,4736],"oracle":[6,4736]}}},{"date":"2003-10-03","actual":[658,692,1056,1295,1705,1789,1684,1745,1741,1652,1610,1514,1565,1553,1583,1513,1500,1479,1419,1221,988,888,756,677,553,442,387,354],"picks":{"30":{"fixed":[6,1684],"weekday":[7,1745],"median4":[7,1745],"ridge":[6,1684],"oracle":[5,1789]},"60":{"fixed":[6,3429],"weekday":[6,3429],"median4":[6,3429],"ridge":[6,3429],"oracle":[4,3494]},"90":{"fixed":[5,5218],"weekday":[5,5218],"median4":[5,5218],"ridge":[5,5218],"oracle":[5,5218]}}},{"date":"2003-10-06","actual":[334,463,774,1095,1679,1846,1876,1845,1877,1819,1791,1661,1578,1647,1558,1496,1565,1490,1328,1203,1070,919,774,699,607,572,470,452],"picks":{"30":{"fixed":[6,1876],"weekday":[7,1845],"median4":[8,1877],"ridge":[8,1877],"oracle":[8,1877]},"60":{"fixed":[6,3721],"weekday":[6,3721],"median4":[5,3722],"ridge":[7,3722],"oracle":[5,3722]},"90":{"fixed":[5,5567],"weekday":[5,5567],"median4":[6,5598],"ridge":[6,5598],"oracle":[6,5598]}}},{"date":"2003-10-07","actual":[391,477,739,949,1428,1530,1538,1628,1586,1529,1574,1387,1421,1348,1314,1299,1246,1198,1141,1018,885,776,735,594,598,556,478,440],"picks":{"30":{"fixed":[6,1538],"weekday":[6,1538],"median4":[6,1538],"ridge":[7,1628],"oracle":[7,1628]},"60":{"fixed":[6,3166],"weekday":[5,3068],"median4":[5,3068],"ridge":[6,3166],"oracle":[7,3214]},"90":{"fixed":[5,4696],"weekday":[5,4696],"median4":[5,4696],"ridge":[5,4696],"oracle":[6,4752]}}},{"date":"2003-10-08","actual":[442,473,741,973,1260,1488,1452,1449,1447,1434,1360,1347,1368,1298,1281,1307,1229,1256,1238,1101,819,793,679,611,561,471,459,401],"picks":{"30":{"fixed":[6,1452],"weekday":[6,1452],"median4":[7,1449],"ridge":[7,1449],"oracle":[5,1488]},"60":{"fixed":[6,2901],"weekday":[6,2901],"median4":[6,2901],"ridge":[6,2901],"oracle":[5,2940]},"90":{"fixed":[5,4389],"weekday":[5,4389],"median4":[5,4389],"ridge":[6,4348],"oracle":[5,4389]}}},{"date":"2003-10-09","actual":[415,489,733,1013,1384,1419,1506,1432,1502,1472,1421,1323,1366,1252,1289,1339,1231,1195,1165,1081,900,778,709,618,534,516,399,418],"picks":{"30":{"fixed":[6,1506],"weekday":[6,1506],"median4":[7,1432],"ridge":[6,1506],"oracle":[6,1506]},"60":{"fixed":[6,2938],"weekday":[6,2938],"median4":[6,2938],"ridge":[6,2938],"oracle":[8,2974]},"90":{"fixed":[5,4357],"weekday":[5,4357],"median4":[5,4357],"ridge":[5,4357],"oracle":[6,4440]}}},{"date":"2003-10-10","actual":[443,499,791,1031,1417,1490,1481,1613,1460,1523,1429,1357,1367,1411,1311,1457,1400,1334,1189,1151,917,837,709,573,485,396,346,330],"picks":{"30":{"fixed":[6,1481],"weekday":[7,1613],"median4":[7,1613],"ridge":[7,1613],"oracle":[7,1613]},"60":{"fixed":[6,3094],"weekday":[6,3094],"median4":[6,3094],"ridge":[6,3094],"oracle":[6,3094]},"90":{"fixed":[5,4584],"weekday":[5,4584],"median4":[5,4584],"ridge":[5,4584],"oracle":[7,4596]}}},{"date":"2003-10-13","actual":[377,451,809,1141,1723,1894,1905,1861,1831,1861,1737,1759,1671,1655,1573,1437,1532,1437,1393,1211,1043,907,830,742,650,669,602,522],"picks":{"30":{"fixed":[6,1905],"weekday":[7,1861],"median4":[8,1831],"ridge":[8,1831],"oracle":[6,1905]},"60":{"fixed":[6,3766],"weekday":[6,3766],"median4":[7,3692],"ridge":[7,3692],"oracle":[5,3799]},"90":{"fixed":[5,5660],"weekday":[5,5660],"median4":[6,5597],"ridge":[6,5597],"oracle":[5,5660]}}},{"date":"2003-10-15","actual":[517,564,921,1232,1607,2091,1928,1943,1901,1743,1733,1623,1591,1614,1565,1456,1385,1353,1300,1163,978,806,715,662,526,468,448,478],"picks":{"30":{"fixed":[6,1928],"weekday":[6,1928],"median4":[7,1943],"ridge":[6,1928],"oracle":[5,2091]},"60":{"fixed":[6,3871],"weekday":[6,3871],"median4":[6,3871],"ridge":[6,3871],"oracle":[5,4019]},"90":{"fixed":[5,5962],"weekday":[5,5962],"median4":[5,5962],"ridge":[5,5962],"oracle":[5,5962]}}},{"date":"2003-10-16","actual":[519,592,855,1160,1591,1670,1643,1664,1591,1527,1458,1518,1416,1405,1311,1379,1329,1340,1247,1173,993,860,722,671,599,544,480,401],"picks":{"30":{"fixed":[6,1643],"weekday":[6,1643],"median4":[6,1643],"ridge":[6,1643],"oracle":[5,1670]},"60":{"fixed":[6,3307],"weekday":[6,3307],"median4":[6,3307],"ridge":[5,3313],"oracle":[5,3313]},"90":{"fixed":[5,4977],"weekday":[5,4977],"median4":[6,4898],"ridge":[5,4977],"oracle":[5,4977]}}},{"date":"2003-10-17","actual":[612,651,1054,1306,1666,1786,1803,1650,1613,1592,1535,1502,1438,1461,1424,1485,1356,1328,1284,1143,958,759,634,577,504,455,374,331],"picks":{"30":{"fixed":[6,1803],"weekday":[7,1650],"median4":[7,1650],"ridge":[7,1650],"oracle":[6,1803]},"60":{"fixed":[6,3453],"weekday":[6,3453],"median4":[7,3263],"ridge":[6,3453],"oracle":[5,3589]},"90":{"fixed":[5,5239],"weekday":[5,5239],"median4":[5,5239],"ridge":[5,5239],"oracle":[4,5255]}}},{"date":"2003-10-20","actual":[296,395,761,1042,1662,1790,1845,1772,1693,1716,1703,1697,1669,1526,1569,1584,1513,1461,1388,1239,1039,916,854,727,666,598,599,499],"picks":{"30":{"fixed":[6,1845],"weekday":[7,1772],"median4":[8,1693],"ridge":[5,1790],"oracle":[6,1845]},"60":{"fixed":[6,3617],"weekday":[6,3617],"median4":[8,3409],"ridge":[5,3635],"oracle":[5,3635]},"90":{"fixed":[5,5407],"weekday":[5,5407],"median4":[7,5181],"ridge":[5,5407],"oracle":[5,5407]}}},{"date":"2003-10-21","actual":[384,446,686,978,1467,1592,1638,1636,1716,1603,1492,1562,1433,1415,1414,1332,1335,1367,1583,1552,1719,1339,1009,873,709,637,531,547],"picks":{"30":{"fixed":[6,1638],"weekday":[6,1638],"median4":[6,1638],"ridge":[7,1636],"oracle":[20,1719]},"60":{"fixed":[6,3274],"weekday":[5,3230],"median4":[6,3274],"ridge":[6,3274],"oracle":[7,3352]},"90":{"fixed":[5,4866],"weekday":[5,4866],"median4":[6,4990],"ridge":[5,4866],"oracle":[6,4990]}}},{"date":"2003-10-22","actual":[366,477,693,975,1370,1518,1510,1563,1511,1471,1509,1450,1345,1415,1348,1342,1337,1214,1210,1089,934,738,652,610,544,492,451,407],"picks":{"30":{"fixed":[6,1510],"weekday":[6,1510],"median4":[8,1511],"ridge":[5,1518],"oracle":[7,1563]},"60":{"fixed":[6,3073],"weekday":[6,3073],"median4":[5,3028],"ridge":[5,3028],"oracle":[7,3074]},"90":{"fixed":[5,4591],"weekday":[5,4591],"median4":[6,4584],"ridge":[5,4591],"oracle":[5,4591]}}},{"date":"2003-10-23","actual":[401,493,694,940,1318,1437,1469,1482,1437,1469,1398,1394,1281,1394,1277,1411,1269,1352,1230,1098,974,786,703,627,574,559,481,412],"picks":{"30":{"fixed":[6,1469],"weekday":[6,1469],"median4":[6,1469],"ridge":[6,1469],"oracle":[7,1482]},"60":{"fixed":[6,2951],"weekday":[6,2951],"median4":[6,2951],"ridge":[6,2951],"oracle":[6,2951]},"90":{"fixed":[5,4388],"weekday":[5,4388],"median4":[6,4388],"ridge":[6,4388],"oracle":[5,4388]}}},{"date":"2003-10-24","actual":[486,562,791,1117,1400,1490,1632,1618,1489,1490,1487,1461,1356,1439,1426,1423,1369,1334,1220,1168,892,758,700,595,461,448,378,356],"picks":{"30":{"fixed":[6,1632],"weekday":[7,1618],"median4":[5,1490],"ridge":[6,1632],"oracle":[6,1632]},"60":{"fixed":[6,3250],"weekday":[6,3250],"median4":[5,3122],"ridge":[5,3122],"oracle":[6,3250]},"90":{"fixed":[5,4740],"weekday":[5,4740],"median4":[4,4522],"ridge":[5,4740],"oracle":[5,4740]}}}]}</script>
+<script>
+'use strict';
+const byId=id=>document.getElementById(id);
+const {days,summary,mae}=JSON.parse(byId('data').textContent);
+const names={fixed:'Hora fija',weekday:'Plan semanal',median4:'Mediana reciente',ridge:'Modelo ridge'};
+const num=x=>String(x).replace(/\B(?=(\d{3})+(?!\d))/g,'.');
+const dec=(x,n=2)=>Number(x).toFixed(n).replace('.',',');
+const signed=x=>(x<0?'−':x>0?'+':'')+num(Math.abs(x));
+const time=i=>String(7+Math.floor(i/2)).padStart(2,'0')+':'+(i%2?'30':'00');
+const stamp=s=>new Date(s+'T12:00:00Z').toLocaleDateString('es-ES',{weekday:'long',day:'numeric',month:'long',year:'numeric',timeZone:'UTC'});
+const picker=byId('day');
+days.forEach((d,i)=>picker.add(new Option(stamp(d.date),String(i))));
+let duration=60;
+function delta(d){const w=d.picks[duration];return w.ridge[1]-w.weekday[1]}
+function extreme(direction){
+  let best=0;
+  days.forEach((d,i)=>{if(direction*delta(d)>direction*delta(days[best]))best=i});
+  picker.value=String(best);
+  showDay();
+}
+function showDay(){
+  const day=days[Number(picker.value)], w=day.picks[duration];
+  const span=duration/30;
+  const describe=m=>time(w[m][0])+'–'+time(w[m][0]+span)+' · '+num(w[m][1])+' llamadas';
+  const narrow=byId('bars').clientWidth<580;
+  const width=narrow?390:850, left=narrow?44:54, step=(width-left-11)/28;
+  const h=narrow?207:225, y0=130;
+  const cap=500*Math.ceil(Math.max(...day.actual)/500);
+  let str='<svg role="img" aria-label="Llamadas observadas y dos franjas elegidas" viewBox="0 0 '+width+' '+h+'">';
+  function rect(x,y,b,t,c){return '<rect x="'+x+'" y="'+y+'" width="'+b+'" height="'+t+'" rx="2" fill="'+c+'"/>'}
+  function label(x,y,txt,a='middle',c='#435b6c'){return '<text x="'+x+'" y="'+y+'" font-size="'+(narrow?12:14)+'" text-anchor="'+a+'" fill="'+c+'">'+txt+'</text>'}
+  for(const v of [0,cap/2,cap]){
+    let y=y0-v*112/cap;
+    str+=rect(left,y,28*step,1,'#d7e3e7')+label(left-6,y+4,num(v),'end');
+  }
+  day.actual.forEach((v,i)=>{
+    const x=left+i*step, height=v*112/cap;
+    str+='<g><title>'+time(i)+' · '+num(v)+' llamadas</title>'+rect(x+1,y0-height,step-2,height,'#a5b8c5')+'</g>';
+  });
+  for (const [m,y,c,txt] of [['weekday',141,'#184eb0','Plan'],['ridge',159,'#b24c0d','IA']]){
+    str+=label(left-5,y+10,txt,'end',c)+rect(left+step*w[m][0],y,span*step,12,c);
+  }
+  for(let i=0;i<=28;i+=4)str+=label(left+i*step,193,time(i).slice(0,2)+(narrow?'':' h'),i===28?'end':'middle');
+  byId('bars').innerHTML=str+'</svg>';
+  byId('detail').innerHTML='<b>Plan semanal</b> &nbsp; '+describe('weekday')+'<br><b>Modelo ridge</b> &nbsp; '+describe('ridge')+'<br><b>Diferencia</b> &nbsp; '+signed(delta(day))+' llamadas en la franja.';
+}
+function draw(minutes){
+  duration=minutes;
+  const stats=summary[minutes], m=stats.ridge;
+  document.querySelectorAll('[data-min]').forEach(b=>b.setAttribute('aria-pressed',String(Number(b.dataset.min)===minutes)));
+  byId('err').textContent='−'+dec(100*(1-mae.ridge/mae.weekday),1)+' %';
+  byId('diff').textContent=signed(m.delta);
+  byId('moves').textContent=m.different+' de '+days.length;
+  byId('note').textContent='La franja del modelo coincidió con más llamadas en '+m.wins+' jornadas, menos en '+m.losses+' y las mismas en '+m.ties+'. Estos datos describen la demanda en ese horario, no cuántas llamadas más se podrían atender.';
+  byId('table').innerHTML=Object.keys(names).map(k=>'<tr><th scope="row">'+names[k]+'</th><td>'+dec(mae[k])+'</td><td>'+num(stats[k].calls)+'</td><td>'+stats[k].different+'</td></tr>').join('');
+  byId('upper').textContent='Incluso sabiendo de antemano qué iba a pasar, la mejor franja posible habría reunido '+num(stats.oracle.calls)+' llamadas. Es un '+dec(100*stats.oracle.delta/stats.weekday.calls,1)+' % más que el plan semanal.';
+  showDay();
+}
+function schedule(method,minutes){
+  if(!Object.hasOwn(names,method)||![30,60,90].includes(minutes))throw Error('Opción inválida');
+  const csv=['service_date,local_start,local_end,method'];
+  for(const d of days){
+    const i=d.picks[minutes][method][0];
+    csv.push([d.date,time(i),time(i+minutes/30),method].join(','));
+  }
+  return csv.join('\n')+'\n';
+}
+byId('save').addEventListener('click',()=>{
+  const m=byId('method').value;
+  const url=URL.createObjectURL(new Blob([schedule(m,duration)],{type:'text/csv;charset=utf-8'}));
+  const a=document.createElement('a');
+  a.href=url;
+  a.download='refuerzo_'+m+'_'+duration+'min.csv';
+  document.body.appendChild(a);a.click();a.remove();
+  setTimeout(()=>URL.revokeObjectURL(url),2000);
+});
+picker.addEventListener('change',showDay);
+byId('win').addEventListener('click',()=>extreme(1));
+byId('lose').addEventListener('click',()=>extreme(-1));
+document.querySelectorAll('[data-min]').forEach(b=>b.addEventListener('click',()=>draw(Number(b.dataset.min))));
+window.addEventListener('resize',showDay);
+picker.value='0';draw(60);extreme(-1);
+</script>
+</body></html>
