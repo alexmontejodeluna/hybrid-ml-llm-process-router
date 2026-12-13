@@ -5,6 +5,8 @@ on:
     branches: [main]
     paths:
       - 'examples/morning_queue/*.py'
+      - 'examples/morning_queue/requirements.txt'
+      - 'examples/morning_queue/results.json'
       - '.github/workflows/morning-queue.yml'
 permissions:
   contents: read
@@ -23,4 +25,12 @@ jobs:
         with:
           persist-credentials: false
       - run: python3 -m unittest -v
-      - run: python3 queue_data.py
+      - name: Install pinned dependencies
+        run: |
+          python3 -m venv "$RUNNER_TEMP/triage"
+          "$RUNNER_TEMP/triage/bin/pip" install --only-binary=:all: -r requirements.txt
+      - name: Replay all decisions from UCI 498
+        run: |
+          set -o pipefail
+          "$RUNNER_TEMP/triage/bin/python" evaluate.py | tee "$RUNNER_TEMP/replay.txt"
+          grep '^REPORT ' "$RUNNER_TEMP/replay.txt" >> "$GITHUB_STEP_SUMMARY"

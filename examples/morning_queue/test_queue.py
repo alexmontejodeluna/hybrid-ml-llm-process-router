@@ -2,6 +2,7 @@ import unittest
 from dataclasses import replace
 from datetime import datetime, timedelta
 
+from evaluate import continuous, rank, split, summarize
 from queue_data import DAY, Event, review_time, target, to_snapshot
 
 
@@ -46,3 +47,41 @@ class SnapshotTests(unittest.TestCase):
         self.assertEqual(set(x), {"age", "idle", "transfers", "updates", "state",
                                   "category", "group", "channel", "weekday"})
         self.assertEqual(x["idle"], 5)
+
+class DecisionTests(unittest.TestCase):
+    def test_longest_span_uses_the_calendar(self):
+        dates = [datetime(2020, 3, n, 8) for n in (1, 2, 5, 6, 7, 9)]
+        self.assertEqual(continuous(dates), dates[2:5])
+
+    def test_forward_split_with_complete_labels(self):
+        dates = [datetime(2020, 3, n, 8) for n in range(1, 11)]
+        train, test = split(dates)
+        self.assertEqual(len(train), 7)
+        self.assertEqual(train[-1] + DAY, test[0])
+
+    def test_priorities_are_distinct(self):
+        rows = [dict(age=8, transfers=1), dict(age=3, transfers=3), dict(age=1, transfers=0)]
+        result = rank(rows, [0.1, 0.2, 0.9])
+        self.assertEqual([o[0] for o in result.values()], [0, 1, 2])
+
+    def test_every_ticket_fits(self):
+        days = [dict(n=2, pending=1, oldest="10", transfers="01", model="10")]
+        summary = summarize(days, 10)
+        self.assertEqual(set(summary["hits"].values()), {1})
+        self.assertEqual(summary["reviewed"], 2)
+
+    def test_no_carry_over_between_days(self):
+        days = [dict(n=1, pending=1, oldest="1", transfers="1", model="1"),
+                dict(n=4, pending=2, oldest="0011", transfers="1001", model="1100")]
+        result = summarize(days, 2)
+        self.assertEqual(result["reviewed"], 3)
+        self.assertEqual(result["hits"], {"oldest": 1, "transfers": 2, "model": 3})
+
+    def test_bad_capacities(self):
+        for k in (0, 31):
+            with self.assertRaises(ValueError):
+                summarize([], k)
+
+    def test_score_length(self):
+        with self.assertRaises(ValueError):
+            rank([dict(age=1, transfers=0)], [])
