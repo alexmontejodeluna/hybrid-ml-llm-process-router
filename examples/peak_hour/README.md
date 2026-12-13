@@ -1,6 +1,6 @@
 # ¿A qué hora pondrías el refuerzo?
 
-[**Probar el simulador**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/a1f71c4a16dec94f41a31d932b21ecba2ca12dbc/examples/peak_hour/index.html) · [Revisar turnos en SQLite](REVIEW.md) · [Código en Python](forecast.py) · [Resultados por jornada](results.json) · [Ejecución en GitHub Actions](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49134676450) · [Protocolo previo](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/b1e5aa6ea60c14e3f6a5799c4a7b3c6b2173399f/examples/peak_hour)
+[**Probar el simulador**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/a1f71c4a16dec94f41a31d932b21ecba2ca12dbc/examples/peak_hour/index.html) · [Simular colas y capacidad](capacity) · [Revisar turnos en SQLite](REVIEW.md) · [Código en Python](forecast.py) · [Resultados por jornada](results.json) · [Ejecución en GitHub Actions](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49134676450) · [Protocolo previo](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/b1e5aa6ea60c14e3f6a5799c4a7b3c6b2173399f/examples/peak_hour)
 
 Una centralita tiene una hora de apoyo al día. Puede mantener un horario semanal o mover el refuerzo cada mañana según la previsión. **¿Cuántas llamadas entran durante la hora elegida?**
 
