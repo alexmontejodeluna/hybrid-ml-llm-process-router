@@ -2,3 +2,5 @@
 !requirements.txt
 *.csv
 __pycache__/
+*.sqlite
+*.sqlite-*

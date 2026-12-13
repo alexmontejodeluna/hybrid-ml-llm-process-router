@@ -1,6 +1,6 @@
 # ¿A qué hora pondrías el refuerzo?
 
-[**Probar el simulador**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/a1f71c4a16dec94f41a31d932b21ecba2ca12dbc/examples/peak_hour/index.html) · [Código en Python](forecast.py) · [Resultados por jornada](results.json) · [Ejecución en GitHub Actions](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49134676450) · [Protocolo previo](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/b1e5aa6ea60c14e3f6a5799c4a7b3c6b2173399f/examples/peak_hour)
+[**Probar el simulador**](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/a1f71c4a16dec94f41a31d932b21ecba2ca12dbc/examples/peak_hour/index.html) · [Revisar turnos en SQLite](REVIEW.md) · [Código en Python](forecast.py) · [Resultados por jornada](results.json) · [Ejecución en GitHub Actions](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49134676450) · [Protocolo previo](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/b1e5aa6ea60c14e3f6a5799c4a7b3c6b2173399f/examples/peak_hour)
 
 Una centralita tiene una hora de apoyo al día. Puede mantener un horario semanal o mover el refuerzo cada mañana según la previsión. **¿Cuántas llamadas entran durante la hora elegida?**
 
@@ -39,6 +39,10 @@ Cambia la duración en el [simulador](https://htmlpreview.github.io/?https://raw
 4. **Salida para planificación.** El CSV contiene fecha, inicio y fin en hora local y método. Incluye únicamente los horarios simulados para las fechas históricas. Se excluyen los volúmenes observados y la mejor hora retrospectiva.
 
 **Límite operativo.** La hora adicional es un supuesto del ejercicio. Se cuentan llamadas entrantes durante la franja. Para estimar cuántas se atenderían de más o cuánto bajaría la espera, harían falta datos de duración, agentes disponibles y colas. Antes de cambiar turnos en otro centro repetiría la prueba allí y mediría el nivel de servicio.
+
+### Qué pasa al importar las propuestas
+
+El [ejemplo de integración con SQLite](REVIEW.md) compara el CSV del modelo con el cuadrante semanal. De 40 franjas de una hora, 24 coinciden y 16 requieren revisión. Repetir el envío no duplica propuestas. Para probarlo sin instalar dependencias, ejecuta `python review.py demo` desde esta carpeta.
 
 ## Reproducción local
 

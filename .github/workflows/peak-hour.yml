@@ -29,6 +29,8 @@ jobs:
           python -m pip install --only-binary=:all: -r requirements.txt
       - name: Validate data boundaries, time features and operational metrics
         run: python -m unittest -v
+      - name: Rehearse human review and a duplicate import
+        run: python review.py demo
       - name: Recover the same public grid from the fpp3 data mirror
         run: |
           set -eo pipefail
@@ -42,3 +44,5 @@ jobs:
         run: |
           python forecast.py --csv comparison.csv --method ridge
           node check.cjs
+          python review.py --db review.sqlite stage comparison.csv
+          python review.py --db review.sqlite stage comparison.csv
