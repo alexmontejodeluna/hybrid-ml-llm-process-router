@@ -1,0 +1,36 @@
+name: Peak hour replay
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/peak_hour/**'
+      - '.github/workflows/peak-hour.yml'
+permissions:
+  contents: read
+jobs:
+  replay:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    env:
+      OPENBLAS_NUM_THREADS: "1"
+    defaults:
+      run:
+        working-directory: examples/peak_hour
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Install fixed numerical dependency
+        run: |
+          python -m pip install --only-binary=:all: -r requirements.txt
+      - name: Validate data boundaries, time features and operational metrics
+        run: python -m unittest -v
+      - name: Recompute from the original public time series
+        run: |
+          curl -fLsS --retry 4 --max-time 45 https://robjhyndman.com/data/callcenter.txt -o callcenter.txt
+          python forecast.py --csv comparison.csv --method ridge
+          if test -f check.cjs; then node check.cjs; fi
