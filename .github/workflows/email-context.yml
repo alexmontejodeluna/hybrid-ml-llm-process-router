@@ -1,0 +1,44 @@
+name: Email context with Qwen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/mail_context/**'
+      - 'examples/bilingual_eval/tickets.csv'
+      - '.github/workflows/email-context.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: examples/mail_context
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Test scope, scoring and synthetic source boundaries
+        run: python3 -m unittest -v
+      - name: Replay recorded predictions and check the published example
+        run: |
+          if test -f record.json; then
+            python3 experiment.py
+            python3 build.py --check
+            node check.cjs
+          else
+            echo "First run to obtain the predictions"
+          fi
+      - name: Compare both message scopes on a local model
+        if: github.event_name == 'workflow_dispatch' || hashFiles('examples/mail_context/record.json') == ''
+        run: |
+          set -eo pipefail
+          docker run --detach --rm --name mail-ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
+          trap 'docker stop mail-ollama' EXIT
+          curl --retry 15 --retry-all-errors --retry-delay 2 --max-time 4 -fsS http://127.0.0.1:11434/api/version
+          echo
+          docker exec mail-ollama ollama pull qwen2.5:1.5b > /dev/null 2>&1 || { echo 'Model download failed'; exit 1; }
+          python3 experiment.py --live | tee run.txt
+          grep -E '^(ENGINE|MAIL_SUMMARY)' run.txt >> "$GITHUB_STEP_SUMMARY"
