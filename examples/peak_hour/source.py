@@ -18,8 +18,14 @@ def clock(index, step=30):
 
 def parse(text):
     rows = [line.split() for line in text.splitlines() if line.strip()]
+    # Some delimited exports use a label in the upper-left corner.
+    if rows and len(rows[0]) == 165 and "/" not in rows[0][0]:
+        rows[0] = rows[0][1:]
     if len(rows) != 170 or len(rows[0]) != 164:
-        raise ValueError("Expected 164 dates and 169 five-minute rows")
+        shape = [len(row) for row in rows[:3]]
+        raise ValueError(f"Expected 164 dates and 169 five-minute rows. "
+                         f"Found {len(rows)} rows, initial widths {shape}, "
+                         f"prefix {text[:50]!r}")
     days = [datetime.strptime(s, "%d/%m/%Y").date() for s in rows[0]]
     if days != sorted(set(days)) or any(d.weekday() > 4 for d in days):
         raise ValueError("Expected distinct increasing weekday dates")
