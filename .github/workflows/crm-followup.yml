@@ -1,0 +1,41 @@
+name: CRM follow-up with Qwen
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'examples/crm_followup/**'
+      - '.github/workflows/crm-followup.yml'
+permissions:
+  contents: read
+jobs:
+  compare:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 18
+    defaults:
+      run:
+        working-directory: examples/crm_followup
+    steps:
+      - uses: actions/checkout@11bd71901bbe5b1630ceea73d27597364c9af683
+        with:
+          persist-credentials: false
+      - name: Check the paired fixture and replay saved results if present
+        run: |
+          python3 -c "from run import *; print('PROTOCOL',fingerprint(list(dialogs())))"
+          if test -f record.json; then
+            python3 run.py
+            python3 -m unittest -v
+            python3 build.py --check
+            node check.cjs
+          fi
+      - name: Compare both message scopes on a local model
+        if: github.event_name == 'workflow_dispatch' || hashFiles('examples/crm_followup/record.json') == ''
+        run: |
+          set -eo pipefail
+          docker run --detach --rm --name followup-ollama -p 127.0.0.1:11434:11434 ollama/ollama:0.6.8
+          trap 'docker stop followup-ollama' EXIT
+          curl --retry 15 --retry-all-errors --retry-delay 2 --max-time 4 -fsS http://127.0.0.1:11434/api/version
+          echo
+          docker exec followup-ollama ollama pull qwen2.5:1.5b > /dev/null 2>&1 || { echo 'Model download failed'; exit 1; }
+          python3 run.py --live | tee run.txt
+          grep -E '^(ENGINE|CRM_SUMMARY)' run.txt >> "$GITHUB_STEP_SUMMARY"
