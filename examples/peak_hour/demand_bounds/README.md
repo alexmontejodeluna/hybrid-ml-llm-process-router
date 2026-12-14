@@ -12,6 +12,12 @@ In the July–December 2012 replay, **19 of 184 days** exceeded the baseline and
 
 ![Of 184 daily limits, 165 covered rentals under both rules. The higher quantile covered 11 additional days and still fell short on eight.](results/limits.svg)
 
+## What if yesterday's totals are missing?
+
+[Replay delayed feeds](late/README.md) · [Download the offline comparison in Spanish](late/index.html)
+
+With two days of simulated reporting delay, filling missing counts during both training and forecasting reduced days above the limit from **15 to 11** compared with filling only at forecast time. Weekend and holiday misses rose from **4 to 5**. The [daily trace](late/issued.csv) records the last available observation, training cutoff and calibration window for each forecast.
+
 ## What changed
 
 Each row uses the same dates and observed rentals. Coverage is the proportion of days with observed trips at or below the limit. All rows except the weekly mean use the same ridge predictions. Margins change, the model underlying that comparison stays the same.

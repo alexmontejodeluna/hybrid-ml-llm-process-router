@@ -1,0 +1,746 @@
+[
+  {
+    "gap": 0,
+    "method": "serve_fill",
+    "cutoff": "2012-06-30",
+    "validation": {
+      "mae": 784.84,
+      "action": "PASS",
+      "all": {
+        "days": 182,
+        "misses": 15,
+        "coverage": 91.76,
+        "meanSpare": 1400.19,
+        "meanShort": 41.92,
+        "pinball90": 177.75
+      },
+      "working": {
+        "days": 125,
+        "misses": 11,
+        "coverage": 91.2,
+        "meanSpare": 1354.74,
+        "meanShort": 33.5,
+        "pinball90": 165.63
+      },
+      "off": {
+        "days": 57,
+        "misses": 4,
+        "coverage": 92.98,
+        "meanSpare": 1499.88,
+        "meanShort": 60.39,
+        "pinball90": 204.34
+      }
+    },
+    "julDec": {
+      "mae": 785.93,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 8,
+        "coverage": 95.65,
+        "meanSpare": 1467.49,
+        "meanShort": 15.84,
+        "pinball90": 161.01
+      },
+      "working": {
+        "days": 125,
+        "misses": 3,
+        "coverage": 97.6,
+        "meanSpare": 1308.91,
+        "meanShort": 5.72,
+        "pinball90": 136.04
+      },
+      "off": {
+        "days": 59,
+        "misses": 5,
+        "coverage": 91.53,
+        "meanSpare": 1803.47,
+        "meanShort": 37.29,
+        "pinball90": 213.91
+      }
+    },
+    "selected": true
+  },
+  {
+    "gap": 0,
+    "method": "train_fill",
+    "cutoff": "2012-06-30",
+    "validation": {
+      "mae": 784.84,
+      "action": "PASS",
+      "all": {
+        "days": 182,
+        "misses": 15,
+        "coverage": 91.76,
+        "meanSpare": 1400.19,
+        "meanShort": 41.92,
+        "pinball90": 177.75
+      },
+      "working": {
+        "days": 125,
+        "misses": 11,
+        "coverage": 91.2,
+        "meanSpare": 1354.74,
+        "meanShort": 33.5,
+        "pinball90": 165.63
+      },
+      "off": {
+        "days": 57,
+        "misses": 4,
+        "coverage": 92.98,
+        "meanSpare": 1499.88,
+        "meanShort": 60.39,
+        "pinball90": 204.34
+      }
+    },
+    "julDec": {
+      "mae": 785.93,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 8,
+        "coverage": 95.65,
+        "meanSpare": 1467.49,
+        "meanShort": 15.84,
+        "pinball90": 161.01
+      },
+      "working": {
+        "days": 125,
+        "misses": 3,
+        "coverage": 97.6,
+        "meanSpare": 1308.91,
+        "meanShort": 5.72,
+        "pinball90": 136.04
+      },
+      "off": {
+        "days": 59,
+        "misses": 5,
+        "coverage": 91.53,
+        "meanSpare": 1803.47,
+        "meanShort": 37.29,
+        "pinball90": 213.91
+      }
+    },
+    "selected": false
+  },
+  {
+    "gap": 0,
+    "method": "shift",
+    "cutoff": "2012-06-30",
+    "validation": {
+      "mae": 784.84,
+      "action": "PASS",
+      "all": {
+        "days": 182,
+        "misses": 15,
+        "coverage": 91.76,
+        "meanSpare": 1400.19,
+        "meanShort": 41.92,
+        "pinball90": 177.75
+      },
+      "working": {
+        "days": 125,
+        "misses": 11,
+        "coverage": 91.2,
+        "meanSpare": 1354.74,
+        "meanShort": 33.5,
+        "pinball90": 165.63
+      },
+      "off": {
+        "days": 57,
+        "misses": 4,
+        "coverage": 92.98,
+        "meanSpare": 1499.88,
+        "meanShort": 60.39,
+        "pinball90": 204.34
+      }
+    },
+    "julDec": {
+      "mae": 785.93,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 8,
+        "coverage": 95.65,
+        "meanSpare": 1467.49,
+        "meanShort": 15.84,
+        "pinball90": 161.01
+      },
+      "working": {
+        "days": 125,
+        "misses": 3,
+        "coverage": 97.6,
+        "meanSpare": 1308.91,
+        "meanShort": 5.72,
+        "pinball90": 136.04
+      },
+      "off": {
+        "days": 59,
+        "misses": 5,
+        "coverage": 91.53,
+        "meanSpare": 1803.47,
+        "meanShort": 37.29,
+        "pinball90": 213.91
+      }
+    },
+    "selected": false
+  },
+  {
+    "gap": 1,
+    "method": "serve_fill",
+    "cutoff": "2012-06-29",
+    "validation": {
+      "mae": 883.71,
+      "action": "PASS",
+      "all": {
+        "days": 181,
+        "misses": 13,
+        "coverage": 92.82,
+        "meanSpare": 1597.39,
+        "meanShort": 37.3,
+        "pinball90": 193.31
+      },
+      "working": {
+        "days": 125,
+        "misses": 10,
+        "coverage": 92,
+        "meanSpare": 1561.5,
+        "meanShort": 34.62,
+        "pinball90": 187.31
+      },
+      "off": {
+        "days": 56,
+        "misses": 3,
+        "coverage": 94.64,
+        "meanSpare": 1677.5,
+        "meanShort": 43.29,
+        "pinball90": 206.71
+      }
+    },
+    "julDec": {
+      "mae": 981.92,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 13,
+        "coverage": 92.93,
+        "meanSpare": 1684.11,
+        "meanShort": 23.49,
+        "pinball90": 189.55
+      },
+      "working": {
+        "days": 125,
+        "misses": 9,
+        "coverage": 92.8,
+        "meanSpare": 1519.3,
+        "meanShort": 22.38,
+        "pinball90": 172.08
+      },
+      "off": {
+        "days": 59,
+        "misses": 4,
+        "coverage": 93.22,
+        "meanSpare": 2033.31,
+        "meanShort": 25.83,
+        "pinball90": 226.58
+      }
+    },
+    "selected": false
+  },
+  {
+    "gap": 1,
+    "method": "train_fill",
+    "cutoff": "2012-06-29",
+    "validation": {
+      "mae": 874.75,
+      "action": "PASS",
+      "all": {
+        "days": 181,
+        "misses": 13,
+        "coverage": 92.82,
+        "meanSpare": 1531.1,
+        "meanShort": 42.51,
+        "pinball90": 191.37
+      },
+      "working": {
+        "days": 125,
+        "misses": 10,
+        "coverage": 92,
+        "meanSpare": 1514.09,
+        "meanShort": 38.86,
+        "pinball90": 186.38
+      },
+      "off": {
+        "days": 56,
+        "misses": 3,
+        "coverage": 94.64,
+        "meanSpare": 1569.09,
+        "meanShort": 50.68,
+        "pinball90": 202.52
+      }
+    },
+    "julDec": {
+      "mae": 921.97,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 8,
+        "coverage": 95.65,
+        "meanSpare": 1491.9,
+        "meanShort": 15.9,
+        "pinball90": 163.5
+      },
+      "working": {
+        "days": 125,
+        "misses": 3,
+        "coverage": 97.6,
+        "meanSpare": 1330.34,
+        "meanShort": 8.34,
+        "pinball90": 140.54
+      },
+      "off": {
+        "days": 59,
+        "misses": 5,
+        "coverage": 91.53,
+        "meanSpare": 1834.19,
+        "meanShort": 31.9,
+        "pinball90": 212.13
+      }
+    },
+    "selected": true
+  },
+  {
+    "gap": 1,
+    "method": "shift",
+    "cutoff": "2012-06-29",
+    "validation": {
+      "mae": 865.72,
+      "action": "REVIEW",
+      "all": {
+        "days": 181,
+        "misses": 17,
+        "coverage": 90.61,
+        "meanSpare": 1500.51,
+        "meanShort": 40.55,
+        "pinball90": 186.55
+      },
+      "working": {
+        "days": 125,
+        "misses": 14,
+        "coverage": 88.8,
+        "meanSpare": 1461.77,
+        "meanShort": 39.98,
+        "pinball90": 182.16
+      },
+      "off": {
+        "days": 56,
+        "misses": 3,
+        "coverage": 94.64,
+        "meanSpare": 1587,
+        "meanShort": 41.84,
+        "pinball90": 196.36
+      }
+    },
+    "julDec": {
+      "mae": 907.32,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 10,
+        "coverage": 94.57,
+        "meanSpare": 1443.12,
+        "meanShort": 17.22,
+        "pinball90": 159.81
+      },
+      "working": {
+        "days": 125,
+        "misses": 5,
+        "coverage": 96,
+        "meanSpare": 1275.46,
+        "meanShort": 8.86,
+        "pinball90": 135.52
+      },
+      "off": {
+        "days": 59,
+        "misses": 5,
+        "coverage": 91.53,
+        "meanSpare": 1798.34,
+        "meanShort": 34.93,
+        "pinball90": 211.27
+      }
+    },
+    "selected": false
+  },
+  {
+    "gap": 2,
+    "method": "serve_fill",
+    "cutoff": "2012-06-28",
+    "validation": {
+      "mae": 894.76,
+      "action": "PASS",
+      "all": {
+        "days": 180,
+        "misses": 12,
+        "coverage": 93.33,
+        "meanSpare": 1604.16,
+        "meanShort": 36.97,
+        "pinball90": 193.69
+      },
+      "working": {
+        "days": 124,
+        "misses": 9,
+        "coverage": 92.74,
+        "meanSpare": 1561.29,
+        "meanShort": 34.52,
+        "pinball90": 187.19
+      },
+      "off": {
+        "days": 56,
+        "misses": 3,
+        "coverage": 94.64,
+        "meanSpare": 1699.09,
+        "meanShort": 42.41,
+        "pinball90": 208.08
+      }
+    },
+    "julDec": {
+      "mae": 995.09,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 15,
+        "coverage": 91.85,
+        "meanSpare": 1679.93,
+        "meanShort": 22.54,
+        "pinball90": 188.28
+      },
+      "working": {
+        "days": 125,
+        "misses": 11,
+        "coverage": 91.2,
+        "meanSpare": 1516.46,
+        "meanShort": 21.66,
+        "pinball90": 171.14
+      },
+      "off": {
+        "days": 59,
+        "misses": 4,
+        "coverage": 93.22,
+        "meanSpare": 2026.29,
+        "meanShort": 24.41,
+        "pinball90": 224.59
+      }
+    },
+    "selected": false
+  },
+  {
+    "gap": 2,
+    "method": "train_fill",
+    "cutoff": "2012-06-28",
+    "validation": {
+      "mae": 891.44,
+      "action": "PASS",
+      "all": {
+        "days": 180,
+        "misses": 15,
+        "coverage": 91.67,
+        "meanSpare": 1596.39,
+        "meanShort": 45.83,
+        "pinball90": 200.89
+      },
+      "working": {
+        "days": 124,
+        "misses": 12,
+        "coverage": 90.32,
+        "meanSpare": 1570.16,
+        "meanShort": 43.6,
+        "pinball90": 196.26
+      },
+      "off": {
+        "days": 56,
+        "misses": 3,
+        "coverage": 94.64,
+        "meanSpare": 1654.48,
+        "meanShort": 50.77,
+        "pinball90": 211.14
+      }
+    },
+    "julDec": {
+      "mae": 960.84,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 11,
+        "coverage": 94.02,
+        "meanSpare": 1502.65,
+        "meanShort": 18.71,
+        "pinball90": 167.1
+      },
+      "working": {
+        "days": 125,
+        "misses": 6,
+        "coverage": 95.2,
+        "meanSpare": 1340.1,
+        "meanShort": 12.57,
+        "pinball90": 145.32
+      },
+      "off": {
+        "days": 59,
+        "misses": 5,
+        "coverage": 91.53,
+        "meanSpare": 1847.02,
+        "meanShort": 31.71,
+        "pinball90": 213.24
+      }
+    },
+    "selected": true
+  },
+  {
+    "gap": 2,
+    "method": "shift",
+    "cutoff": "2012-06-28",
+    "validation": {
+      "mae": 885.79,
+      "action": "REVIEW",
+      "all": {
+        "days": 180,
+        "misses": 16,
+        "coverage": 91.11,
+        "meanSpare": 1568.7,
+        "meanShort": 45.56,
+        "pinball90": 197.88
+      },
+      "working": {
+        "days": 124,
+        "misses": 13,
+        "coverage": 89.52,
+        "meanSpare": 1537.03,
+        "meanShort": 45.35,
+        "pinball90": 194.52
+      },
+      "off": {
+        "days": 56,
+        "misses": 3,
+        "coverage": 94.64,
+        "meanSpare": 1638.82,
+        "meanShort": 46.02,
+        "pinball90": 205.3
+      }
+    },
+    "julDec": {
+      "mae": 951.12,
+      "action": "REVIEW",
+      "all": {
+        "days": 184,
+        "misses": 12,
+        "coverage": 93.48,
+        "meanSpare": 1502.86,
+        "meanShort": 17.76,
+        "pinball90": 166.27
+      },
+      "working": {
+        "days": 125,
+        "misses": 6,
+        "coverage": 95.2,
+        "meanSpare": 1342.53,
+        "meanShort": 10.78,
+        "pinball90": 143.95
+      },
+      "off": {
+        "days": 59,
+        "misses": 6,
+        "coverage": 89.83,
+        "meanSpare": 1842.54,
+        "meanShort": 32.56,
+        "pinball90": 213.56
+      }
+    },
+    "selected": false
+  },
+  {
+    "gap": 7,
+    "method": "serve_fill",
+    "cutoff": "2012-06-23",
+    "validation": {
+      "mae": 926.44,
+      "action": "PASS",
+      "all": {
+        "days": 175,
+        "misses": 13,
+        "coverage": 92.57,
+        "meanSpare": 1604.83,
+        "meanShort": 42.21,
+        "pinball90": 198.47
+      },
+      "working": {
+        "days": 120,
+        "misses": 10,
+        "coverage": 91.67,
+        "meanSpare": 1555.02,
+        "meanShort": 41.17,
+        "pinball90": 192.55
+      },
+      "off": {
+        "days": 55,
+        "misses": 3,
+        "coverage": 94.55,
+        "meanSpare": 1713.51,
+        "meanShort": 44.47,
+        "pinball90": 211.38
+      }
+    },
+    "julDec": {
+      "mae": 1031.02,
+      "action": "PASS",
+      "all": {
+        "days": 184,
+        "misses": 12,
+        "coverage": 93.48,
+        "meanSpare": 1783.15,
+        "meanShort": 24.29,
+        "pinball90": 200.17
+      },
+      "working": {
+        "days": 125,
+        "misses": 8,
+        "coverage": 93.6,
+        "meanSpare": 1619.36,
+        "meanShort": 20.05,
+        "pinball90": 179.98
+      },
+      "off": {
+        "days": 59,
+        "misses": 4,
+        "coverage": 93.22,
+        "meanSpare": 2130.17,
+        "meanShort": 33.27,
+        "pinball90": 242.96
+      }
+    },
+    "selected": true
+  },
+  {
+    "gap": 7,
+    "method": "train_fill",
+    "cutoff": "2012-06-23",
+    "validation": {
+      "mae": 944.19,
+      "action": "REVIEW",
+      "all": {
+        "days": 175,
+        "misses": 19,
+        "coverage": 89.14,
+        "meanSpare": 1753.99,
+        "meanShort": 51.3,
+        "pinball90": 221.57
+      },
+      "working": {
+        "days": 120,
+        "misses": 16,
+        "coverage": 86.67,
+        "meanSpare": 1710.52,
+        "meanShort": 53.49,
+        "pinball90": 219.19
+      },
+      "off": {
+        "days": 55,
+        "misses": 3,
+        "coverage": 94.55,
+        "meanSpare": 1848.85,
+        "meanShort": 46.51,
+        "pinball90": 226.74
+      }
+    },
+    "julDec": {
+      "mae": 1042.1,
+      "action": "REVIEW",
+      "all": {
+        "days": 184,
+        "misses": 14,
+        "coverage": 92.39,
+        "meanSpare": 1597.65,
+        "meanShort": 23.16,
+        "pinball90": 180.61
+      },
+      "working": {
+        "days": 125,
+        "misses": 8,
+        "coverage": 93.6,
+        "meanSpare": 1427.38,
+        "meanShort": 13.69,
+        "pinball90": 155.06
+      },
+      "off": {
+        "days": 59,
+        "misses": 6,
+        "coverage": 89.83,
+        "meanSpare": 1958.37,
+        "meanShort": 43.24,
+        "pinball90": 234.75
+      }
+    },
+    "selected": false
+  },
+  {
+    "gap": 7,
+    "method": "shift",
+    "cutoff": "2012-06-23",
+    "validation": {
+      "mae": 950.34,
+      "action": "REVIEW",
+      "all": {
+        "days": 175,
+        "misses": 18,
+        "coverage": 89.71,
+        "meanSpare": 1776.74,
+        "meanShort": 51.03,
+        "pinball90": 223.61
+      },
+      "working": {
+        "days": 120,
+        "misses": 15,
+        "coverage": 87.5,
+        "meanSpare": 1733,
+        "meanShort": 52.49,
+        "pinball90": 220.54
+      },
+      "off": {
+        "days": 55,
+        "misses": 3,
+        "coverage": 94.55,
+        "meanSpare": 1872.18,
+        "meanShort": 47.85,
+        "pinball90": 230.29
+      }
+    },
+    "julDec": {
+      "mae": 1047.53,
+      "action": "REVIEW",
+      "all": {
+        "days": 184,
+        "misses": 15,
+        "coverage": 91.85,
+        "meanSpare": 1587.78,
+        "meanShort": 26.58,
+        "pinball90": 182.7
+      },
+      "working": {
+        "days": 125,
+        "misses": 8,
+        "coverage": 93.6,
+        "meanSpare": 1420.08,
+        "meanShort": 18.43,
+        "pinball90": 158.6
+      },
+      "off": {
+        "days": 59,
+        "misses": 7,
+        "coverage": 88.14,
+        "meanSpare": 1943.08,
+        "meanShort": 43.85,
+        "pinball90": 233.77
+      }
+    },
+    "selected": false
+  }
+]

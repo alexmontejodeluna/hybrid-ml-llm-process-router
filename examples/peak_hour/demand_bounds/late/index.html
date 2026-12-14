@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="author" content="Alejandro Montejo de Luna">
+<title>Cierres tardíos · Demanda diaria</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#102d40;background:#f8f7f1;font:17px/1.5 system-ui,sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1120px,94%);margin:0 auto;padding:30px 0}header,footer,.heading,article{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header,footer{font-size:.87rem;font-weight:650;border-bottom:1px solid #aebec4;padding-bottom:15px}
+header span:first-child,.eyebrow,.ok,.chosen th small{color:#006958}header span:first-child,.eyebrow{letter-spacing:.08em;text-transform:uppercase;font-size:.81rem;font-weight:750}
+h1,h2,h3{line-height:1.13;text-wrap:balance;letter-spacing:-.03em}h1{font-size:clamp(2rem,4vw,3.55rem);margin:.65em 0 .22em}
+h2{font-size:clamp(1.55rem,3vw,2.1rem);margin:.28em 0}h3{margin:1.35em 0 .38em;font-size:1.36rem}
+p{margin:.4em 0 .9em;max-width:90ch}.deck,.note,small,.heading span{color:#466070}
+fieldset{position:relative;margin:26px 0;border:none;padding:0;min-width:0}legend{padding:0 0 10px;font-weight:650}
+input{position:absolute;width:1px;height:1px;opacity:0}label{cursor:pointer;display:inline-block;padding:8px 17px;border-radius:6px;border:1px solid #859fa7;margin:0 5px 8px 0;font-weight:650}
+input:checked+label{background:#123548;color:white;border-color:#123548}input:focus-visible+label,summary:focus-visible{outline:3px solid #c14a1e;outline-offset:3px}
+.panel{display:none}#g0:checked~.p0{display:block}#g1:checked~.p1{display:block}#g2:checked~.p2{display:block}#g7:checked~.p7{display:block}
+article{margin-top:13px;background:#dfeee9;border-left:5px solid #006958;padding:21px 26px;border-radius:0 10px 10px 0}article p{margin:0}.cut{display:flex;align-items:center;gap:20px}.cut strong{font-size:2rem}
+.heading span{font-size:.87rem;font-weight:650;align-self:end;margin-bottom:8px}
+.scroller{overflow-x:auto;margin-top:8px}table{width:100%;border-collapse:collapse;min-width:825px;text-align:right;font-size:.97rem}
+th,td{padding:14px 13px;border-bottom:1px solid #c9d6d8}th:first-child{text-align:left;max-width:210px}
+thead{color:#465f6f;font-size:.85rem}thead th{border-bottom:2px solid #9bb1b9;padding-top:5px}
+.chosen{background:#e8f1ee}small{display:block;font-size:.8rem;font-weight:500}.meter{display:block;min-width:126px;text-align:left}.track{position:relative;display:block;background:#d5dfe0;margin:6px 0;height:7px;border-radius:5px}.track:after{content:'';position:absolute;left:50%;height:13px;width:2px;top:-3px;background:#0e2b3b}.track i{display:block;background:#00786a;height:100%;border-radius:4px}.low .track i{background:#b7401b}
+.bad,.low strong,.low small{color:#a53614}.note{font-size:.86rem;max-width:105ch;margin-top:12px}summary{cursor:pointer;font-weight:650;color:#005e75;padding:7px 0}details{margin-top:10px}
+footer{padding-top:15px;border-top:1px solid #aebec4;border-bottom:none;margin-top:28px}
+@media(max-width:680px){main{width:91%}label{padding:7px 9px;margin-right:2px;font-size:.9rem}article{padding:17px}.heading{gap:0}body{font-size:16px}.cut strong{font-size:1.45rem}}
+</style></head>
+<body><main><header><span>Demanda diaria · ML</span><span>Washington D. C. &nbsp; / &nbsp; 2012</span></header>
+<h1>¿Y si el recuento llega tarde?</h1>
+<p class="deck">Elige cuántos cierres faltan al emitir la previsión. Los alquileres son reales. El retraso se ha simulado y se mantiene constante durante cada ensayo.</p>
+<fieldset><legend>Cierres pendientes al empezar el día</legend>
+<input type="radio" name="gap" id="g0" ><label for="g0">Al día</label><input type="radio" name="gap" id="g1" ><label for="g1">1 día</label><input type="radio" name="gap" id="g2" checked><label for="g2">2 días</label><input type="radio" name="gap" id="g7" ><label for="g7">7 días</label>
+<section class="panel p0" aria-label="Retraso de 0 días">
+    <article><div><span class="eyebrow">Candidato para probar en paralelo</span>
+      <h2>Relleno al predecir</h2><p>Sin retraso, los tres métodos producen los mismos límites.</p></div>
+      <div class="cut"><small>Último cierre disponible<br>para el 1 de julio</small><strong>30/06</strong></div></article>
+    <div class="heading"><h3>De julio a diciembre de 2012</h3><span>Objetivo por grupo ≥ 90 %</span></div>
+    <div class="scroller" tabindex="0" role="region" aria-label="Resultados comparados">
+    <table><thead><tr><th>Tratamiento</th><th>Error medio<br>absoluto</th><th>Laborables</th><th>Resto de días</th><th>Días fuera<br>del límite</th><th>Margen<br>sobrante</th></tr></thead>
+    <tbody>
+    <tr class="chosen"><th scope="row">Relleno al predecir
+    <small>Selección de junio</small></th>
+    <td>785,93</td><td><span class="meter "><strong>97,60 %</strong>
+    <span class="track"><i style="width:87.99999999999997%"></i></span>
+    <small>3 de 125 fuera</small></span></td><td><span class="meter "><strong>91,53 %</strong>
+    <span class="track"><i style="width:57.650000000000006%"></i></span>
+    <small>5 de 59 fuera</small></span></td>
+    <td><b>8</b> / 184</td><td>1467,49</td></tr>
+    <tr class=""><th scope="row">Relleno al entrenar y predecir
+    </th>
+    <td>785,93</td><td><span class="meter "><strong>97,60 %</strong>
+    <span class="track"><i style="width:87.99999999999997%"></i></span>
+    <small>3 de 125 fuera</small></span></td><td><span class="meter "><strong>91,53 %</strong>
+    <span class="track"><i style="width:57.650000000000006%"></i></span>
+    <small>5 de 59 fuera</small></span></td>
+    <td><b>8</b> / 184</td><td>1467,49</td></tr>
+    <tr class=""><th scope="row">Ventana desplazada
+    </th>
+    <td>785,93</td><td><span class="meter "><strong>97,60 %</strong>
+    <span class="track"><i style="width:87.99999999999997%"></i></span>
+    <small>3 de 125 fuera</small></span></td><td><span class="meter "><strong>91,53 %</strong>
+    <span class="track"><i style="width:57.650000000000006%"></i></span>
+    <small>5 de 59 fuera</small></span></td>
+    <td><b>8</b> / 184</td><td>1467,49</td></tr></tbody></table></div>
+    <p class="note">Error y margen en viajes diarios. Las barras van del 80 al 100 %. La marca vertical señala el 90 %. El sombreado identifica el método elegido con los datos disponibles hasta el 30/06.</p>
+    <h3>¿Qué cambia al entrenar con el mismo retraso?</h3>
+    <p>Frente a rellenar solo al predecir, el entrenamiento con relleno cubre <strong class="ok">0 días adicionales</strong> y deja de cubrir <strong class="bad">0 que antes cubría</strong>.</p>
+    
+    </section><section class="panel p1" aria-label="Retraso de 1 días">
+    <article><div><span class="eyebrow">Candidato para probar en paralelo</span>
+      <h2>Relleno al entrenar y predecir</h2><p>La regla cumple el objetivo en ambos grupos durante el segundo semestre.</p></div>
+      <div class="cut"><small>Último cierre disponible<br>para el 1 de julio</small><strong>29/06</strong></div></article>
+    <div class="heading"><h3>De julio a diciembre de 2012</h3><span>Objetivo por grupo ≥ 90 %</span></div>
+    <div class="scroller" tabindex="0" role="region" aria-label="Resultados comparados">
+    <table><thead><tr><th>Tratamiento</th><th>Error medio<br>absoluto</th><th>Laborables</th><th>Resto de días</th><th>Días fuera<br>del límite</th><th>Margen<br>sobrante</th></tr></thead>
+    <tbody>
+    <tr class=""><th scope="row">Relleno al predecir
+    </th>
+    <td>981,92</td><td><span class="meter "><strong>92,80 %</strong>
+    <span class="track"><i style="width:63.999999999999986%"></i></span>
+    <small>9 de 125 fuera</small></span></td><td><span class="meter "><strong>93,22 %</strong>
+    <span class="track"><i style="width:66.1%"></i></span>
+    <small>4 de 59 fuera</small></span></td>
+    <td><b>13</b> / 184</td><td>1684,11</td></tr>
+    <tr class="chosen"><th scope="row">Relleno al entrenar y predecir
+    <small>Selección de junio</small></th>
+    <td>921,97</td><td><span class="meter "><strong>97,60 %</strong>
+    <span class="track"><i style="width:87.99999999999997%"></i></span>
+    <small>3 de 125 fuera</small></span></td><td><span class="meter "><strong>91,53 %</strong>
+    <span class="track"><i style="width:57.650000000000006%"></i></span>
+    <small>5 de 59 fuera</small></span></td>
+    <td><b>8</b> / 184</td><td>1491,90</td></tr>
+    <tr class=""><th scope="row">Ventana desplazada
+    </th>
+    <td>907,32</td><td><span class="meter "><strong>96,00 %</strong>
+    <span class="track"><i style="width:80%"></i></span>
+    <small>5 de 125 fuera</small></span></td><td><span class="meter "><strong>91,53 %</strong>
+    <span class="track"><i style="width:57.650000000000006%"></i></span>
+    <small>5 de 59 fuera</small></span></td>
+    <td><b>10</b> / 184</td><td>1443,12</td></tr></tbody></table></div>
+    <p class="note">Error y margen en viajes diarios. Las barras van del 80 al 100 %. La marca vertical señala el 90 %. El sombreado identifica el método elegido con los datos disponibles hasta el 29/06.</p>
+    <h3>¿Qué cambia al entrenar con el mismo retraso?</h3>
+    <p>Frente a rellenar solo al predecir, el entrenamiento con relleno cubre <strong class="ok">8 días adicionales</strong> y deja de cubrir <strong class="bad">3 que antes cubría</strong>.</p>
+    <details><summary>Inspeccionar los 11 días que cambian</summary>
+      <div class="scroller" tabindex="0" role="region" aria-label="Diferencias diarias"><table><thead><tr><th>Día</th><th>Tipo</th><th>Viajes</th><th>Límite anterior</th><th>Con relleno al entrenar</th><th>Cambio</th></tr></thead>
+      <tbody><tr><th scope="row">18/08</th><td>Fin de semana o festivo</td><td>7865</td><td>7741</td><td>8054</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">10/09</th><td>Laborable</td><td>7525</td><td>7364</td><td>7577</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">11/09</th><td>Laborable</td><td>7767</td><td>7628</td><td>7898</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">14/09</th><td>Laborable</td><td>8009</td><td>7852</td><td>8088</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">22/09</th><td>Fin de semana o festivo</td><td>8395</td><td>8537</td><td>8107</td>
+      <td class="bad">Se pierde</td></tr><tr><th scope="row">26/09</th><td>Laborable</td><td>7733</td><td>7302</td><td>8242</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">29/09</th><td>Fin de semana o festivo</td><td>8555</td><td>8877</td><td>8475</td>
+      <td class="bad">Se pierde</td></tr><tr><th scope="row">10/10</th><td>Laborable</td><td>7691</td><td>7583</td><td>8212</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">06/11</th><td>Laborable</td><td>5686</td><td>5068</td><td>6788</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">30/11</th><td>Laborable</td><td>5668</td><td>5553</td><td>6146</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">04/12</th><td>Laborable</td><td>6606</td><td>6617</td><td>6206</td>
+      <td class="bad">Se pierde</td></tr></tbody></table></div></details>
+    </section><section class="panel p2" aria-label="Retraso de 2 días">
+    <article><div><span class="eyebrow">Candidato para probar en paralelo</span>
+      <h2>Relleno al entrenar y predecir</h2><p>La regla cumple el objetivo en ambos grupos durante el segundo semestre.</p></div>
+      <div class="cut"><small>Último cierre disponible<br>para el 1 de julio</small><strong>28/06</strong></div></article>
+    <div class="heading"><h3>De julio a diciembre de 2012</h3><span>Objetivo por grupo ≥ 90 %</span></div>
+    <div class="scroller" tabindex="0" role="region" aria-label="Resultados comparados">
+    <table><thead><tr><th>Tratamiento</th><th>Error medio<br>absoluto</th><th>Laborables</th><th>Resto de días</th><th>Días fuera<br>del límite</th><th>Margen<br>sobrante</th></tr></thead>
+    <tbody>
+    <tr class=""><th scope="row">Relleno al predecir
+    </th>
+    <td>995,09</td><td><span class="meter "><strong>91,20 %</strong>
+    <span class="track"><i style="width:56.000000000000014%"></i></span>
+    <small>11 de 125 fuera</small></span></td><td><span class="meter "><strong>93,22 %</strong>
+    <span class="track"><i style="width:66.1%"></i></span>
+    <small>4 de 59 fuera</small></span></td>
+    <td><b>15</b> / 184</td><td>1679,93</td></tr>
+    <tr class="chosen"><th scope="row">Relleno al entrenar y predecir
+    <small>Selección de junio</small></th>
+    <td>960,84</td><td><span class="meter "><strong>95,20 %</strong>
+    <span class="track"><i style="width:76.00000000000001%"></i></span>
+    <small>6 de 125 fuera</small></span></td><td><span class="meter "><strong>91,53 %</strong>
+    <span class="track"><i style="width:57.650000000000006%"></i></span>
+    <small>5 de 59 fuera</small></span></td>
+    <td><b>11</b> / 184</td><td>1502,65</td></tr>
+    <tr class=""><th scope="row">Ventana desplazada
+    </th>
+    <td>951,12</td><td><span class="meter "><strong>95,20 %</strong>
+    <span class="track"><i style="width:76.00000000000001%"></i></span>
+    <small>6 de 125 fuera</small></span></td><td><span class="meter low"><strong>89,83 %</strong>
+    <span class="track"><i style="width:49.14999999999999%"></i></span>
+    <small>6 de 59 fuera · revisar</small></span></td>
+    <td><b>12</b> / 184</td><td>1502,86</td></tr></tbody></table></div>
+    <p class="note">Error y margen en viajes diarios. Las barras van del 80 al 100 %. La marca vertical señala el 90 %. El sombreado identifica el método elegido con los datos disponibles hasta el 28/06.</p>
+    <h3>¿Qué cambia al entrenar con el mismo retraso?</h3>
+    <p>Frente a rellenar solo al predecir, el entrenamiento con relleno cubre <strong class="ok">7 días adicionales</strong> y deja de cubrir <strong class="bad">3 que antes cubría</strong>.</p>
+    <details><summary>Inspeccionar los 10 días que cambian</summary>
+      <div class="scroller" tabindex="0" role="region" aria-label="Diferencias diarias"><table><thead><tr><th>Día</th><th>Tipo</th><th>Viajes</th><th>Límite anterior</th><th>Con relleno al entrenar</th><th>Cambio</th></tr></thead>
+      <tbody><tr><th scope="row">29/08</th><td>Laborable</td><td>7697</td><td>7830</td><td>7684</td>
+      <td class="bad">Se pierde</td></tr><tr><th scope="row">10/09</th><td>Laborable</td><td>7525</td><td>7398</td><td>7613</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">14/09</th><td>Laborable</td><td>8009</td><td>7826</td><td>8033</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">22/09</th><td>Fin de semana o festivo</td><td>8395</td><td>8563</td><td>8110</td>
+      <td class="bad">Se pierde</td></tr><tr><th scope="row">26/09</th><td>Laborable</td><td>7733</td><td>7312</td><td>8192</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">29/09</th><td>Fin de semana o festivo</td><td>8555</td><td>8896</td><td>8464</td>
+      <td class="bad">Se pierde</td></tr><tr><th scope="row">10/10</th><td>Laborable</td><td>7691</td><td>7635</td><td>8368</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">27/10</th><td>Fin de semana o festivo</td><td>7852</td><td>7838</td><td>8194</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">06/11</th><td>Laborable</td><td>5686</td><td>5301</td><td>6892</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">30/11</th><td>Laborable</td><td>5668</td><td>5615</td><td>6233</td>
+      <td class="ok">Se cubre</td></tr></tbody></table></div></details>
+    </section><section class="panel p7" aria-label="Retraso de 7 días">
+    <article><div><span class="eyebrow">Candidato para probar en paralelo</span>
+      <h2>Relleno al predecir</h2><p>La regla cumple el objetivo en ambos grupos durante el segundo semestre.</p></div>
+      <div class="cut"><small>Último cierre disponible<br>para el 1 de julio</small><strong>23/06</strong></div></article>
+    <div class="heading"><h3>De julio a diciembre de 2012</h3><span>Objetivo por grupo ≥ 90 %</span></div>
+    <div class="scroller" tabindex="0" role="region" aria-label="Resultados comparados">
+    <table><thead><tr><th>Tratamiento</th><th>Error medio<br>absoluto</th><th>Laborables</th><th>Resto de días</th><th>Días fuera<br>del límite</th><th>Margen<br>sobrante</th></tr></thead>
+    <tbody>
+    <tr class="chosen"><th scope="row">Relleno al predecir
+    <small>Selección de junio</small></th>
+    <td>1031,02</td><td><span class="meter "><strong>93,60 %</strong>
+    <span class="track"><i style="width:67.99999999999997%"></i></span>
+    <small>8 de 125 fuera</small></span></td><td><span class="meter "><strong>93,22 %</strong>
+    <span class="track"><i style="width:66.1%"></i></span>
+    <small>4 de 59 fuera</small></span></td>
+    <td><b>12</b> / 184</td><td>1783,15</td></tr>
+    <tr class=""><th scope="row">Relleno al entrenar y predecir
+    </th>
+    <td>1042,10</td><td><span class="meter "><strong>93,60 %</strong>
+    <span class="track"><i style="width:67.99999999999997%"></i></span>
+    <small>8 de 125 fuera</small></span></td><td><span class="meter low"><strong>89,83 %</strong>
+    <span class="track"><i style="width:49.14999999999999%"></i></span>
+    <small>6 de 59 fuera · revisar</small></span></td>
+    <td><b>14</b> / 184</td><td>1597,65</td></tr>
+    <tr class=""><th scope="row">Ventana desplazada
+    </th>
+    <td>1047,53</td><td><span class="meter "><strong>93,60 %</strong>
+    <span class="track"><i style="width:67.99999999999997%"></i></span>
+    <small>8 de 125 fuera</small></span></td><td><span class="meter low"><strong>88,14 %</strong>
+    <span class="track"><i style="width:40.7%"></i></span>
+    <small>7 de 59 fuera · revisar</small></span></td>
+    <td><b>15</b> / 184</td><td>1587,78</td></tr></tbody></table></div>
+    <p class="note">Error y margen en viajes diarios. Las barras van del 80 al 100 %. La marca vertical señala el 90 %. El sombreado identifica el método elegido con los datos disponibles hasta el 23/06.</p>
+    <h3>¿Qué cambia al entrenar con el mismo retraso?</h3>
+    <p>Frente a rellenar solo al predecir, el entrenamiento con relleno cubre <strong class="ok">2 días adicionales</strong> y deja de cubrir <strong class="bad">4 que antes cubría</strong>.</p>
+    <details><summary>Inspeccionar los 6 días que cambian</summary>
+      <div class="scroller" tabindex="0" role="region" aria-label="Diferencias diarias"><table><thead><tr><th>Día</th><th>Tipo</th><th>Viajes</th><th>Límite anterior</th><th>Con relleno al entrenar</th><th>Cambio</th></tr></thead>
+      <tbody><tr><th scope="row">01/08</th><td>Laborable</td><td>7580</td><td>8263</td><td>7565</td>
+      <td class="bad">Se pierde</td></tr><tr><th scope="row">29/08</th><td>Laborable</td><td>7697</td><td>7983</td><td>7692</td>
+      <td class="bad">Se pierde</td></tr><tr><th scope="row">10/09</th><td>Laborable</td><td>7525</td><td>7489</td><td>7573</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">22/09</th><td>Fin de semana o festivo</td><td>8395</td><td>8622</td><td>8139</td>
+      <td class="bad">Se pierde</td></tr><tr><th scope="row">26/09</th><td>Laborable</td><td>7733</td><td>7373</td><td>7844</td>
+      <td class="ok">Se cubre</td></tr><tr><th scope="row">29/09</th><td>Fin de semana o festivo</td><td>8555</td><td>8753</td><td>8248</td>
+      <td class="bad">Se pierde</td></tr></tbody></table></div></details>
+    </section>
+</fieldset>
+<details><summary>Cómo se hizo la comparación</summary>
+<p>El relleno sustituye cada dato pendiente por el del mismo día de la semana anterior. Se prueba solo al predecir o también al preparar los ejemplos de entrenamiento. La tercera opción desplaza la ventana hasta el último cierre conocido.</p>
+<p>Se exige al menos un 90 % de cobertura en laborables y otro 90 % en fines de semana y festivos. Entre los métodos que cumplen ambos umbrales de enero al último cierre disponible de junio se elige el de menor margen sobrante medio. Los empates se resuelven por orden de la tabla.</p>
+<p>El margen sobrante es la parte positiva de la diferencia entre el límite y los viajes observados. El estudio es retrospectivo. Los retrasos variables y las rectificaciones requieren una prueba específica.</p></details>
+<footer><span>Alejandro Montejo de Luna</span><span>H. Fanaee-T · UCI Bike Sharing · CC BY 4.0</span></footer>
+</main></body></html>
