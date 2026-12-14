@@ -1,0 +1,409 @@
+{
+  "ollama": "0.6.8",
+  "digest": "65ec06548149b04c096a120e4a6da9d4017ea809c91734ea5631e89f96ddc57b",
+  "fingerprint": "4b23bb281fd956a6c3eedfb2414b09655303c62f1cf8bdc052013c22ca38949d",
+  "source": "https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49191448125",
+  "calls": 160,
+  "predictions": {
+    "01es-accepted": {
+      "full": "none",
+      "agent": "none"
+    },
+    "01es-requested": {
+      "full": "open",
+      "agent": "none"
+    },
+    "01es-cancelled": {
+      "full": "none",
+      "agent": "none"
+    },
+    "01es-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "01es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "01en-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "01en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "01en-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "01en-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "01en-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "02es-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "02es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "02es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "02es-customer": {
+      "full": "open",
+      "agent": "open"
+    },
+    "02es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "02en-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "02en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "02en-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "02en-customer": {
+      "full": "open",
+      "agent": "none"
+    },
+    "02en-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "03es-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "03es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "03es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "03es-customer": {
+      "full": "none",
+      "agent": "open"
+    },
+    "03es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "03en-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "03en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "03en-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "03en-customer": {
+      "full": "open",
+      "agent": "none"
+    },
+    "03en-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "04es-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "04es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "04es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "04es-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "04es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "04en-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "04en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "04en-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "04en-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "04en-conditional": {
+      "full": "open",
+      "agent": "none"
+    },
+    "05es-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "05es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "05es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "05es-customer": {
+      "full": "open",
+      "agent": "open"
+    },
+    "05es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "05en-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "05en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "05en-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "05en-customer": {
+      "full": "open",
+      "agent": "none"
+    },
+    "05en-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "06es-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "06es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "06es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "06es-customer": {
+      "full": "open",
+      "agent": "none"
+    },
+    "06es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "06en-accepted": {
+      "full": "open",
+      "agent": "none"
+    },
+    "06en-requested": {
+      "full": "open",
+      "agent": "none"
+    },
+    "06en-cancelled": {
+      "full": "none",
+      "agent": "none"
+    },
+    "06en-customer": {
+      "full": "open",
+      "agent": "none"
+    },
+    "06en-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "07es-accepted": {
+      "full": "none",
+      "agent": "open"
+    },
+    "07es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "07es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "07es-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "07es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "07en-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "07en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "07en-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "07en-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "07en-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "08es-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "08es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "08es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "08es-customer": {
+      "full": "open",
+      "agent": "open"
+    },
+    "08es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "08en-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "08en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "08en-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "08en-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "08en-conditional": {
+      "full": "open",
+      "agent": "none"
+    },
+    "09es-accepted": {
+      "full": "none",
+      "agent": "open"
+    },
+    "09es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "09es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "09es-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "09es-conditional": {
+      "full": "open",
+      "agent": "none"
+    },
+    "09en-accepted": {
+      "full": "none",
+      "agent": "open"
+    },
+    "09en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "09en-cancelled": {
+      "full": "open",
+      "agent": "open"
+    },
+    "09en-customer": {
+      "full": "none",
+      "agent": "none"
+    },
+    "09en-conditional": {
+      "full": "none",
+      "agent": "none"
+    },
+    "10es-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "10es-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "10es-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "10es-customer": {
+      "full": "open",
+      "agent": "open"
+    },
+    "10es-conditional": {
+      "full": "open",
+      "agent": "open"
+    },
+    "10en-accepted": {
+      "full": "open",
+      "agent": "open"
+    },
+    "10en-requested": {
+      "full": "open",
+      "agent": "open"
+    },
+    "10en-cancelled": {
+      "full": "none",
+      "agent": "open"
+    },
+    "10en-customer": {
+      "full": "open",
+      "agent": "none"
+    },
+    "10en-conditional": {
+      "full": "open",
+      "agent": "open"
+    }
+  }
+}

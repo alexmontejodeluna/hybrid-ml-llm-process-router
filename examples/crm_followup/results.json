@@ -1,0 +1,264 @@
+{
+  "calls": 160,
+  "source": "https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49191448125",
+  "metrics": {
+    "all": {
+      "agent": {
+        "correct": 57,
+        "missed": 4,
+        "extra": 39,
+        "review": 0,
+        "cancelled": 18,
+        "solved_cancel_pairs": 0,
+        "solved_speaker_pairs": 13,
+        "matrix": {
+          "open": {
+            "draft": 36,
+            "skip": 4,
+            "review": 0
+          },
+          "none": {
+            "draft": 39,
+            "skip": 21,
+            "review": 0
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 18,
+          "requested": 18,
+          "cancelled": 18,
+          "customer": 5,
+          "conditional": 16
+        }
+      },
+      "full": {
+        "correct": 66,
+        "missed": 4,
+        "extra": 30,
+        "review": 0,
+        "cancelled": 1,
+        "solved_cancel_pairs": 16,
+        "solved_speaker_pairs": 6,
+        "matrix": {
+          "open": {
+            "draft": 36,
+            "skip": 4,
+            "review": 0
+          },
+          "none": {
+            "draft": 30,
+            "skip": 30,
+            "review": 0
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 16,
+          "requested": 20,
+          "cancelled": 1,
+          "customer": 10,
+          "conditional": 19
+        }
+      },
+      "agreement": {
+        "correct": 45,
+        "missed": 1,
+        "extra": 21,
+        "review": 33,
+        "cancelled": 1,
+        "solved_cancel_pairs": 0,
+        "solved_speaker_pairs": 5,
+        "matrix": {
+          "open": {
+            "draft": 33,
+            "skip": 1,
+            "review": 6
+          },
+          "none": {
+            "draft": 21,
+            "skip": 12,
+            "review": 27
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 15,
+          "requested": 18,
+          "cancelled": 1,
+          "customer": 4,
+          "conditional": 16
+        }
+      }
+    },
+    "es": {
+      "agent": {
+        "correct": 25,
+        "missed": 2,
+        "extra": 23,
+        "review": 0,
+        "cancelled": 9,
+        "solved_cancel_pairs": 0,
+        "solved_speaker_pairs": 4,
+        "matrix": {
+          "open": {
+            "draft": 18,
+            "skip": 2,
+            "review": 0
+          },
+          "none": {
+            "draft": 23,
+            "skip": 7,
+            "review": 0
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 9,
+          "requested": 9,
+          "cancelled": 9,
+          "customer": 5,
+          "conditional": 9
+        }
+      },
+      "full": {
+        "correct": 32,
+        "missed": 3,
+        "extra": 15,
+        "review": 0,
+        "cancelled": 0,
+        "solved_cancel_pairs": 7,
+        "solved_speaker_pairs": 2,
+        "matrix": {
+          "open": {
+            "draft": 17,
+            "skip": 3,
+            "review": 0
+          },
+          "none": {
+            "draft": 15,
+            "skip": 15,
+            "review": 0
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 7,
+          "requested": 10,
+          "cancelled": 0,
+          "customer": 5,
+          "conditional": 10
+        }
+      },
+      "agreement": {
+        "correct": 21,
+        "missed": 1,
+        "extra": 13,
+        "review": 15,
+        "cancelled": 0,
+        "solved_cancel_pairs": 0,
+        "solved_speaker_pairs": 1,
+        "matrix": {
+          "open": {
+            "draft": 16,
+            "skip": 1,
+            "review": 3
+          },
+          "none": {
+            "draft": 13,
+            "skip": 5,
+            "review": 12
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 7,
+          "requested": 9,
+          "cancelled": 0,
+          "customer": 4,
+          "conditional": 9
+        }
+      }
+    },
+    "en": {
+      "agent": {
+        "correct": 32,
+        "missed": 2,
+        "extra": 16,
+        "review": 0,
+        "cancelled": 9,
+        "solved_cancel_pairs": 0,
+        "solved_speaker_pairs": 9,
+        "matrix": {
+          "open": {
+            "draft": 18,
+            "skip": 2,
+            "review": 0
+          },
+          "none": {
+            "draft": 16,
+            "skip": 14,
+            "review": 0
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 9,
+          "requested": 9,
+          "cancelled": 9,
+          "customer": 0,
+          "conditional": 7
+        }
+      },
+      "full": {
+        "correct": 34,
+        "missed": 1,
+        "extra": 15,
+        "review": 0,
+        "cancelled": 1,
+        "solved_cancel_pairs": 9,
+        "solved_speaker_pairs": 4,
+        "matrix": {
+          "open": {
+            "draft": 19,
+            "skip": 1,
+            "review": 0
+          },
+          "none": {
+            "draft": 15,
+            "skip": 15,
+            "review": 0
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 9,
+          "requested": 10,
+          "cancelled": 1,
+          "customer": 5,
+          "conditional": 9
+        }
+      },
+      "agreement": {
+        "correct": 24,
+        "missed": 0,
+        "extra": 8,
+        "review": 18,
+        "cancelled": 1,
+        "solved_cancel_pairs": 0,
+        "solved_speaker_pairs": 4,
+        "matrix": {
+          "open": {
+            "draft": 17,
+            "skip": 0,
+            "review": 3
+          },
+          "none": {
+            "draft": 8,
+            "skip": 7,
+            "review": 15
+          }
+        },
+        "drafts_by_case": {
+          "accepted": 8,
+          "requested": 9,
+          "cancelled": 1,
+          "customer": 0,
+          "conditional": 7
+        }
+      }
+    }
+  }
+}

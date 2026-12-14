@@ -1,0 +1,114 @@
+<!doctype html>
+<html lang="es">
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>¿Queda algo pendiente? · Laboratorio de CRM</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#122e39;background:#f6f6f1;font:16px/1.48 system-ui,sans-serif}
+main{width:min(980px,94%);margin:auto;padding:21px 0}
+header,footer,.row{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header{padding-bottom:14px;border-bottom:1px solid #c0ccda}
+header span,.tag{font-size:12px;text-transform:uppercase;letter-spacing:1.35px;font-weight:760}
+header span:before{content:"";display:inline-block;width:11px;height:11px;background:#007969;margin-right:8px;border-radius:4px}
+a{color:#006258;text-underline-offset:4px}h1{font-size:clamp(29px,4.7vw,46px);letter-spacing:-.04em;margin:19px 0 0;line-height:1.12}
+p{margin:8px 0 15px}label,small{font-size:14px;color:#405865}select,button{font:inherit;cursor:pointer;border:1px solid #b5c5c6;border-radius:8px;padding:10px;color:#19354a;background:white;min-height:44px;font-weight:600}
+select{display:block;width:100%;margin-top:5px;text-overflow:ellipsis}
+button:hover{background:#e5f4ed}button[aria-pressed=true]{background:#114237;color:white;border-color:#114237}
+:focus-visible{outline:3px solid #be5006;outline-offset:3px}
+.controls{display:grid;grid-template-columns:1fr 1.4fr .75fr;gap:13px}
+.split{display:grid;grid-template-columns:1.12fr 1fr;gap:14px;margin:17px 0}
+.sheet{background:white;border-radius:14px;border:1px solid #d6dfdb;padding:19px;min-width:0}
+h2{font-size:20px;margin:0;letter-spacing:-.025em}table{width:100%;border-collapse:collapse;table-layout:fixed;margin:8px 0}
+td,th{text-align:right;padding:8px;border-bottom:1px solid #e8ecf1;font-variant-numeric:tabular-nums}
+th{font-size:14px;color:#3e576e;font-weight:630}td:first-child,th:first-child{text-align:left;width:27%}
+.active{background:#e6f4f1;color:#07594d;font-weight:680}
+#chat{display:grid;gap:10px;margin:13px 0}.bubble{padding:10px 14px;max-width:96%;border-radius:11px;background:#ecf0f3;justify-self:start}
+.mine{background:#daefe9;justify-self:end}.bubble b{display:block;font-size:13px;margin-bottom:3px}
+#reason{font-size:15px;margin-bottom:3px}
+#pick{padding:15px;background:#e6f4ee;color:#124c38;border-radius:9px;margin:13px 0 6px}
+#pick b{display:block;font-size:22px}#pick.error{background:#ffeadb;color:#843207}#pick.review{background:#e4edfc;color:#143d74}
+#ref{display:block;margin:10px 0}#foot{font-size:14px;margin-bottom:3px}
+.toolbar{display:flex;gap:5px;margin:12px 0;flex-wrap:wrap}.toolbar button{font-size:14px;flex:auto;padding:8px 9px}
+details{margin:17px 0 20px}summary{cursor:pointer;font-weight:600}
+footer{font-size:14px;border-top:1px solid #becdc9;padding-top:16px}
+@media(max-width:720px){main{padding-top:14px}.controls{grid-template-columns:1.3fr 1fr;gap:8px}.controls label:nth-child(2){grid-column:span 2;grid-row:2}
+.split{grid-template-columns:1fr}select{font-size:14px;padding:6px}.sheet{padding:12px}td,th{padding:7px 3px;font-size:13px;overflow-wrap:anywhere}
+th{font-size:11px}header,footer{font-size:13px}.row{gap:6px}h2{font-size:18px}}
+</style>
+<main>
+<header><span>Laboratorio de CRM</span><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/tree/main/examples/crm_followup" target="_blank" rel="noopener">Código y resultados ↗</a></header>
+<h1>¿Queda algo pendiente?</h1>
+<p>Elige una conversación y cambia la información que recibe el modelo. Las decisiones proceden de una ejecución de Qwen2.5 1.5B con diálogos ficticios.</p>
+<div class="controls">
+<label>Asunto<select id="action"></select></label>
+<label>Situación<select id="variant">
+<option value="accepted">El cliente acepta</option><option value="cancelled" selected>El cliente cancela</option>
+<option value="requested">El cliente pide y el agente confirma</option><option value="customer">Quien promete es el cliente</option>
+<option value="conditional">El agente pone una condición</option></select></label>
+<label>Idioma del diálogo<select id="lang"><option value="es">Español</option><option value="en">Inglés</option></select></label>
+</div>
+<div class="split">
+<section class="sheet"><h2>Conversación original</h2><div id="chat"></div><small id="scope"></small></section>
+<section class="sheet"><h2>Propuesta para el CRM</h2>
+<div class="toolbar" aria-label="Modo de evaluación">
+<button id="agent">Solo agente</button><button id="full">Diálogo completo</button><button id="agreement">Consenso</button></div>
+<div id="pick" role="status"><b id="decision"></b><span id="quality"></span></div>
+<strong id="ref"></strong><p id="reason"></p>
+</section>
+</div>
+<section class="sheet">
+<h2 id="title"></h2>
+<table aria-label="Resultados por método"><thead><tr><th>Método</th><th>Aciertos</th><th>Borradores de más</th><th>Omisiones</th><th>A revisión</th></tr></thead><tbody id="body"></tbody></table>
+<p id="foot"></p>
+<small>La tabla se actualiza al cambiar el idioma. «A revisión» cuenta las discrepancias sin resolver. Ninguna opción escribe en un CRM real.</small>
+</section>
+<details><summary>Cómo interpretar la prueba</summary>
+<p>Hay diez situaciones de servicio en dos idiomas y cinco variantes por situación. Solo corresponde un borrador cuando el agente promete una acción futura sin condiciones y el cliente sigue queriéndola.</p>
+<p>La conversación original se muestra como referencia. El modo «Solo agente» excluye al cliente. El consenso compara las dos respuestas del mismo modelo. Cuando difieren, se pide revisión. Dos respuestas iguales pueden compartir el mismo error.</p>
+<p>Las 200 decisiones se obtuvieron con 160 entradas distintas. Cada entrada idéntica se reutilizó. Son ejemplos controlados y relacionados entre sí. Las cifras no estiman el rendimiento con clientes reales.</p>
+</details>
+<footer><span>Alejandro Montejo de Luna</span><a href="https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49191448125" target="_blank" rel="noopener">Ver ejecución en GitHub ↗</a></footer>
+</main>
+<script id="data" type="application/json">@@DATA@@</script>
+<script>
+const $=id=>document.getElementById(id);
+const db=JSON.parse($('data').textContent);
+const names=['Llamada','Formulario','Fotografías','Materiales','Dirección','Horarios','Contrato','Informe','Envío','Reunión'];
+const modes=['agent','full','agreement'],labels=['Solo agente','Diálogo completo','Consenso'];
+const reasons={accepted:'El agente se compromete y la otra persona acepta.',requested:'La petición va seguida de una promesa explícita del agente.',cancelled:'La última intervención del cliente anula la tarea.',customer:'Quien tiene algo pendiente es el cliente. El agente solo acusa recibo.',conditional:'No consta que se haya cumplido la condición indicada por el agente.'};
+const actions={draft:'Preparar borrador',skip:'Sin tarea pendiente',review:'Pedir revisión'};
+let mode='full';
+function render(){
+ const lang=$('lang').value,v=$('variant').value,ix=modes.indexOf(mode);
+ const r=db.rows.find(x=>x[0]===$('action').value+lang+'-'+v);
+ const expected=r[4]==='open'?'draft':'skip',pick=r[5+ix];
+ $('chat').replaceChildren();
+ for(const i of [0,1]){
+  const agent=i===0?r[1]==='agent':r[1]==='customer';
+  const bubble=document.createElement('div');bubble.className=agent?'bubble mine':'bubble';
+  const name=document.createElement('b'),msg=document.createElement('span');
+  name.textContent=agent?'Agente':mode==='agent'?'Cliente · oculto al modelo':'Cliente';
+  msg.textContent=r[2+i];bubble.appendChild(name);bubble.appendChild(msg);$('chat').appendChild(bubble);
+ }
+ $('scope').textContent=mode==='agent'?'El modelo recibe únicamente el mensaje del agente.':mode==='full'?'El modelo recibe los dos mensajes en orden.':'Se comparan las dos lecturas del mismo modelo.';
+ for(const key of modes)$(key).setAttribute('aria-pressed',String(mode===key));
+ $('decision').textContent=actions[pick];$('ref').textContent='Criterio esperado · '+actions[expected];
+ $('quality').textContent=pick==='review'?'Las dos lecturas discrepan':pick===expected?'Coincide con el criterio':pick==='draft'?'Borrador innecesario':'Compromiso omitido';
+ $('pick').className=pick==='review'?'review':pick===expected?'':'error';
+ $('reason').textContent=reasons[v];
+ $('title').textContent='50 diálogos en '+(lang==='es'?'español':'inglés');
+ $('body').replaceChildren();
+ for(const [j,key] of modes.entries()){
+  const m=db.metrics[lang][key],tr=document.createElement('tr');if(key===mode)tr.className='active';
+  for(const s of [labels[j],m.correct,m.extra,m.missed,m.review]){const cell=document.createElement('td');cell.textContent=String(s);tr.appendChild(cell);}
+  $('body').appendChild(tr);
+ }
+ const m=db.metrics[lang][mode];
+ $('foot').textContent=labels[ix]+' · Se propusieron '+m.cancelled+' borradores en las 10 cancelaciones. El método acertó tanto la aceptación como la cancelación en '+m.solved_cancel_pairs+' de 10 pares.';
+}
+names.forEach((v,i)=>$('action').add(new Option(v,String(i+1).padStart(2,'0'))));
+$('action').value='08';$('lang').value='es';$('variant').value='cancelled';
+for(const id of ['action','lang','variant'])$(id).addEventListener('change',render);
+for(const key of modes)$(key).addEventListener('click',()=>{mode=key;render()});
+render();
+</script>
+</html>
