@@ -2,6 +2,8 @@
 
 **Alejandro Montejo de Luna** · Local CPU replay · [Daily results](results/daily.csv) · [All 24 settings](results/candidates.json) · [Offline viewer in Spanish](results/index.html) · [MIT code](LICENSE) · [CC BY 4.0 data](data/README.md)
 
+[Verified replay and NumPy cross-check](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49204855954) · [Download the chart as a PNG](charts/rental-limits.png) · [Chart description](charts/README.md)
+
 A planning team wants a daily upper limit that covers at least 90% of working days **and** 90% of weekends and holidays. Raising it costs headroom. How much would the team have to reserve?
 
 In the July–December 2012 replay, **19 of 184 days** exceeded the baseline and **8** exceeded the selected limit. The price was an increase in average unused margin from **1,174.71 to 1,467.49 trips per day**. I would trial the higher limit in shadow mode if both groups have a service commitment. If slack is expensive, the original rule has a lower 90% quantile loss.
