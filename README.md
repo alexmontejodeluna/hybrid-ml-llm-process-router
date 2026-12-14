@@ -1,5 +1,9 @@
 # Hybrid Confidence-Calibrated ML & LLM Process Router (`hybrid-ml-llm-process-router`)
 
+**[¿Queda algo pendiente? · Explore the CRM follow-up demo](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/21a2dde22cda6ae1383b5e565b7f55978d0979fd/examples/crm_followup/index.html)** · [Protocol, results and SQLite example](examples/crm_followup) · [Qwen inference](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49191448125) · [Verified tests](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49191934286)
+
+In 100 synthetic Spanish and English conversations, including the customer reply cut unwanted drafts after cancellation from 18 to 1 out of 20. The model still suggested tasks for 19 of 20 conditional offers. Switch inputs in the viewer or run the SQLite example to test stale approvals.
+
 **[¿Adjuntar el mensaje anterior? · Shared inbox simulator](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/d5426a65c8716ee4732e25835f66a5c2eaccb46f/examples/mail_context/index.html)** · [Study and Python adapter](examples/mail_context) · [240 Qwen responses](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49144881549)
 
 When 60 forwards arrived without the original request, the model always picked a department. The sample application asks for the missing message before invoking the model. Compare both inputs in Spanish and English, starting with case 09.
