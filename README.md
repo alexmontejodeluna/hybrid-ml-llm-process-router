@@ -1,5 +1,9 @@
 # Hybrid Confidence-Calibrated ML & LLM Process Router (`hybrid-ml-llm-process-router`)
 
+**[How much headroom should a daily forecast include?](examples/peak_hour/demand_bounds)** · [184 daily capacity decisions](examples/peak_hour/demand_bounds/results/daily.csv) · [Spanish offline viewer](examples/peak_hour/demand_bounds/results/index.html)
+
+On public bike rental counts, choosing the margin against separate coverage targets for working and non-working days cut days over the limit from 19 to 8. Average unused margin increased from 1,174.71 to 1,467.49 trips per day. A local batch check catches a rule that covers 92.39% overall but only 89.60% of working days.
+
 **[¿Queda algo pendiente? · Explore the CRM follow-up demo](https://htmlpreview.github.io/?https://raw.githubusercontent.com/alexmontejodeluna/hybrid-ml-llm-process-router/21a2dde22cda6ae1383b5e565b7f55978d0979fd/examples/crm_followup/index.html)** · [Protocol, results and SQLite example](examples/crm_followup) · [Qwen inference](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49191448125) · [Verified tests](https://github.com/alexmontejodeluna/hybrid-ml-llm-process-router/actions/runs/49191934286)
 
 In 100 synthetic Spanish and English conversations, including the customer reply cut unwanted drafts after cancellation from 18 to 1 out of 20. The model still suggested tasks for 19 of 20 conditional offers. Switch inputs in the viewer or run the SQLite example to test stale approvals.

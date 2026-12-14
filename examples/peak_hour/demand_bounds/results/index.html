@@ -1,0 +1,272 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué días se queda corto el límite? · Alejandro Montejo de Luna</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f1;color:#102b40;font:17px/1.5 system-ui,sans-serif;margin:0}main{max-width:1040px;margin:0 auto;padding:34px 24px}header,footer,.options{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header,footer{padding:15px 0;border-bottom:1px solid #abc3cc}header{font-weight:700;color:#006891}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.04em;line-height:1.1;margin-bottom:15px}h2{font-size:24px;margin-top:32px}p{max-width:80ch}select,button{font:inherit;background:white;color:#102b40;padding:9px;border:1px solid #537286;border-radius:5px;max-width:100%;cursor:pointer}select{display:block;margin-top:6px}label{font-weight:600}button:focus-visible,select:focus-visible{outline:3px solid #006891;outline-offset:4px}.options{padding:14px 0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;background:#102b40;color:white;padding:22px;margin:20px 0}strong{display:block;font-size:32px;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px;text-align:right;border-bottom:1px solid #abc3cc}td:first-child,th:first-child{text-align:left}.low{color:#a3371a;font-weight:700}.high{color:#006891;font-weight:700}.scroll{overflow-x:auto}summary{cursor:pointer;font-weight:650}details{margin-top:20px}svg{display:block;width:100%;height:auto}footer{font-size:14px;margin-top:24px}#png{background:#006891;color:white;border:0;padding:10px 19px}
+</style></head><body><main>
+<header><span>PREVISIÓN DE DEMANDA</span><span>Washington D. C. · Julio a diciembre de 2012</span></header>
+<h1>¿Qué días se queda corto el límite?</h1>
+<p>Elige cómo calcular el margen sobre la previsión de alquileres. El objetivo es cubrir al menos el 90 % de los días en <b>cada grupo</b>. Un día cuenta como cubierto si los alquileres registrados no superan el límite.</p>
+<div class="options"><label>Regla de planificación<select id="rule"><option value="chosen">Selección de enero a junio · 94 %</option><option value="pooled">Margen común · 90 %</option><option value="byDay">Margen por tipo de día · 90 %</option><option value="fixed">Margen fijo de 2011 · 90 %</option><option value="mean7Relative">Media semanal con margen relativo · 90 %</option></select></label>
+<label>Periodo<select id="period"><option value="">Semestre completo</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></label></div>
+<section aria-live="polite"><div class="kpis" id="kpis"></div><div class="scroll"><table><thead><tr><th>Grupo</th><th>Días cubiertos</th><th>Cobertura</th></tr></thead><tbody id="groups"></tbody></table></div><p id="action"></p></section>
+<details open><summary>Días que superaron el límite</summary><div class="scroll"><table><thead><tr><th>Fecha</th><th>Límite</th><th>Alquileres</th><th>Exceso</th></tr></thead><tbody id="exceptions"></tbody></table></div></details>
+<p>El margen sobrante es la media diaria de la diferencia positiva entre el límite y lo observado. Cada viaje cuenta por separado. Los datos no indican cuántas bicicletas harían falta ni la demanda que no pudo atenderse.</p>
+<details><summary>Comparación original del semestre completo · gráfico en inglés</summary>
+<figure style="margin:0"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" width="1200" height="1080" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Daily rental forecasts for Capital Bikeshare</title>
+<desc id="desc">On 184 days the baseline was exceeded 19 times and the calibrated limit 8 times. Mean unused margin rose from 1174.71 to 1467.49 trips per day.</desc>
+<rect width="1200" height="1080" fill="#f8f7f1"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#102b40">
+<text x="58" y="60" font-size="24" fill="#006891" font-weight="700" text-anchor="start">ML   /   DAILY DEMAND</text>
+<text x="1142" y="60" font-size="24" fill="#456173" font-weight="600" text-anchor="end">WASHINGTON, DC     JUL – DEC 2012</text>
+<path d="M58 85 H1142" stroke="#b2c4c7" stroke-width="2"/>
+<text x="56" y="168" font-size="65" fill="#102b40" font-weight="700" text-anchor="start">When did the forecast fall short?</text>
+<text x="58" y="226" font-size="32" fill="#456173" font-weight="400" text-anchor="start">Bike rentals exceeded the daily upper limit on 19 of 184 days.</text>
+<text x="58" y="271" font-size="32" fill="#102b40" font-weight="700" text-anchor="start">Recalibrating the margin brought that down to 8.</text>
+<text x="149" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">1</text>
+<text x="278.8" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">5</text>
+<text x="441.05" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">10</text>
+<text x="603.3000000000001" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">15</text>
+<text x="765.5500000000001" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">20</text>
+<text x="927.8000000000001" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">25</text>
+<text x="1122.5" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">31</text>
+<text x="58" y="393" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Jul</text>
+<text x="58" y="443" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Aug</text>
+<text x="58" y="493" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Sep</text>
+<text x="58" y="543" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Oct</text>
+<text x="58" y="593" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Nov</text>
+<text x="58" y="643" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Dec</text>
+<circle cx="149" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="213.9" cy="384" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M246.35000000000002 369l15 15 -15 15 -15 -15Z"/>
+<circle cx="278.8" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="384" r="9" fill="#d1dde0"/>
+<rect x="461.5" y="372" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="505.95000000000005" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="733.1" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="765.5500000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="384" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M830.45 369l15 15 -15 15 -15 -15Z"/>
+<circle cx="862.9000000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="384" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M927.8000000000001 369l15 15 -15 15 -15 -15Z"/>
+<circle cx="960.2500000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="1057.6000000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="1090.0500000000002" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="1122.5" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="149" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="213.9" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="246.35000000000002" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="278.8" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="473.5" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="505.95000000000005" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="434" r="9" fill="#d1dde0"/>
+<rect x="688.6500000000001" y="422" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="733.1" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="765.5500000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="830.45" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="862.9000000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="960.2500000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="434" r="9" fill="#d1dde0"/>
+<rect x="1045.6000000000001" y="422" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="1090.0500000000002" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="1122.5" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="149" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="213.9" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="246.35000000000002" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="278.8" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="484" r="9" fill="#d1dde0"/>
+<rect x="331.70000000000005" y="472" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="376.15000000000003" cy="484" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M408.6 469l15 15 -15 15 -15 -15Z"/>
+<circle cx="441.05" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="473.5" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="505.95000000000005" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="484" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M603.3000000000001 469l15 15 -15 15 -15 -15Z"/>
+<circle cx="635.75" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="484" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M733.1 469l15 15 -15 15 -15 -15Z"/>
+<circle cx="765.5500000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="484" r="9" fill="#d1dde0"/>
+<rect x="818.45" y="472" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="862.9000000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="960.2500000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="484" r="9" fill="#d1dde0"/>
+<rect x="1045.6000000000001" y="472" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="1090.0500000000002" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="149" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="534" r="9" fill="#d1dde0"/>
+<rect x="201.9" y="522" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="246.35000000000002" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="278.8" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="473.5" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="505.95000000000005" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="733.1" cy="534" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M765.5500000000001 519l15 15 -15 15 -15 -15Z"/>
+<circle cx="798" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="830.45" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="862.9000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="960.2500000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="1057.6000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="1090.0500000000002" cy="534" r="9" fill="#d1dde0"/>
+<rect x="1110.5" y="522" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="149" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="213.9" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="246.35000000000002" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="278.8" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="584" r="9" fill="#d1dde0"/>
+<rect x="461.5" y="572" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="505.95000000000005" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="733.1" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="765.5500000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="830.45" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="862.9000000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="584" r="9" fill="#d1dde0"/>
+<rect x="948.2500000000001" y="572" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="992.7" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="1057.6000000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="1090.0500000000002" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="149" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="634" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M213.9 619l15 15 -15 15 -15 -15Z"/>
+<rect x="234.35000000000002" y="622" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="278.8" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="473.5" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="505.95000000000005" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="733.1" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="765.5500000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="830.45" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="862.9000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="960.2500000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="1057.6000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="1090.0500000000002" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="1122.5" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="71" cy="708" r="9" fill="#d1dde0"/>
+<text x="96" y="717" font-size="25" fill="#102b40" font-weight="400" text-anchor="start">165 covered by both</text>
+<rect x="445" y="696" width="24" height="24" rx="3" fill="#006891"/>
+<text x="484" y="717" font-size="25" fill="#006891" font-weight="700" text-anchor="start">11 newly covered</text>
+<path fill="#ba401c" d="M842 693l15 15 -15 15 -15 -15Z"/>
+<text x="870" y="717" font-size="25" fill="#ba401c" font-weight="700" text-anchor="start">8 still above limit</text>
+<path d="M58 758 H1142" stroke="#b2c4c7" stroke-width="2"/>
+<text x="58" y="811" font-size="26" fill="#456173" font-weight="700" text-anchor="start">MEAN UNUSED MARGIN</text>
+<text x="58" y="890" font-size="63" fill="#102b40" font-weight="700" text-anchor="start">1174.71  →  1467.49</text>
+<text x="1142" y="884" font-size="30" fill="#456173" font-weight="500" text-anchor="end">trips per day</text>
+<text x="58" y="943" font-size="26" fill="#456173" font-weight="400" text-anchor="start">Same ridge forecast. Rolling residual quantile raised from 90% to 94%.</text>
+<path d="M58 982 H1142" stroke="#b2c4c7" stroke-width="2"/>
+<text x="58" y="1038" font-size="23" fill="#456173" font-weight="400" text-anchor="start">H. Fanaee-T  /  UCI Bike Sharing  /  CC BY 4.0</text>
+<text x="1142" y="1038" font-size="25" fill="#102b40" font-weight="700" text-anchor="end">Alejandro Montejo de Luna</text>
+</g></svg>
+</figure><button id="png">Descargar gráfico PNG</button></details>
+<footer><span>H. Fanaee-T · UCI Bike Sharing · CC BY 4.0</span><b>Alejandro Montejo de Luna</b></footer>
+</main><script>
+const rows=[{"date":"2012-07-01","work":0,"point":6281,"fixed":7252,"pooled":7166,"byDay":8200,"relative":7249,"relativeByDay":8172,"mean7Relative":8124,"actual":5531,"chosen":7437},{"date":"2012-07-02","work":1,"point":6232,"fixed":7203,"pooled":7117,"byDay":6995,"relative":7192,"relativeByDay":7024,"mean7Relative":7886,"actual":6227,"chosen":7388},{"date":"2012-07-03","work":1,"point":6543,"fixed":7514,"pooled":7428,"byDay":7306,"relative":7551,"relativeByDay":7375,"mean7Relative":7790,"actual":6660,"chosen":7699},{"date":"2012-07-04","work":0,"point":6069,"fixed":7040,"pooled":6954,"byDay":7988,"relative":7004,"relativeByDay":7896,"mean7Relative":7654,"actual":7403,"chosen":7225},{"date":"2012-07-05","work":1,"point":6971,"fixed":7942,"pooled":8102,"byDay":7734,"relative":8183,"relativeByDay":7857,"mean7Relative":7665,"actual":6241,"chosen":8305},{"date":"2012-07-06","work":1,"point":6601,"fixed":7572,"pooled":7732,"byDay":7364,"relative":7749,"relativeByDay":7440,"mean7Relative":7553,"actual":6207,"chosen":7935},{"date":"2012-07-07","work":0,"point":6509,"fixed":7480,"pooled":7640,"byDay":8428,"relative":7641,"relativeByDay":8469,"mean7Relative":7683,"actual":4840,"chosen":7843},{"date":"2012-07-08","work":0,"point":5831,"fixed":6802,"pooled":6962,"byDay":7750,"relative":6845,"relativeByDay":7587,"mean7Relative":7535,"actual":4672,"chosen":7165},{"date":"2012-07-09","work":1,"point":5747,"fixed":6718,"pooled":6878,"byDay":6510,"relative":6746,"relativeByDay":6477,"mean7Relative":7386,"actual":6569,"chosen":7081},{"date":"2012-07-10","work":1,"point":6483,"fixed":7454,"pooled":7614,"byDay":7305,"relative":7610,"relativeByDay":7366,"mean7Relative":7446,"actual":6290,"chosen":7817},{"date":"2012-07-11","work":1,"point":6132,"fixed":7103,"pooled":7263,"byDay":6954,"relative":7198,"relativeByDay":6968,"mean7Relative":7381,"actual":7264,"chosen":7466},{"date":"2012-07-12","work":1,"point":6778,"fixed":7749,"pooled":7910,"byDay":7655,"relative":8004,"relativeByDay":7748,"mean7Relative":7356,"actual":7446,"chosen":8112},{"date":"2012-07-13","work":1,"point":6819,"fixed":7790,"pooled":7951,"byDay":7696,"relative":8052,"relativeByDay":7795,"mean7Relative":7630,"actual":7499,"chosen":8153},{"date":"2012-07-14","work":0,"point":6885,"fixed":7856,"pooled":8016,"byDay":8804,"relative":8082,"relativeByDay":8958,"mean7Relative":7793,"actual":6969,"chosen":8219},{"date":"2012-07-15","work":0,"point":6575,"fixed":7546,"pooled":7706,"byDay":8494,"relative":7718,"relativeByDay":8555,"mean7Relative":8110,"actual":6031,"chosen":7909},{"date":"2012-07-16","work":1,"point":6245,"fixed":7216,"pooled":7376,"byDay":7122,"relative":7331,"relativeByDay":7139,"mean7Relative":8346,"actual":6830,"chosen":7579},{"date":"2012-07-17","work":1,"point":6709,"fixed":7680,"pooled":7840,"byDay":7586,"relative":7875,"relativeByDay":7669,"mean7Relative":8391,"actual":6786,"chosen":8043},{"date":"2012-07-18","work":1,"point":6412,"fixed":7383,"pooled":7543,"byDay":7289,"relative":7527,"relativeByDay":7330,"mean7Relative":8477,"actual":5713,"chosen":7746},{"date":"2012-07-19","work":1,"point":6295,"fixed":7266,"pooled":7426,"byDay":7172,"relative":7389,"relativeByDay":7196,"mean7Relative":8207,"actual":6591,"chosen":7629},{"date":"2012-07-20","work":1,"point":6518,"fixed":7489,"pooled":7649,"byDay":7395,"relative":7651,"relativeByDay":7451,"mean7Relative":8059,"actual":5870,"chosen":7852},{"date":"2012-07-21","work":0,"point":6230,"fixed":7201,"pooled":7361,"byDay":8149,"relative":7313,"relativeByDay":8106,"mean7Relative":7777,"actual":4459,"chosen":7564},{"date":"2012-07-22","work":0,"point":5541,"fixed":6512,"pooled":6672,"byDay":7460,"relative":6504,"relativeByDay":7209,"mean7Relative":7341,"actual":7410,"chosen":6875},{"date":"2012-07-23","work":1,"point":6532,"fixed":7503,"pooled":7664,"byDay":7409,"relative":7714,"relativeByDay":7467,"mean7Relative":7652,"actual":6966,"chosen":7922},{"date":"2012-07-24","work":1,"point":6557,"fixed":7528,"pooled":7689,"byDay":7434,"relative":7743,"relativeByDay":7495,"mean7Relative":7675,"actual":7592,"chosen":7947},{"date":"2012-07-25","work":1,"point":6600,"fixed":7571,"pooled":7732,"byDay":7485,"relative":7794,"relativeByDay":7617,"mean7Relative":7744,"actual":8173,"chosen":7990},{"date":"2012-07-26","work":1,"point":7080,"fixed":8051,"pooled":8222,"byDay":8115,"relative":8385,"relativeByDay":8198,"mean7Relative":8248,"actual":6861,"chosen":8653},{"date":"2012-07-27","work":1,"point":6666,"fixed":7637,"pooled":7808,"byDay":7701,"relative":7895,"relativeByDay":7719,"mean7Relative":8218,"actual":6904,"chosen":8239},{"date":"2012-07-28","work":0,"point":6756,"fixed":7727,"pooled":7898,"byDay":8675,"relative":8002,"relativeByDay":9035,"mean7Relative":8397,"actual":6685,"chosen":8329},{"date":"2012-07-29","work":0,"point":6401,"fixed":7372,"pooled":7543,"byDay":8320,"relative":7581,"relativeByDay":8561,"mean7Relative":8771,"actual":6597,"chosen":7974},{"date":"2012-07-30","work":1,"point":6466,"fixed":7437,"pooled":7608,"byDay":7501,"relative":7658,"relativeByDay":7487,"mean7Relative":8630,"actual":7105,"chosen":8039},{"date":"2012-07-31","work":1,"point":6766,"fixed":7737,"pooled":7908,"byDay":7801,"relative":8013,"relativeByDay":7834,"mean7Relative":8654,"actual":7216,"chosen":8339},{"date":"2012-08-01","work":1,"point":6612,"fixed":7583,"pooled":7754,"byDay":7647,"relative":7831,"relativeByDay":7656,"mean7Relative":8589,"actual":7580,"chosen":8185},{"date":"2012-08-02","work":1,"point":7014,"fixed":7985,"pooled":8156,"byDay":8049,"relative":8307,"relativeByDay":8122,"mean7Relative":8487,"actual":7261,"chosen":8587},{"date":"2012-08-03","work":1,"point":6883,"fixed":7854,"pooled":8025,"byDay":7918,"relative":8152,"relativeByDay":7970,"mean7Relative":8556,"actual":7175,"chosen":8456},{"date":"2012-08-04","work":0,"point":6795,"fixed":7766,"pooled":7937,"byDay":8714,"relative":8048,"relativeByDay":9087,"mean7Relative":8602,"actual":6824,"chosen":8368},{"date":"2012-08-05","work":0,"point":6583,"fixed":7554,"pooled":7725,"byDay":8502,"relative":7797,"relativeByDay":8804,"mean7Relative":8626,"actual":5464,"chosen":8156},{"date":"2012-08-06","work":1,"point":6202,"fixed":7173,"pooled":7344,"byDay":7237,"relative":7345,"relativeByDay":7181,"mean7Relative":8430,"actual":7013,"chosen":7775},{"date":"2012-08-07","work":1,"point":6862,"fixed":7833,"pooled":8004,"byDay":7897,"relative":8127,"relativeByDay":7946,"mean7Relative":8414,"actual":7273,"chosen":8435},{"date":"2012-08-08","work":1,"point":6738,"fixed":7709,"pooled":7880,"byDay":7773,"relative":7980,"relativeByDay":7802,"mean7Relative":8424,"actual":7534,"chosen":8311},{"date":"2012-08-09","work":1,"point":7075,"fixed":8046,"pooled":8217,"byDay":8110,"relative":8379,"relativeByDay":8192,"mean7Relative":8417,"actual":7286,"chosen":8648},{"date":"2012-08-10","work":1,"point":6944,"fixed":7915,"pooled":8086,"byDay":7979,"relative":8224,"relativeByDay":8041,"mean7Relative":8420,"actual":5786,"chosen":8517},{"date":"2012-08-11","work":0,"point":6316,"fixed":7287,"pooled":7448,"byDay":8235,"relative":7458,"relativeByDay":8447,"mean7Relative":8180,"actual":6299,"chosen":7889},{"date":"2012-08-12","work":0,"point":6378,"fixed":7349,"pooled":7510,"byDay":8297,"relative":7532,"relativeByDay":8530,"mean7Relative":8089,"actual":6544,"chosen":7951},{"date":"2012-08-13","work":1,"point":6513,"fixed":7484,"pooled":7645,"byDay":7548,"relative":7691,"relativeByDay":7542,"mean7Relative":8276,"actual":6883,"chosen":8086},{"date":"2012-08-14","work":1,"point":6762,"fixed":7733,"pooled":7894,"byDay":7797,"relative":7985,"relativeByDay":7830,"mean7Relative":8254,"actual":6784,"chosen":8335},{"date":"2012-08-15","work":1,"point":6496,"fixed":7467,"pooled":7627,"byDay":7464,"relative":7625,"relativeByDay":7448,"mean7Relative":8163,"actual":7347,"chosen":7886},{"date":"2012-08-16","work":1,"point":6953,"fixed":7924,"pooled":8084,"byDay":7921,"relative":8162,"relativeByDay":7971,"mean7Relative":8074,"actual":7605,"chosen":8343},{"date":"2012-08-17","work":1,"point":7077,"fixed":8048,"pooled":8112,"byDay":7928,"relative":8195,"relativeByDay":8090,"mean7Relative":8057,"actual":7148,"chosen":8467},{"date":"2012-08-18","work":0,"point":6862,"fixed":7833,"pooled":7830,"byDay":8731,"relative":7867,"relativeByDay":9177,"mean7Relative":8219,"actual":7865,"chosen":8196},{"date":"2012-08-19","work":0,"point":7039,"fixed":8010,"pooled":8042,"byDay":8908,"relative":8070,"relativeByDay":9414,"mean7Relative":8484,"actual":4549,"chosen":8373},{"date":"2012-08-20","work":1,"point":5939,"fixed":6910,"pooled":6942,"byDay":6790,"relative":6809,"relativeByDay":6789,"mean7Relative":8147,"actual":6530,"chosen":7273},{"date":"2012-08-21","work":1,"point":6727,"fixed":7698,"pooled":7730,"byDay":7578,"relative":7712,"relativeByDay":7690,"mean7Relative":8088,"actual":7006,"chosen":8061},{"date":"2012-08-22","work":1,"point":6638,"fixed":7609,"pooled":7641,"byDay":7489,"relative":7610,"relativeByDay":7588,"mean7Relative":8124,"actual":7375,"chosen":7972},{"date":"2012-08-23","work":1,"point":6967,"fixed":7938,"pooled":7970,"byDay":7818,"relative":7987,"relativeByDay":7964,"mean7Relative":8129,"actual":7765,"chosen":8301},{"date":"2012-08-24","work":1,"point":7084,"fixed":8055,"pooled":8087,"byDay":7935,"relative":8122,"relativeByDay":8098,"mean7Relative":8156,"actual":7582,"chosen":8418},{"date":"2012-08-25","work":0,"point":6922,"fixed":7893,"pooled":7925,"byDay":8791,"relative":7936,"relativeByDay":9257,"mean7Relative":8230,"actual":6053,"chosen":8256},{"date":"2012-08-26","work":0,"point":6377,"fixed":7348,"pooled":7380,"byDay":8246,"relative":7311,"relativeByDay":8528,"mean7Relative":7923,"actual":5255,"chosen":7711},{"date":"2012-08-27","work":1,"point":6109,"fixed":7080,"pooled":7112,"byDay":6960,"relative":7004,"relativeByDay":6983,"mean7Relative":8043,"actual":6917,"chosen":7443},{"date":"2012-08-28","work":1,"point":6787,"fixed":7758,"pooled":7790,"byDay":7638,"relative":7781,"relativeByDay":7758,"mean7Relative":8108,"actual":7040,"chosen":8121},{"date":"2012-08-29","work":1,"point":6596,"fixed":7567,"pooled":7599,"byDay":7447,"relative":7562,"relativeByDay":7540,"mean7Relative":8114,"actual":7697,"chosen":7930},{"date":"2012-08-30","work":1,"point":7036,"fixed":8007,"pooled":8071,"byDay":8004,"relative":8147,"relativeByDay":8067,"mean7Relative":8168,"actual":7713,"chosen":8370},{"date":"2012-08-31","work":1,"point":7007,"fixed":7978,"pooled":8042,"byDay":7975,"relative":8114,"relativeByDay":8033,"mean7Relative":8160,"actual":7350,"chosen":8341},{"date":"2012-09-01","work":0,"point":6885,"fixed":7856,"pooled":7888,"byDay":8219,"relative":7893,"relativeByDay":8399,"mean7Relative":8042,"actual":6140,"chosen":8027},{"date":"2012-09-02","work":0,"point":6310,"fixed":7281,"pooled":7313,"byDay":7644,"relative":7234,"relativeByDay":7697,"mean7Relative":7802,"actual":5810,"chosen":7452},{"date":"2012-09-03","work":0,"point":6046,"fixed":7017,"pooled":7049,"byDay":7380,"relative":6932,"relativeByDay":7375,"mean7Relative":7892,"actual":6034,"chosen":7188},{"date":"2012-09-04","work":1,"point":6515,"fixed":7486,"pooled":7518,"byDay":7483,"relative":7469,"relativeByDay":7469,"mean7Relative":7749,"actual":6864,"chosen":7657},{"date":"2012-09-05","work":1,"point":6590,"fixed":7561,"pooled":7593,"byDay":7558,"relative":7555,"relativeByDay":7555,"mean7Relative":7721,"actual":7112,"chosen":7732},{"date":"2012-09-06","work":1,"point":6861,"fixed":7832,"pooled":7864,"byDay":7829,"relative":7866,"relativeByDay":7866,"mean7Relative":7626,"actual":6203,"chosen":8003},{"date":"2012-09-07","work":1,"point":6447,"fixed":7418,"pooled":7450,"byDay":7415,"relative":7391,"relativeByDay":7391,"mean7Relative":7381,"actual":7504,"chosen":7589},{"date":"2012-09-08","work":0,"point":6846,"fixed":7817,"pooled":7881,"byDay":8180,"relative":7927,"relativeByDay":8351,"mean7Relative":7530,"actual":5976,"chosen":7988},{"date":"2012-09-09","work":0,"point":6159,"fixed":7130,"pooled":7194,"byDay":7493,"relative":7132,"relativeByDay":7513,"mean7Relative":7502,"actual":8227,"chosen":7301},{"date":"2012-09-10","work":1,"point":7135,"fixed":8106,"pooled":8192,"byDay":8170,"relative":8305,"relativeByDay":8262,"mean7Relative":8025,"actual":7525,"chosen":8469},{"date":"2012-09-11","work":1,"point":7052,"fixed":8023,"pooled":8109,"byDay":8087,"relative":8209,"relativeByDay":8166,"mean7Relative":8274,"actual":7767,"chosen":8386},{"date":"2012-09-12","work":1,"point":6992,"fixed":7963,"pooled":8027,"byDay":7960,"relative":8096,"relativeByDay":8016,"mean7Relative":8425,"actual":7870,"chosen":8134},{"date":"2012-09-13","work":1,"point":7279,"fixed":8250,"pooled":8314,"byDay":8247,"relative":8428,"relativeByDay":8345,"mean7Relative":8552,"actual":7804,"chosen":8421},{"date":"2012-09-14","work":1,"point":7180,"fixed":8151,"pooled":8215,"byDay":8148,"relative":8314,"relativeByDay":8232,"mean7Relative":8820,"actual":8009,"chosen":8322},{"date":"2012-09-15","work":0,"point":7220,"fixed":8191,"pooled":8255,"byDay":9089,"relative":8360,"relativeByDay":9645,"mean7Relative":8905,"actual":8714,"chosen":8362},{"date":"2012-09-16","work":0,"point":7272,"fixed":8243,"pooled":8329,"byDay":9141,"relative":8465,"relativeByDay":9714,"mean7Relative":9363,"actual":7333,"chosen":8606},{"date":"2012-09-17","work":1,"point":7053,"fixed":8024,"pooled":8110,"byDay":8021,"relative":8210,"relativeByDay":8086,"mean7Relative":9213,"actual":6869,"chosen":8387},{"date":"2012-09-18","work":1,"point":7018,"fixed":7989,"pooled":8075,"byDay":7986,"relative":8169,"relativeByDay":8046,"mean7Relative":9104,"actual":4073,"chosen":8352},{"date":"2012-09-19","work":1,"point":5818,"fixed":6789,"pooled":6875,"byDay":6786,"relative":6772,"relativeByDay":6670,"mean7Relative":8485,"actual":7591,"chosen":7152},{"date":"2012-09-20","work":1,"point":7171,"fixed":8142,"pooled":8272,"byDay":8206,"relative":8368,"relativeByDay":8303,"mean7Relative":8438,"actual":7720,"chosen":8665},{"date":"2012-09-21","work":1,"point":7127,"fixed":8098,"pooled":8228,"byDay":8162,"relative":8317,"relativeByDay":8252,"mean7Relative":8424,"actual":8167,"chosen":8621},{"date":"2012-09-22","work":0,"point":7182,"fixed":8153,"pooled":8239,"byDay":9051,"relative":8360,"relativeByDay":9594,"mean7Relative":8322,"actual":8395,"chosen":8676},{"date":"2012-09-23","work":0,"point":7141,"fixed":8112,"pooled":8242,"byDay":9010,"relative":8333,"relativeByDay":9539,"mean7Relative":8342,"actual":7907,"chosen":8635},{"date":"2012-09-24","work":1,"point":7230,"fixed":8201,"pooled":8331,"byDay":8270,"relative":8437,"relativeByDay":8372,"mean7Relative":8437,"actual":7436,"chosen":8724},{"date":"2012-09-25","work":1,"point":7290,"fixed":8261,"pooled":8391,"byDay":8330,"relative":8507,"relativeByDay":8441,"mean7Relative":8532,"actual":7538,"chosen":8784},{"date":"2012-09-26","work":1,"point":7143,"fixed":8114,"pooled":8244,"byDay":8183,"relative":8336,"relativeByDay":8271,"mean7Relative":9108,"actual":7733,"chosen":8637},{"date":"2012-09-27","work":1,"point":7416,"fixed":8387,"pooled":8517,"byDay":8456,"relative":8654,"relativeByDay":8587,"mean7Relative":9131,"actual":7393,"chosen":8910},{"date":"2012-09-28","work":1,"point":7205,"fixed":8176,"pooled":8306,"byDay":8245,"relative":8408,"relativeByDay":8343,"mean7Relative":9078,"actual":7415,"chosen":8699},{"date":"2012-09-29","work":0,"point":7107,"fixed":8078,"pooled":8208,"byDay":8976,"relative":8294,"relativeByDay":9494,"mean7Relative":8952,"actual":8555,"chosen":8601},{"date":"2012-09-30","work":0,"point":7351,"fixed":8322,"pooled":8483,"byDay":9220,"relative":8593,"relativeByDay":9820,"mean7Relative":8979,"actual":6889,"chosen":8845},{"date":"2012-10-01","work":1,"point":7113,"fixed":8084,"pooled":8245,"byDay":8153,"relative":8315,"relativeByDay":8236,"mean7Relative":8810,"actual":6778,"chosen":8607},{"date":"2012-10-02","work":1,"point":7179,"fixed":8150,"pooled":8311,"byDay":8219,"relative":8392,"relativeByDay":8313,"mean7Relative":8701,"actual":4639,"chosen":8673},{"date":"2012-10-03","work":1,"point":6283,"fixed":7254,"pooled":7384,"byDay":7323,"relative":7332,"relativeByDay":7275,"mean7Relative":8145,"actual":7572,"chosen":7777},{"date":"2012-10-04","work":1,"point":7408,"fixed":8379,"pooled":8540,"byDay":8465,"relative":8660,"relativeByDay":8623,"mean7Relative":8118,"actual":7328,"chosen":8902},{"date":"2012-10-05","work":1,"point":7305,"fixed":8276,"pooled":8437,"byDay":8362,"relative":8539,"relativeByDay":8503,"mean7Relative":8108,"actual":8156,"chosen":8799},{"date":"2012-10-06","work":0,"point":7483,"fixed":8454,"pooled":8615,"byDay":9352,"relative":8747,"relativeByDay":9996,"mean7Relative":8280,"actual":7965,"chosen":8977},{"date":"2012-10-07","work":0,"point":7287,"fixed":8258,"pooled":8419,"byDay":9156,"relative":8518,"relativeByDay":9734,"mean7Relative":8182,"actual":3510,"chosen":8781},{"date":"2012-10-08","work":0,"point":5539,"fixed":6510,"pooled":6671,"byDay":7408,"relative":6475,"relativeByDay":7399,"mean7Relative":7621,"actual":5478,"chosen":7033},{"date":"2012-10-09","work":1,"point":6568,"fixed":7539,"pooled":7700,"byDay":7625,"relative":7678,"relativeByDay":7645,"mean7Relative":7405,"actual":6392,"chosen":8062},{"date":"2012-10-10","work":1,"point":6711,"fixed":7682,"pooled":7812,"byDay":7751,"relative":7832,"relativeByDay":7771,"mean7Relative":7651,"actual":7691,"chosen":8205},{"date":"2012-10-11","work":1,"point":7303,"fixed":8274,"pooled":8404,"byDay":8343,"relative":8523,"relativeByDay":8456,"mean7Relative":7671,"actual":7570,"chosen":8797},{"date":"2012-10-12","work":1,"point":7203,"fixed":8174,"pooled":8304,"byDay":8243,"relative":8406,"relativeByDay":8340,"mean7Relative":7663,"actual":7282,"chosen":8697},{"date":"2012-10-13","work":0,"point":6989,"fixed":7960,"pooled":8090,"byDay":8858,"relative":8156,"relativeByDay":9336,"mean7Relative":7519,"actual":7109,"chosen":8483},{"date":"2012-10-14","work":0,"point":6776,"fixed":7747,"pooled":7877,"byDay":8645,"relative":7908,"relativeByDay":9052,"mean7Relative":7379,"actual":6639,"chosen":8270},{"date":"2012-10-15","work":1,"point":6798,"fixed":7769,"pooled":7899,"byDay":7838,"relative":7933,"relativeByDay":7872,"mean7Relative":7892,"actual":5875,"chosen":8292},{"date":"2012-10-16","work":1,"point":6627,"fixed":7598,"pooled":7728,"byDay":7667,"relative":7734,"relativeByDay":7674,"mean7Relative":7957,"actual":7534,"chosen":8121},{"date":"2012-10-17","work":1,"point":7123,"fixed":8094,"pooled":8224,"byDay":8163,"relative":8312,"relativeByDay":8248,"mean7Relative":8144,"actual":7461,"chosen":8617},{"date":"2012-10-18","work":1,"point":7267,"fixed":8238,"pooled":8368,"byDay":8307,"relative":8481,"relativeByDay":8415,"mean7Relative":8107,"actual":7509,"chosen":8761},{"date":"2012-10-19","work":1,"point":7237,"fixed":8208,"pooled":8338,"byDay":8277,"relative":8445,"relativeByDay":8380,"mean7Relative":8096,"actual":5424,"chosen":8731},{"date":"2012-10-20","work":0,"point":6387,"fixed":7358,"pooled":7488,"byDay":8256,"relative":7454,"relativeByDay":8532,"mean7Relative":7792,"actual":8090,"chosen":7881},{"date":"2012-10-21","work":0,"point":7072,"fixed":8043,"pooled":8173,"byDay":8775,"relative":8253,"relativeByDay":8958,"mean7Relative":7953,"actual":6824,"chosen":8566},{"date":"2012-10-22","work":1,"point":6825,"fixed":7796,"pooled":7926,"byDay":7865,"relative":7965,"relativeByDay":7903,"mean7Relative":7984,"actual":7058,"chosen":8319},{"date":"2012-10-23","work":1,"point":6988,"fixed":7959,"pooled":8089,"byDay":8028,"relative":8155,"relativeByDay":8012,"mean7Relative":8121,"actual":7466,"chosen":8482},{"date":"2012-10-24","work":1,"point":7015,"fixed":7986,"pooled":8072,"byDay":7995,"relative":8166,"relativeByDay":8040,"mean7Relative":8090,"actual":7693,"chosen":8463},{"date":"2012-10-25","work":1,"point":7263,"fixed":8234,"pooled":8320,"byDay":8243,"relative":8454,"relativeByDay":8324,"mean7Relative":8128,"actual":7359,"chosen":8711},{"date":"2012-10-26","work":1,"point":7146,"fixed":8117,"pooled":8203,"byDay":8126,"relative":8318,"relativeByDay":8190,"mean7Relative":8104,"actual":7444,"chosen":8594},{"date":"2012-10-27","work":0,"point":7072,"fixed":8043,"pooled":8129,"byDay":8775,"relative":8232,"relativeByDay":8958,"mean7Relative":8431,"actual":7852,"chosen":8520},{"date":"2012-10-28","work":0,"point":7016,"fixed":7987,"pooled":8073,"byDay":8719,"relative":8167,"relativeByDay":8887,"mean7Relative":8392,"actual":4459,"chosen":8464},{"date":"2012-10-29","work":1,"point":5989,"fixed":6960,"pooled":7046,"byDay":6969,"relative":6971,"relativeByDay":6864,"mean7Relative":8008,"actual":22,"chosen":7437},{"date":"2012-10-30","work":1,"point":4387,"fixed":5358,"pooled":5444,"byDay":5367,"relative":5107,"relativeByDay":5028,"mean7Relative":6866,"actual":1096,"chosen":5835},{"date":"2012-10-31","work":1,"point":4428,"fixed":5399,"pooled":5485,"byDay":5408,"relative":5154,"relativeByDay":5075,"mean7Relative":5832,"actual":5566,"chosen":5876},{"date":"2012-11-01","work":1,"point":5966,"fixed":6937,"pooled":7067,"byDay":7006,"relative":6962,"relativeByDay":6838,"mean7Relative":5487,"actual":5986,"chosen":7414},{"date":"2012-11-02","work":1,"point":6016,"fixed":6987,"pooled":7117,"byDay":7056,"relative":7021,"relativeByDay":6895,"mean7Relative":5276,"actual":5847,"chosen":7464},{"date":"2012-11-03","work":0,"point":5853,"fixed":6824,"pooled":6954,"byDay":7556,"relative":6830,"relativeByDay":7414,"mean7Relative":5052,"actual":5138,"chosen":7301},{"date":"2012-11-04","work":0,"point":5247,"fixed":6218,"pooled":6348,"byDay":6950,"relative":6123,"relativeByDay":6647,"mean7Relative":4635,"actual":5107,"chosen":6695},{"date":"2012-11-05","work":1,"point":5454,"fixed":6425,"pooled":6555,"byDay":6494,"relative":6365,"relativeByDay":6251,"mean7Relative":4768,"actual":5259,"chosen":6902},{"date":"2012-11-06","work":1,"point":5682,"fixed":6653,"pooled":6783,"byDay":6722,"relative":6631,"relativeByDay":6512,"mean7Relative":5639,"actual":5686,"chosen":7130},{"date":"2012-11-07","work":1,"point":5826,"fixed":6797,"pooled":6927,"byDay":6866,"relative":6799,"relativeByDay":6677,"mean7Relative":6420,"actual":5035,"chosen":7274},{"date":"2012-11-08","work":1,"point":5657,"fixed":6628,"pooled":6758,"byDay":6697,"relative":6602,"relativeByDay":6484,"mean7Relative":6331,"actual":5315,"chosen":7105},{"date":"2012-11-09","work":1,"point":5647,"fixed":6618,"pooled":6748,"byDay":6687,"relative":6590,"relativeByDay":6472,"mean7Relative":6219,"actual":5992,"chosen":7095},{"date":"2012-11-10","work":0,"point":5823,"fixed":6794,"pooled":6924,"byDay":7526,"relative":6795,"relativeByDay":7376,"mean7Relative":6244,"actual":6536,"chosen":7271},{"date":"2012-11-11","work":0,"point":5734,"fixed":6705,"pooled":6835,"byDay":7437,"relative":6692,"relativeByDay":7263,"mean7Relative":6488,"actual":6852,"chosen":7182},{"date":"2012-11-12","work":0,"point":5775,"fixed":6746,"pooled":6893,"byDay":7478,"relative":6751,"relativeByDay":7315,"mean7Relative":6803,"actual":6269,"chosen":7223},{"date":"2012-11-13","work":1,"point":5964,"fixed":6935,"pooled":7082,"byDay":7004,"relative":6972,"relativeByDay":6835,"mean7Relative":6972,"actual":4094,"chosen":7412},{"date":"2012-11-14","work":1,"point":5082,"fixed":6053,"pooled":6200,"byDay":6122,"relative":5941,"relativeByDay":5825,"mean7Relative":6706,"actual":5495,"chosen":6530},{"date":"2012-11-15","work":1,"point":5683,"fixed":6654,"pooled":6801,"byDay":6723,"relative":6643,"relativeByDay":6513,"mean7Relative":6782,"actual":5445,"chosen":7131},{"date":"2012-11-16","work":1,"point":5559,"fixed":6530,"pooled":6677,"byDay":6599,"relative":6498,"relativeByDay":6371,"mean7Relative":6805,"actual":5698,"chosen":7007},{"date":"2012-11-17","work":0,"point":5601,"fixed":6572,"pooled":6719,"byDay":7304,"relative":6547,"relativeByDay":7095,"mean7Relative":6755,"actual":5629,"chosen":7049},{"date":"2012-11-18","work":0,"point":5230,"fixed":6201,"pooled":6348,"byDay":6933,"relative":6114,"relativeByDay":6625,"mean7Relative":6603,"actual":4669,"chosen":6678},{"date":"2012-11-19","work":1,"point":4981,"fixed":5952,"pooled":6099,"byDay":6021,"relative":5823,"relativeByDay":5709,"mean7Relative":6238,"actual":5499,"chosen":6429},{"date":"2012-11-20","work":1,"point":5393,"fixed":6364,"pooled":6511,"byDay":6433,"relative":6304,"relativeByDay":6181,"mean7Relative":6109,"actual":5634,"chosen":6841},{"date":"2012-11-21","work":1,"point":5399,"fixed":6370,"pooled":6517,"byDay":6439,"relative":6311,"relativeByDay":6188,"mean7Relative":6367,"actual":5146,"chosen":6847},{"date":"2012-11-22","work":0,"point":5046,"fixed":6017,"pooled":6164,"byDay":6540,"relative":5899,"relativeByDay":6091,"mean7Relative":6309,"actual":2425,"chosen":6494},{"date":"2012-11-23","work":1,"point":4121,"fixed":5092,"pooled":5239,"byDay":5161,"relative":4818,"relativeByDay":4723,"mean7Relative":5804,"actual":3910,"chosen":5569},{"date":"2012-11-24","work":0,"point":4526,"fixed":5497,"pooled":5644,"byDay":6020,"relative":5291,"relativeByDay":5463,"mean7Relative":5505,"actual":2277,"chosen":5974},{"date":"2012-11-25","work":0,"point":3512,"fixed":4483,"pooled":4630,"byDay":5006,"relative":4106,"relativeByDay":4239,"mean7Relative":4944,"actual":2424,"chosen":4960},{"date":"2012-11-26","work":1,"point":3659,"fixed":4630,"pooled":4777,"byDay":4699,"relative":4277,"relativeByDay":4194,"mean7Relative":4568,"actual":5087,"chosen":5107},{"date":"2012-11-27","work":1,"point":4857,"fixed":5828,"pooled":5995,"byDay":5914,"relative":5805,"relativeByDay":5654,"mean7Relative":4577,"actual":3959,"chosen":6305},{"date":"2012-11-28","work":1,"point":4478,"fixed":5449,"pooled":5616,"byDay":5518,"relative":5352,"relativeByDay":5132,"mean7Relative":4293,"actual":5260,"chosen":5926},{"date":"2012-11-29","work":1,"point":5089,"fixed":6060,"pooled":6227,"byDay":6129,"relative":6082,"relativeByDay":5924,"mean7Relative":4413,"actual":5323,"chosen":6537},{"date":"2012-11-30","work":1,"point":5055,"fixed":6026,"pooled":6193,"byDay":6095,"relative":6041,"relativeByDay":5884,"mean7Relative":4971,"actual":5668,"chosen":6503},{"date":"2012-12-01","work":0,"point":5129,"fixed":6100,"pooled":6267,"byDay":6623,"relative":6130,"relativeByDay":6191,"mean7Relative":5313,"actual":5191,"chosen":6577},{"date":"2012-12-02","work":0,"point":4708,"fixed":5679,"pooled":5846,"byDay":6202,"relative":5626,"relativeByDay":5683,"mean7Relative":5830,"actual":4649,"chosen":6156},{"date":"2012-12-03","work":1,"point":4693,"fixed":5664,"pooled":5831,"byDay":5733,"relative":5609,"relativeByDay":5463,"mean7Relative":6225,"actual":6234,"chosen":6141},{"date":"2012-12-04","work":1,"point":5388,"fixed":6359,"pooled":6601,"byDay":6445,"relative":6486,"relativeByDay":6329,"mean7Relative":6437,"actual":6606,"chosen":6882},{"date":"2012-12-05","work":1,"point":5565,"fixed":6536,"pooled":6783,"byDay":6703,"relative":6707,"relativeByDay":6707,"mean7Relative":7021,"actual":5729,"chosen":7059},{"date":"2012-12-06","work":1,"point":5359,"fixed":6330,"pooled":6577,"byDay":6497,"relative":6459,"relativeByDay":6459,"mean7Relative":7106,"actual":5375,"chosen":6853},{"date":"2012-12-07","work":1,"point":5202,"fixed":6173,"pooled":6420,"byDay":6340,"relative":6270,"relativeByDay":6270,"mean7Relative":7115,"actual":5008,"chosen":6696},{"date":"2012-12-08","work":0,"point":4966,"fixed":5937,"pooled":6184,"byDay":6669,"relative":5985,"relativeByDay":6291,"mean7Relative":6996,"actual":5582,"chosen":6460},{"date":"2012-12-09","work":0,"point":4896,"fixed":5867,"pooled":6109,"byDay":6390,"relative":5894,"relativeByDay":5910,"mean7Relative":6952,"actual":3228,"chosen":6344},{"date":"2012-12-10","work":1,"point":4137,"fixed":5108,"pooled":5350,"byDay":5275,"relative":4980,"relativeByDay":4986,"mean7Relative":6700,"actual":5170,"chosen":5585},{"date":"2012-12-11","work":1,"point":4883,"fixed":5854,"pooled":6096,"byDay":6021,"relative":5885,"relativeByDay":5987,"mean7Relative":6511,"actual":5501,"chosen":6331},{"date":"2012-12-12","work":1,"point":5050,"fixed":6021,"pooled":6263,"byDay":6188,"relative":6087,"relativeByDay":6192,"mean7Relative":6315,"actual":5319,"chosen":6498},{"date":"2012-12-13","work":1,"point":5080,"fixed":6051,"pooled":6293,"byDay":6218,"relative":6123,"relativeByDay":6229,"mean7Relative":6242,"actual":5532,"chosen":6528},{"date":"2012-12-14","work":1,"point":5142,"fixed":6113,"pooled":6355,"byDay":6280,"relative":6197,"relativeByDay":6305,"mean7Relative":6271,"actual":5611,"chosen":6590},{"date":"2012-12-15","work":0,"point":5085,"fixed":6056,"pooled":6223,"byDay":6533,"relative":6122,"relativeByDay":6122,"mean7Relative":6377,"actual":5047,"chosen":6513},{"date":"2012-12-16","work":0,"point":4622,"fixed":5593,"pooled":5760,"byDay":6070,"relative":5564,"relativeByDay":5564,"mean7Relative":6282,"actual":3786,"chosen":6050},{"date":"2012-12-17","work":1,"point":4330,"fixed":5301,"pooled":5468,"byDay":5468,"relative":5213,"relativeByDay":5309,"mean7Relative":6381,"actual":4585,"chosen":5758},{"date":"2012-12-18","work":1,"point":4666,"fixed":5637,"pooled":5804,"byDay":5804,"relative":5617,"relativeByDay":5721,"mean7Relative":6277,"actual":5557,"chosen":6094},{"date":"2012-12-19","work":1,"point":5041,"fixed":6012,"pooled":6159,"byDay":6081,"relative":6024,"relativeByDay":6076,"mean7Relative":6287,"actual":5267,"chosen":6330},{"date":"2012-12-20","work":1,"point":5032,"fixed":6003,"pooled":6150,"byDay":6072,"relative":6014,"relativeByDay":6065,"mean7Relative":6278,"actual":4128,"chosen":6321},{"date":"2012-12-21","work":1,"point":4611,"fixed":5582,"pooled":5729,"byDay":5644,"relative":5511,"relativeByDay":5557,"mean7Relative":6028,"actual":3623,"chosen":5900},{"date":"2012-12-22","work":0,"point":4327,"fixed":5298,"pooled":5360,"byDay":5775,"relative":5171,"relativeByDay":5209,"mean7Relative":5676,"actual":1749,"chosen":5616},{"date":"2012-12-23","work":0,"point":3345,"fixed":4316,"pooled":4378,"byDay":4793,"relative":3998,"relativeByDay":4027,"mean7Relative":5091,"actual":1787,"chosen":4634},{"date":"2012-12-24","work":1,"point":3527,"fixed":4498,"pooled":4560,"byDay":4560,"relative":4215,"relativeByDay":4251,"mean7Relative":4737,"actual":920,"chosen":4816},{"date":"2012-12-25","work":0,"point":2770,"fixed":3741,"pooled":3803,"byDay":3888,"relative":3311,"relativeByDay":3311,"mean7Relative":4086,"actual":1013,"chosen":4059},{"date":"2012-12-26","work":1,"point":3109,"fixed":4080,"pooled":4142,"byDay":4142,"relative":3716,"relativeByDay":3747,"mean7Relative":3280,"actual":441,"chosen":4398},{"date":"2012-12-27","work":1,"point":2876,"fixed":3847,"pooled":3909,"byDay":3909,"relative":3437,"relativeByDay":3467,"mean7Relative":2425,"actual":2114,"chosen":4165},{"date":"2012-12-28","work":1,"point":3392,"fixed":4363,"pooled":4425,"byDay":4425,"relative":4054,"relativeByDay":4088,"mean7Relative":2067,"actual":3095,"chosen":4681},{"date":"2012-12-29","work":0,"point":3641,"fixed":4612,"pooled":4621,"byDay":4421,"relative":4337,"relativeByDay":4093,"mean7Relative":2005,"actual":1341,"chosen":4859},{"date":"2012-12-30","work":0,"point":2647,"fixed":3618,"pooled":3627,"byDay":3427,"relative":3153,"relativeByDay":2976,"mean7Relative":1932,"actual":1796,"chosen":3865},{"date":"2012-12-31","work":1,"point":2980,"fixed":3951,"pooled":3960,"byDay":4013,"relative":3550,"relativeByDay":3592,"mean7Relative":1933,"actual":2729,"chosen":4198}];
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+function refresh(){
+  const key=el('rule').value, m=el('period').value;
+  const sample=rows.filter(r=>!m||r.date.slice(5,7)===m);
+  const misses=sample.filter(r=>r.actual>r[key]);
+  const extra=sample.reduce((s,r)=>s+Math.max(0,r[key]-r.actual),0)/sample.length;
+  el('kpis').innerHTML='<div>Días con exceso<strong>'+misses.length+' / '+sample.length+'</strong></div><div>Cobertura global<strong>'+fmt(100*(1-misses.length/sample.length))+' %</strong></div><div>Margen sobrante diario<strong>'+fmt(extra)+'</strong></div>';
+  let pass=true,small=false;
+  el('groups').innerHTML=[1,0].map(w=>{
+    const n=sample.filter(r=>r.work===w).length,hits=n-misses.filter(r=>r.work===w).length;
+    const ok=hits*10>=n*9;pass=pass&&ok;small=small||n<20;
+    return '<tr><td>'+(w?'Laborables':'Fines de semana y festivos')+'</td><td>'+hits+' / '+n+'</td><td class="'+(ok?'high':'low')+'">'+fmt(100*hits/n)+' %</td></tr>';
+  }).join('');
+  el('action').textContent=small?'Revisión manual. Algún grupo tiene menos de 20 días.':pass?'Ambos grupos alcanzan el objetivo en este periodo.':'Revisión manual. Algún grupo queda por debajo del objetivo.';
+  el('exceptions').innerHTML=misses.map(r=>'<tr><td>'+r.date+'</td><td>'+r[key]+'</td><td>'+r.actual+'</td><td>'+(r.actual-r[key])+'</td></tr>').join('')||'<tr><td colspan="4">Ningún día superó el límite.</td></tr>';
+}
+el('rule').onchange=el('period').onchange=refresh;
+refresh();
+el('png').onclick=()=>{
+  const src=new XMLSerializer().serializeToString(document.querySelector('figure svg'));
+  const pic=new Image();
+  pic.onload=()=>{
+    const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1080;
+    canvas.getContext('2d').drawImage(pic,0,0,1200,1080);
+    const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='rental-limits.png';a.click();
+  };
+  pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
+};
+</script></body></html>

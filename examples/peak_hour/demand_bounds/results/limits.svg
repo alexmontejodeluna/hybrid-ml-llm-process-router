@@ -1,0 +1,223 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 1080" width="1200" height="1080" role="img" aria-labelledby="ttl desc">
+<title id="ttl">Daily rental forecasts for Capital Bikeshare</title>
+<desc id="desc">On 184 days the baseline was exceeded 19 times and the calibrated limit 8 times. Mean unused margin rose from 1174.71 to 1467.49 trips per day.</desc>
+<rect width="1200" height="1080" fill="#f8f7f1"/>
+<g font-family="Arial, Helvetica, sans-serif" fill="#102b40">
+<text x="58" y="60" font-size="24" fill="#006891" font-weight="700" text-anchor="start">ML   /   DAILY DEMAND</text>
+<text x="1142" y="60" font-size="24" fill="#456173" font-weight="600" text-anchor="end">WASHINGTON, DC     JUL – DEC 2012</text>
+<path d="M58 85 H1142" stroke="#b2c4c7" stroke-width="2"/>
+<text x="56" y="168" font-size="65" fill="#102b40" font-weight="700" text-anchor="start">When did the forecast fall short?</text>
+<text x="58" y="226" font-size="32" fill="#456173" font-weight="400" text-anchor="start">Bike rentals exceeded the daily upper limit on 19 of 184 days.</text>
+<text x="58" y="271" font-size="32" fill="#102b40" font-weight="700" text-anchor="start">Recalibrating the margin brought that down to 8.</text>
+<text x="149" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">1</text>
+<text x="278.8" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">5</text>
+<text x="441.05" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">10</text>
+<text x="603.3000000000001" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">15</text>
+<text x="765.5500000000001" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">20</text>
+<text x="927.8000000000001" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">25</text>
+<text x="1122.5" y="340" font-size="23" fill="#456173" font-weight="500" text-anchor="middle">31</text>
+<text x="58" y="393" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Jul</text>
+<text x="58" y="443" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Aug</text>
+<text x="58" y="493" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Sep</text>
+<text x="58" y="543" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Oct</text>
+<text x="58" y="593" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Nov</text>
+<text x="58" y="643" font-size="26" fill="#102b40" font-weight="700" text-anchor="start">Dec</text>
+<circle cx="149" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="213.9" cy="384" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M246.35000000000002 369l15 15 -15 15 -15 -15Z"/>
+<circle cx="278.8" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="384" r="9" fill="#d1dde0"/>
+<rect x="461.5" y="372" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="505.95000000000005" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="733.1" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="765.5500000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="384" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M830.45 369l15 15 -15 15 -15 -15Z"/>
+<circle cx="862.9000000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="384" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M927.8000000000001 369l15 15 -15 15 -15 -15Z"/>
+<circle cx="960.2500000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="1057.6000000000001" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="1090.0500000000002" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="1122.5" cy="384" r="9" fill="#d1dde0"/>
+<circle cx="149" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="213.9" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="246.35000000000002" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="278.8" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="473.5" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="505.95000000000005" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="434" r="9" fill="#d1dde0"/>
+<rect x="688.6500000000001" y="422" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="733.1" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="765.5500000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="830.45" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="862.9000000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="960.2500000000001" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="434" r="9" fill="#d1dde0"/>
+<rect x="1045.6000000000001" y="422" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="1090.0500000000002" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="1122.5" cy="434" r="9" fill="#d1dde0"/>
+<circle cx="149" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="213.9" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="246.35000000000002" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="278.8" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="484" r="9" fill="#d1dde0"/>
+<rect x="331.70000000000005" y="472" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="376.15000000000003" cy="484" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M408.6 469l15 15 -15 15 -15 -15Z"/>
+<circle cx="441.05" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="473.5" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="505.95000000000005" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="484" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M603.3000000000001 469l15 15 -15 15 -15 -15Z"/>
+<circle cx="635.75" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="484" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M733.1 469l15 15 -15 15 -15 -15Z"/>
+<circle cx="765.5500000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="484" r="9" fill="#d1dde0"/>
+<rect x="818.45" y="472" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="862.9000000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="960.2500000000001" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="484" r="9" fill="#d1dde0"/>
+<rect x="1045.6000000000001" y="472" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="1090.0500000000002" cy="484" r="9" fill="#d1dde0"/>
+<circle cx="149" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="534" r="9" fill="#d1dde0"/>
+<rect x="201.9" y="522" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="246.35000000000002" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="278.8" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="473.5" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="505.95000000000005" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="733.1" cy="534" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M765.5500000000001 519l15 15 -15 15 -15 -15Z"/>
+<circle cx="798" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="830.45" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="862.9000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="960.2500000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="1057.6000000000001" cy="534" r="9" fill="#d1dde0"/>
+<circle cx="1090.0500000000002" cy="534" r="9" fill="#d1dde0"/>
+<rect x="1110.5" y="522" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="149" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="213.9" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="246.35000000000002" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="278.8" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="584" r="9" fill="#d1dde0"/>
+<rect x="461.5" y="572" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="505.95000000000005" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="733.1" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="765.5500000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="830.45" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="862.9000000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="584" r="9" fill="#d1dde0"/>
+<rect x="948.2500000000001" y="572" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="992.7" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="1057.6000000000001" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="1090.0500000000002" cy="584" r="9" fill="#d1dde0"/>
+<circle cx="149" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="181.45" cy="634" r="9" fill="#d1dde0"/>
+<path fill="#ba401c" d="M213.9 619l15 15 -15 15 -15 -15Z"/>
+<rect x="234.35000000000002" y="622" width="24" height="24" rx="3" fill="#006891"/>
+<circle cx="278.8" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="311.25" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="343.70000000000005" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="376.15000000000003" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="408.6" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="441.05" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="473.5" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="505.95000000000005" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="538.4000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="570.85" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="603.3000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="635.75" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="668.2" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="700.6500000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="733.1" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="765.5500000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="798" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="830.45" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="862.9000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="895.35" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="927.8000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="960.2500000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="992.7" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="1025.15" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="1057.6000000000001" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="1090.0500000000002" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="1122.5" cy="634" r="9" fill="#d1dde0"/>
+<circle cx="71" cy="708" r="9" fill="#d1dde0"/>
+<text x="96" y="717" font-size="25" fill="#102b40" font-weight="400" text-anchor="start">165 covered by both</text>
+<rect x="445" y="696" width="24" height="24" rx="3" fill="#006891"/>
+<text x="484" y="717" font-size="25" fill="#006891" font-weight="700" text-anchor="start">11 newly covered</text>
+<path fill="#ba401c" d="M842 693l15 15 -15 15 -15 -15Z"/>
+<text x="870" y="717" font-size="25" fill="#ba401c" font-weight="700" text-anchor="start">8 still above limit</text>
+<path d="M58 758 H1142" stroke="#b2c4c7" stroke-width="2"/>
+<text x="58" y="811" font-size="26" fill="#456173" font-weight="700" text-anchor="start">MEAN UNUSED MARGIN</text>
+<text x="58" y="890" font-size="63" fill="#102b40" font-weight="700" text-anchor="start">1174.71  →  1467.49</text>
+<text x="1142" y="884" font-size="30" fill="#456173" font-weight="500" text-anchor="end">trips per day</text>
+<text x="58" y="943" font-size="26" fill="#456173" font-weight="400" text-anchor="start">Same ridge forecast. Rolling residual quantile raised from 90% to 94%.</text>
+<path d="M58 982 H1142" stroke="#b2c4c7" stroke-width="2"/>
+<text x="58" y="1038" font-size="23" fill="#456173" font-weight="400" text-anchor="start">H. Fanaee-T  /  UCI Bike Sharing  /  CC BY 4.0</text>
+<text x="1142" y="1038" font-size="25" fill="#102b40" font-weight="700" text-anchor="end">Alejandro Montejo de Luna</text>
+</g></svg>

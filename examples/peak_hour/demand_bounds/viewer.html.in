@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>¿Qué días se queda corto el límite? · Alejandro Montejo de Luna</title>
+<style>
+*{box-sizing:border-box}body{background:#f8f7f1;color:#102b40;font:17px/1.5 system-ui,sans-serif;margin:0}main{max-width:1040px;margin:0 auto;padding:34px 24px}header,footer,.options{display:flex;align-items:center;justify-content:space-between;gap:15px;flex-wrap:wrap}header,footer{padding:15px 0;border-bottom:1px solid #abc3cc}header{font-weight:700;color:#006891}h1{font-size:clamp(32px,5vw,54px);letter-spacing:-.04em;line-height:1.1;margin-bottom:15px}h2{font-size:24px;margin-top:32px}p{max-width:80ch}select,button{font:inherit;background:white;color:#102b40;padding:9px;border:1px solid #537286;border-radius:5px;max-width:100%;cursor:pointer}select{display:block;margin-top:6px}label{font-weight:600}button:focus-visible,select:focus-visible{outline:3px solid #006891;outline-offset:4px}.options{padding:14px 0}.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:20px;background:#102b40;color:white;padding:22px;margin:20px 0}strong{display:block;font-size:32px;font-variant-numeric:tabular-nums}table{width:100%;border-collapse:collapse;font-variant-numeric:tabular-nums}td,th{padding:9px;text-align:right;border-bottom:1px solid #abc3cc}td:first-child,th:first-child{text-align:left}.low{color:#a3371a;font-weight:700}.high{color:#006891;font-weight:700}.scroll{overflow-x:auto}summary{cursor:pointer;font-weight:650}details{margin-top:20px}svg{display:block;width:100%;height:auto}footer{font-size:14px;margin-top:24px}#png{background:#006891;color:white;border:0;padding:10px 19px}
+</style></head><body><main>
+<header><span>PREVISIÓN DE DEMANDA</span><span>Washington D. C. · Julio a diciembre de 2012</span></header>
+<h1>¿Qué días se queda corto el límite?</h1>
+<p>Elige cómo calcular el margen sobre la previsión de alquileres. El objetivo es cubrir al menos el 90 % de los días en <b>cada grupo</b>. Un día cuenta como cubierto si los alquileres registrados no superan el límite.</p>
+<div class="options"><label>Regla de planificación<select id="rule"><option value="chosen">Selección de enero a junio · 94 %</option><option value="pooled">Margen común · 90 %</option><option value="byDay">Margen por tipo de día · 90 %</option><option value="fixed">Margen fijo de 2011 · 90 %</option><option value="mean7Relative">Media semanal con margen relativo · 90 %</option></select></label>
+<label>Periodo<select id="period"><option value="">Semestre completo</option><option value="07">Julio</option><option value="08">Agosto</option><option value="09">Septiembre</option><option value="10">Octubre</option><option value="11">Noviembre</option><option value="12">Diciembre</option></select></label></div>
+<section aria-live="polite"><div class="kpis" id="kpis"></div><div class="scroll"><table><thead><tr><th>Grupo</th><th>Días cubiertos</th><th>Cobertura</th></tr></thead><tbody id="groups"></tbody></table></div><p id="action"></p></section>
+<details open><summary>Días que superaron el límite</summary><div class="scroll"><table><thead><tr><th>Fecha</th><th>Límite</th><th>Alquileres</th><th>Exceso</th></tr></thead><tbody id="exceptions"></tbody></table></div></details>
+<p>El margen sobrante es la media diaria de la diferencia positiva entre el límite y lo observado. Cada viaje cuenta por separado. Los datos no indican cuántas bicicletas harían falta ni la demanda que no pudo atenderse.</p>
+<details><summary>Comparación original del semestre completo · gráfico en inglés</summary>
+<figure style="margin:0">%%FIGURE%%</figure><button id="png">Descargar gráfico PNG</button></details>
+<footer><span>H. Fanaee-T · UCI Bike Sharing · CC BY 4.0</span><b>Alejandro Montejo de Luna</b></footer>
+</main><script>
+const rows=%%ROWS%%;
+const el=id=>document.getElementById(id);
+const fmt=n=>n.toLocaleString('es-ES',{minimumFractionDigits:2,maximumFractionDigits:2});
+function refresh(){
+  const key=el('rule').value, m=el('period').value;
+  const sample=rows.filter(r=>!m||r.date.slice(5,7)===m);
+  const misses=sample.filter(r=>r.actual>r[key]);
+  const extra=sample.reduce((s,r)=>s+Math.max(0,r[key]-r.actual),0)/sample.length;
+  el('kpis').innerHTML='<div>Días con exceso<strong>'+misses.length+' / '+sample.length+'</strong></div><div>Cobertura global<strong>'+fmt(100*(1-misses.length/sample.length))+' %</strong></div><div>Margen sobrante diario<strong>'+fmt(extra)+'</strong></div>';
+  let pass=true,small=false;
+  el('groups').innerHTML=[1,0].map(w=>{
+    const n=sample.filter(r=>r.work===w).length,hits=n-misses.filter(r=>r.work===w).length;
+    const ok=hits*10>=n*9;pass=pass&&ok;small=small||n<20;
+    return '<tr><td>'+(w?'Laborables':'Fines de semana y festivos')+'</td><td>'+hits+' / '+n+'</td><td class="'+(ok?'high':'low')+'">'+fmt(100*hits/n)+' %</td></tr>';
+  }).join('');
+  el('action').textContent=small?'Revisión manual. Algún grupo tiene menos de 20 días.':pass?'Ambos grupos alcanzan el objetivo en este periodo.':'Revisión manual. Algún grupo queda por debajo del objetivo.';
+  el('exceptions').innerHTML=misses.map(r=>'<tr><td>'+r.date+'</td><td>'+r[key]+'</td><td>'+r.actual+'</td><td>'+(r.actual-r[key])+'</td></tr>').join('')||'<tr><td colspan="4">Ningún día superó el límite.</td></tr>';
+}
+el('rule').onchange=el('period').onchange=refresh;
+refresh();
+el('png').onclick=()=>{
+  const src=new XMLSerializer().serializeToString(document.querySelector('figure svg'));
+  const pic=new Image();
+  pic.onload=()=>{
+    const canvas=document.createElement('canvas');canvas.width=1200;canvas.height=1080;
+    canvas.getContext('2d').drawImage(pic,0,0,1200,1080);
+    const a=document.createElement('a');a.href=canvas.toDataURL('image/png');a.download='rental-limits.png';a.click();
+  };
+  pic.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(src);
+};
+</script></body></html>
